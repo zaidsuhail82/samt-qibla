@@ -70,8 +70,17 @@ def download(cache):
 SPECIAL = {"ß": "ss", "æ": "ae", "œ": "oe", "ø": "o", "ł": "l", "đ": "d", "ð": "d", "þ": "th", "ı": "i",
            "ħ": "h", "ŧ": "t", "ŀ": "l", "ĸ": "k", "ŋ": "n"}
 APOSTROPHES = "'’ʼ`´‘ʻ"
-ALT_MIN_POPULATION = 50000
-ALT_MAX = 8
+
+
+def alternate_cap(pop):
+    """How many Latin-script alternate names a place gets in the search: more for bigger places."""
+    if pop >= 1_000_000:
+        return 80
+    if pop >= 100_000:
+        return 20
+    if pop >= 50_000:
+        return 8
+    return 0
 
 
 def search_key(name):
@@ -98,7 +107,8 @@ def keys_for(name, ascii_name, alternates, pop):
     for k in (search_key(name), search_key(ascii_name)):
         if k and k not in keys:
             keys.append(k)
-    if pop >= ALT_MIN_POPULATION and alternates:
+    cap = alternate_cap(pop)
+    if cap and alternates:
         extra = 0
         for alt in alternates.split(","):
             alt = alt.strip()
@@ -108,7 +118,7 @@ def keys_for(name, ascii_name, alternates, pop):
             if len(k) >= 3 and k not in keys:
                 keys.append(k)
                 extra += 1
-                if extra >= ALT_MAX:
+                if extra >= cap:
                     break
     return keys
 
