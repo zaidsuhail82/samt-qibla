@@ -197,7 +197,10 @@ class ScreensTest {
         step(800)
     }
 
+    private val t0 = System.currentTimeMillis()
+
     private fun shot(scenario: ActivityScenario<MainActivity>, name: String) {
+        println("screen $name at ${(System.currentTimeMillis() - t0) / 1000.0} s")
         // Some numbers are worked out on a background thread in real time.
         Thread.sleep(600)
         step(400)

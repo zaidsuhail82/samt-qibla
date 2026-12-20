@@ -46,6 +46,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.contentDescription
@@ -155,7 +156,11 @@ fun EarthScreen(vm: SamtViewModel, onAtlas: () -> Unit, onCalibrate: () -> Unit,
                 val dt = if (last == 0L) 1.0 / 60 else (t - last) / 1e9
                 last = t
                 val target = vm.heading.state.value.heading
-                if (!target.isNaN()) display = spring.step(target, dt).toFloat()
+                if (!target.isNaN()) {
+                    val next = spring.step(target, dt).toFloat()
+                    // Once the line has settled, stop asking for redraws.
+                    if (display.isNaN() || abs(Angles.norm180((next - display).toDouble())) > 0.005) display = next
+                }
                 val q = qiblaNow.value
                 if (q != null && !display.isNaN()) {
                     val rel = Angles.norm180(q - display)
@@ -302,7 +307,8 @@ private fun GlobeView(
                 placeLabels(measurer, density.density, density.fontScale, sizePx, lat0, lon0, zoom, qibla, km, placeName, names)
             }
             val grid = remember(lat0, lon0, zoom, sizePx) { graticule(sizePx, lat0, lon0, zoom, density.density) }
-            Canvas(Modifier.fillMaxSize()) {
+            // The globe is drawn once into its own layer; only the phone's line above it redraws as you turn.
+            Canvas(Modifier.fillMaxSize().graphicsLayer()) {
                 val c = center
                 val r = size.minDimension / 2f - 12.dp.toPx()
                 val window = Path().apply { addOval(Rect(c, r)) }
@@ -357,7 +363,7 @@ private fun GlobeView(
                 )
             }
             // The phone's direction, on its own layer.
-            Canvas(Modifier.fillMaxSize()) {
+            Canvas(Modifier.fillMaxSize().graphicsLayer()) {
                 val h = heading()
                 if (h.isNaN()) return@Canvas
                 val c = center
