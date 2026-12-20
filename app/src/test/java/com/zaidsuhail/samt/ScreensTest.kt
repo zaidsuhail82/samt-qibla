@@ -29,6 +29,7 @@ import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowSensor
 import org.robolectric.shadows.ShadowSensorManager
 import java.io.File
+import java.time.Duration
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -101,10 +102,8 @@ class ScreensTest {
             point(sensors, rotation, 100.0, upright = true)
             step(1500)
             compose.onNodeWithText("Measure").performClick()
-            // The wall is averaged over 1.5 s of real time
-            step(100)
-            Thread.sleep(2200)
-            step(500)
+            // The wall is averaged over a second and a half
+            step(2500)
             shot(scenario, "6-room")
             point(sensors, rotation, 100.0)
 
@@ -136,10 +135,17 @@ class ScreensTest {
         }
     }
 
+    /** Moves both clocks on: the one Compose animates with and the one the app's timers run on. */
     private fun step(ms: Long) {
-        compose.mainClock.advanceTimeBy(ms)
-        shadowOf(Looper.getMainLooper()).idle()
+        var left = ms
+        while (left > 0) {
+            val d = minOf(left, 100L)
+            compose.mainClock.advanceTimeBy(d)
+            shadowOf(Looper.getMainLooper()).idleFor(Duration.ofMillis(d))
+            left -= d
+        }
         compose.mainClock.advanceTimeBy(16)
+        shadowOf(Looper.getMainLooper()).idle()
     }
 
     private fun open(description: String) {
