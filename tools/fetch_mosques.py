@@ -96,6 +96,22 @@ def claim_ids(e, prop):
     return preferred or [i for _, i in ids]
 
 
+# Kept whatever the records say (Hagia Sophia is a mosque again since 2020).
+ALWAYS = {"Q12506"}
+# Not a mosque building, or no longer one.
+NEVER = {"Q193163", "Q656765"}
+BAD_USE = ("destroy", "demolish", "ruin", "closed", "abandon", "disused", "museum", "not in use", "former")
+BAD_TYPES = ("church", "cathedral", "monastery", "museum", "synagogue", "archaeological", "ruin", "temple", "basilica", "chapel", "castle")
+BAD_NAMES = ("church", "cathedral", "monastery", "museum", "basilica", "synagogue", "temple", "minaret", "chapel")
+
+
+def haversine(lat1, lon1, lat2, lon2):
+    import math
+    p1, p2 = math.radians(lat1), math.radians(lat2)
+    h = math.sin((p2 - p1) / 2) ** 2 + math.cos(p1) * math.cos(p2) * math.sin(math.radians(lon2 - lon1) / 2) ** 2
+    return 2 * 6371.0 * math.asin(min(1.0, math.sqrt(h)))
+
+
 def parse_point(wkt):
     # "Point(lon lat)"
     inside = wkt[wkt.index("(") + 1:wkt.index(")")].split()
@@ -134,17 +150,49 @@ def main():
         it["ar"] = label(e, "ar")
         it["countries"] = claim_ids(e, "P17")
         it["places"] = claim_ids(e, "P131")
+        it["types"] = claim_ids(e, "P31")
+        it["use"] = claim_ids(e, "P5817")
+        it["ended"] = bool(e.get("claims", {}).get("P576"))
         refs.update(it["countries"])
         refs.update(it["places"][:1])
+        refs.update(it["types"])
+        refs.update(it["use"])
     names = entities(refs, "labels")
 
+    def why_not(qid, it):
+        """Reason to leave a building out: it is no longer a mosque, or never mainly one."""
+        if qid in ALWAYS:
+            return None
+        if qid in NEVER:
+            return "listed"
+        if it["ended"]:
+            return "demolished or closed"
+        for u in it["use"]:
+            if any(w in label(names.get(u, {}), "en").lower() for w in BAD_USE):
+                return "state of use"
+        for t in it["types"]:
+            tl = label(names.get(t, {}), "en").lower()
+            if "mosque" not in tl and any(w in tl for w in BAD_TYPES):
+                return "also a " + tl
+        n = it["en"].lower()
+        if "mosque" not in n and "masjid" not in n and any(w in n for w in BAD_NAMES):
+            return "name"
+        return None
+
     out = []
-    for it in items.values():
+    skipped = []
+    for qid, it in items.items():
         if not it["en"] or not it["coords"]:
             continue
+        reason = why_not(qid, it)
+        if reason:
+            skipped.append(f"{it['en']} ({reason})")
+            continue
         lat, lon = it["coords"][0]
-        # More than one country on record (a disputed place): leave the country out and show the town only.
+        # More than one country on record, or Jerusalem: leave the country out and show the town only.
         country = label(names.get(it["countries"][0], {}), "en") if len(it["countries"]) == 1 else ""
+        if haversine(lat, lon, 31.7767, 35.2345) < 8.0:
+            country = ""
         place = label(names.get(it["places"][0], {}), "en") if it["places"] else ""
         out.append([it["qid"], it["en"], it["ar"], f"{lat:.6f}", f"{lon:.6f}", country, place,
                     it["links"], it["cap"] or "", len(it["coords"])])
@@ -154,6 +202,7 @@ def main():
         w = csv.writer(f, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
         w.writerow(["qid", "name", "name_ar", "lat", "lon", "country", "place", "sitelinks", "capacity", "coord_count"])
         w.writerows([[str(c).replace("\t", " ").replace("\n", " ") for c in r] for r in out])
+    print(f"left out {len(skipped)}: " + "; ".join(sorted(skipped)), file=sys.stderr)
     print(f"wrote {OUT}: {len(out)} mosques")
 
 
