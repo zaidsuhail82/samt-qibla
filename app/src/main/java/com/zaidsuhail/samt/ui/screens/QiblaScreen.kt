@@ -50,7 +50,8 @@ import com.zaidsuhail.samt.ui.components.FrameIconButton
 import com.zaidsuhail.samt.ui.components.Header
 import com.zaidsuhail.samt.ui.components.Jadwal
 import com.zaidsuhail.samt.ui.components.LineIcon
-import com.zaidsuhail.samt.ui.components.Notice
+import com.zaidsuhail.samt.ui.components.NoticeLine
+import com.zaidsuhail.samt.ui.components.rememberFieldOff
 import com.zaidsuhail.samt.ui.components.SmallCaps
 import com.zaidsuhail.samt.ui.dial.AstrolabeInstrument
 import com.zaidsuhail.samt.ui.theme.Fonts
@@ -120,28 +121,11 @@ fun QiblaScreen(
         }
     }
 
-    // Checks on the compass, shown only when something is wrong. The measured field is compared with the World
-    // Magnetic Model for this place. When it is off, the sensor may need calibrating, or steel or electronics
-    // nearby may be bending the field: either way the compass can't be trusted until it matches again.
-    val expectedF = place.field?.f?.div(1000.0)
-    val expectedDip = place.field?.inclination
-    val fieldDev = if (expectedF != null && !hs.fieldUt.isNaN()) abs(hs.fieldUt - expectedF) / expectedF else 0.0
-    val dipDev = if (expectedDip != null && !hs.dipDeg.isNaN()) abs(hs.dipDeg - expectedDip) else 0.0
+    // Checks on the compass. A warning shows only for a large, lasting difference from the Earth's field,
+    // or when the phone itself says its compass is unreliable.
     val holding = hs.hold != null
-    val fieldBad = fieldDev > 0.15 || dipDev > 6.0
-    val fieldGood = fieldDev < 0.10 && dipDev < 4.0
-    // Wait a moment before warning, and before clearing, so a brief wobble doesn't flash a notice.
-    var fieldOff by remember { mutableStateOf(false) }
-    LaunchedEffect(fieldBad, fieldGood) {
-        if (fieldBad && !fieldOff) {
-            delay(2500)
-            fieldOff = true
-        } else if (fieldGood && fieldOff) {
-            delay(1500)
-            fieldOff = false
-        }
-    }
-    val uncalibrated = !holding && hs.magAccuracy in 0..1
+    val fieldOff = rememberFieldOff(place, hs)
+    val uncalibrated = !holding && hs.magAccuracy == 0
     val disturbed = !holding && fieldOff
 
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
@@ -158,39 +142,37 @@ fun QiblaScreen(
             left = { FrameIconButton("eight", "Calibrate the compass", onCalibrate) },
             right = { FrameIconButton("seal", "Accuracy and details", onDetails) },
         )
-        Column(
+        // One short notice at most, in a slot that is always there, so the compass keeps its size.
+        Box(
             Modifier
                 .fillMaxWidth()
-                .padding(horizontal = 18.dp),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+                .height(44.dp)
+                .padding(horizontal = 18.dp, vertical = 2.dp),
+            contentAlignment = Alignment.Center,
         ) {
+            val h = hs.hold
             when {
-                !hs.available -> Notice(Palette.Red, "This phone has no compass sensor. Use the Sun or Room tab.")
-                !place.ready && !loc.permission -> Notice(Palette.Gold, "Allow location so the Qibla is worked out for where you are.", "Allow", askLocation)
-                !place.ready -> Notice(Palette.Gold, "Waiting for GPS. Or pick your town from the atlas.", "Atlas", onAtlas)
-                uncalibrated -> Notice(Palette.Gold, "The compass needs calibrating. Wave the phone in a figure of eight.", "Calibrate", onCalibrate)
-                disturbed -> Notice(
-                    Palette.Red,
-                    "The magnetic field here doesn't match the Earth's, so the compass may be off. Calibrate it, or use the Sun tab.",
-                    "Calibrate",
-                    onCalibrate,
-                )
-            }
-            hs.hold?.let { h ->
-                val mins = ((now - h.sinceMs) / 60_000).toInt()
-                val from = when (h.source) {
-                    HoldSource.COMPASS -> "the compass"
-                    HoldSource.SUN -> "the sun"
-                    HoldSource.MOON -> "the moon"
-                    HoldSource.SHADOW -> "a shadow"
+                !hs.available -> NoticeLine(Palette.Red, "No compass in this phone. Use the Sun tab.", "Sun", onSun)
+                !place.ready && !loc.permission -> NoticeLine(Palette.Gold, "Allow location to find your Qibla", "Allow", askLocation)
+                !place.ready -> NoticeLine(Palette.Gold, "Waiting for GPS", "Atlas", onAtlas)
+                h != null -> {
+                    val mins = ((now - h.sinceMs) / 60_000).toInt()
+                    val from = when (h.source) {
+                        HoldSource.COMPASS -> "compass"
+                        HoldSource.SUN -> "sun"
+                        HoldSource.MOON -> "moon"
+                        HoldSource.SHADOW -> "shadow"
+                    }
+                    val age = if (mins < 1) "now" else "$mins min"
+                    NoticeLine(
+                        if (mins >= 10) Palette.Gold else Palette.Green,
+                        if (mins >= 10) "Gyro hold from the $from, $age: set it again" else "Gyro hold from the $from, $age",
+                        "Compass",
+                        { vm.heading.releaseHold() },
+                    )
                 }
-                val age = if (mins < 1) "just now" else "$mins min ago"
-                Notice(
-                    if (mins >= 10) Palette.Gold else Palette.Green,
-                    "Held by the gyroscope, set from $from $age." + if (mins >= 10) " Set it again for best accuracy." else "",
-                    "Compass",
-                    { vm.heading.releaseHold() },
-                )
+                uncalibrated -> NoticeLine(Palette.Gold, "Compass needs calibrating", "Calibrate", onCalibrate)
+                disturbed -> NoticeLine(Palette.Red, "Compass may be off here", "Calibrate", onCalibrate)
             }
         }
 

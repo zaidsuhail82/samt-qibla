@@ -20,7 +20,10 @@ data class Fix(
 /** A place the user picked from the atlas, used instead of GPS. */
 data class ChosenPlace(val name: String, val lat: Double, val lon: Double)
 
-/** A room whose wall direction was measured, with the Qibla relative to that wall. */
+/**
+ * A room wall that was measured by pressing the back of the phone flat against it.
+ * [wallBearing] is the direction you face when you face that wall.
+ */
 data class Room(
     val id: Long,
     val name: String,
@@ -29,7 +32,7 @@ data class Room(
     val method: String,
     val timeMs: Long,
 ) {
-    /** Positive: the Qibla is to the right of the wall line; negative: to the left. */
+    /** Turn this many degrees from facing the wall to face the Qibla: positive to the right, negative to the left. */
     val relative: Double get() = Angles.norm180(qiblaBearing - wallBearing)
 }
 
@@ -82,7 +85,7 @@ class Prefs(context: Context) {
     }
 
     fun rooms(): List<Room> {
-        val raw = sp.getString("rooms", null) ?: return emptyList()
+        val raw = sp.getString(ROOMS, null) ?: return emptyList()
         return try {
             val arr = JSONArray(raw)
             (0 until arr.length()).map { i ->
@@ -114,7 +117,12 @@ class Prefs(context: Context) {
                     .put("time", r.timeMs),
             )
         }
-        sp.edit().putString("rooms", arr.toString()).apply()
+        sp.edit().putString(ROOMS, arr.toString()).apply()
+    }
+
+    private companion object {
+        // Rooms saved by early test builds measured along the wall, so they are not read back.
+        const val ROOMS = "rooms_facing"
     }
 
     var hapticsOn: Boolean

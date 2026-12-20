@@ -97,26 +97,37 @@ class ScreensTest {
             open("Back")
 
             open("Room")
+            // Back of the phone on a wall that you face at 100° magnetic
+            point(sensors, rotation, 100.0, upright = true)
+            step(1500)
+            compose.onNodeWithText("Measure").performClick()
+            step(2500)
             shot(scenario, "6-room")
+            point(sensors, rotation, 100.0)
 
             open("Atlas")
             shot(scenario, "7-atlas")
         }
     }
 
-    /** Sends a stream of rotation readings: phone flat, top edge at [magneticHeading]. */
-    private fun point(sensors: SensorManager, rotation: Sensor, magneticHeading: Double) {
+    /**
+     * Sends a stream of rotation readings. Flat: the top edge points at [magneticHeading]. Upright: the screen
+     * faces you and the camera looks level at [magneticHeading], as when the phone's back is on a wall.
+     */
+    private fun point(sensors: SensorManager, rotation: Sensor, magneticHeading: Double, upright: Boolean = false) {
         val half = Math.toRadians(-magneticHeading) / 2
+        val c = cos(half)
+        val s = sin(half)
+        val a = Math.sqrt(0.5)
+        // Turn about the vertical by -heading, after (when upright) tipping the phone up by 90° about its x axis
+        val q = if (upright) doubleArrayOf(c * a, s * a, s * a, c * a) else doubleArrayOf(0.0, 0.0, s, c)
         val start = SystemClock.elapsedRealtimeNanos()
         repeat(40) { i ->
             @Suppress("DEPRECATION")
             val e = ShadowSensorManager.createSensorEvent(5, Sensor.TYPE_ROTATION_VECTOR)
             e.sensor = rotation
             e.timestamp = start + i * 20_000_000L
-            e.values[0] = 0f
-            e.values[1] = 0f
-            e.values[2] = sin(half).toFloat()
-            e.values[3] = cos(half).toFloat()
+            for (k in 0..3) e.values[k] = q[k].toFloat()
             e.values[4] = Math.toRadians(3.0).toFloat()
             shadowOf(sensors).sendSensorEventToListeners(e)
         }

@@ -106,7 +106,7 @@ fun SamtApp(vm: SamtViewModel) {
                                     },
                                 )
                                 Screen.SUN -> SunScreen(vm, onSkyFix = { go(Screen.SKY) })
-                                Screen.ROOM -> RoomScreen(vm)
+                                Screen.ROOM -> RoomScreen(vm, onSun = { go(Screen.SUN) })
                                 Screen.ATLAS -> AtlasScreen(vm, onUsed = { go(Screen.QIBLA) })
                                 Screen.DETAILS -> DetailsScreen(vm, onBack = { screen = Screen.QIBLA })
                                 Screen.CALIBRATE -> CalibrateScreen(vm, onBack = { screen = Screen.QIBLA })

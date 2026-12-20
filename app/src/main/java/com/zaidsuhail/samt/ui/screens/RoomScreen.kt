@@ -29,18 +29,20 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.zaidsuhail.samt.SamtViewModel
@@ -52,8 +54,10 @@ import com.zaidsuhail.samt.ui.components.Header
 import com.zaidsuhail.samt.ui.components.Jadwal
 import com.zaidsuhail.samt.ui.components.LineButton
 import com.zaidsuhail.samt.ui.components.LineIcon
+import com.zaidsuhail.samt.ui.components.NoticeLine
 import com.zaidsuhail.samt.ui.components.SmallCaps
 import com.zaidsuhail.samt.ui.components.drawKaaba
+import com.zaidsuhail.samt.ui.components.rememberFieldOff
 import com.zaidsuhail.samt.ui.theme.Fonts
 import com.zaidsuhail.samt.ui.theme.Palette
 import com.zaidsuhail.samt.ui.theme.Type
@@ -61,49 +65,53 @@ import kotlinx.coroutines.delay
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
+import kotlin.math.min
+import kotlin.math.roundToInt
 import kotlin.math.sin
 
-private enum class Step { IDLE, MEASURING, DONE }
-
+/**
+ * Measure a wall by pressing the back of the phone flat against it. The phone's camera then points straight
+ * into the wall, so the app knows which way you face when you face that wall, and gives the Qibla as a turn
+ * from there. Walls don't move, so a saved room keeps working even where the compass is unsettled.
+ */
 @Composable
-fun RoomScreen(vm: SamtViewModel) {
+fun RoomScreen(vm: SamtViewModel, onSun: () -> Unit) {
     val place by vm.place.collectAsState()
     val hs by vm.heading.state.collectAsState()
     val rooms by vm.rooms.collectAsState()
     val q = place.qibla?.bearing
-    var step by remember { mutableStateOf(Step.IDLE) }
-    var wall by remember { mutableStateOf<Double?>(null) }
+    var facing by remember { mutableStateOf<Double?>(null) }
     var shown by remember { mutableStateOf<Room?>(null) }
+    var measuring by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("") }
-    var averaging by remember { mutableStateOf(false) }
-    var lockMsg by remember { mutableStateOf<String?>(null) }
+    val fieldOff = rememberFieldOff(place, hs)
 
-    // Average the heading over a second and a half, so one wobble does not decide the wall.
-    LaunchedEffect(averaging) {
-        if (!averaging) return@LaunchedEffect
+    // Back of the phone flat on a wall: the screen is upright, the camera looks level into the wall.
+    val againstWall = !hs.cameraElevation.isNaN() && abs(hs.cameraElevation) <= 12.0
+
+    // Average the direction over a second and a half, so one wobble does not decide the wall.
+    LaunchedEffect(measuring) {
+        if (!measuring) return@LaunchedEffect
         var sx = 0.0
         var sy = 0.0
+        var n = 0
         repeat(30) {
-            val h = vm.heading.state.value.heading
-            if (!h.isNaN()) {
-                sx += cos(Math.toRadians(h))
-                sy += sin(Math.toRadians(h))
+            val a = vm.heading.state.value.cameraAzimuth
+            if (!a.isNaN()) {
+                sx += cos(Math.toRadians(a))
+                sy += sin(Math.toRadians(a))
+                n++
             }
             delay(50)
         }
-        wall = Angles.norm360(Math.toDegrees(atan2(sy, sx)))
-        averaging = false
-        step = Step.DONE
+        if (n > 0) facing = Angles.norm360(Math.toDegrees(atan2(sy, sx)))
+        measuring = false
     }
 
-    val relative: Double? = when {
-        shown != null -> shown!!.relative
-        wall != null && q != null -> Angles.norm180(q - wall!!)
-        else -> null
-    }
+    val relative: Double? = shown?.relative ?: facing?.let { f -> q?.let { Angles.norm180(it - f) } }
 
     Column(Modifier.fillMaxSize()) {
-        Header(ArtData.titleRoom, "الغرفة", "ROOM · LINE UP WITH THE WALLS")
+        Header(ArtData.titleRoom, "الغرفة", "ROOM · LINE UP WITH A WALL")
         Column(
             Modifier
                 .fillMaxSize()
@@ -111,71 +119,64 @@ fun RoomScreen(vm: SamtViewModel) {
                 .padding(horizontal = 18.dp, vertical = 6.dp),
             verticalArrangement = Arrangement.spacedBy(14.dp),
         ) {
-            RoomPlan(relative)
+            WallPlan(relative)
+
             if (relative != null) {
+                val turn = abs(relative).roundToInt()
                 Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Row(verticalAlignment = Alignment.Bottom) {
-                        Text("${Angles.fmt(abs(relative), 1)}°", style = Type.bigNumber.copy(fontSize = 46.sp, lineHeight = 48.sp))
-                        Spacer(Modifier.size(10.dp))
-                        Text(if (relative >= 0) "right of the wall line" else "left of the wall line", style = Type.body.copy(fontSize = 16.sp), modifier = Modifier.padding(bottom = 8.dp))
-                    }
-                    val w = shown?.wallBearing ?: wall
-                    if (w != null) Text("Wall runs at ${Angles.fmt(w, 1)}° (${Angles.compassName(w)})", style = Type.caption)
+                    Text(
+                        when {
+                            turn == 0 -> "Straight ahead"
+                            turn == 180 -> "Turn right round"
+                            else -> "Turn $turn° ${if (relative > 0) "right" else "left"}"
+                        },
+                        style = Type.bigNumber.copy(fontSize = 40.sp, lineHeight = 44.sp),
+                    )
+                    Text(
+                        "Stand facing ${shown?.name?.let { "the wall saved as $it" } ?: "this wall"}, then turn ${Angles.fmt(abs(relative), 1)}° " +
+                            "${if (relative >= 0) "to the right" else "to the left"}. You are then facing the Qibla.",
+                        style = Type.bodySmall,
+                        textAlign = TextAlign.Center,
+                    )
                 }
-            } else {
+            }
+
+            Jadwal(Modifier.fillMaxWidth()) {
+                Text(if (facing == null && shown == null) "Measure a wall" else "Measure again", style = Type.title)
+                Spacer(Modifier.height(4.dp))
                 Text(
-                    "Lay the phone flat on the floor, a shelf or a table, with its long side touching a wall and its top edge pointing along the wall. Tap Measure. Samt then gives the Qibla as an angle from that wall, so you can line your mat up with the room itself.",
+                    "Stand facing a wall. Press the back of your phone flat against it, screen facing you, and tap Measure.",
                     style = Type.bodySmall,
+                )
+                Spacer(Modifier.height(8.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    SmallCaps("Phone", Modifier.weight(1f))
+                    Text(
+                        when {
+                            hs.cameraElevation.isNaN() -> "Waiting for the sensors"
+                            againstWall -> "Flat against the wall"
+                            else -> "Hold it upright, back on the wall"
+                        },
+                        style = Type.bodySmall.copy(color = if (againstWall) Palette.Green else Palette.Text2),
+                    )
+                }
+                Spacer(Modifier.height(10.dp))
+                GoldButton(
+                    if (measuring) "Hold still…" else "Measure",
+                    { shown = null; measuring = true },
+                    Modifier.fillMaxWidth(),
+                    enabled = !measuring && againstWall && q != null && !hs.cameraAzimuth.isNaN(),
                 )
             }
 
-            when (step) {
-                Step.IDLE, Step.DONE -> Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    GoldButton(
-                        if (step == Step.DONE) "Measure again" else "Measure a wall",
-                        { shown = null; step = Step.MEASURING },
-                        Modifier.weight(1f),
-                        enabled = q != null && hs.available,
-                    )
-                    LineButton(
-                        "Gyro lock",
-                        {
-                            lockMsg = if (vm.heading.holdFromCompass(System.currentTimeMillis())) {
-                                "Locked. Walk in; the gyroscope holds the Qibla for a few minutes, metal or not."
-                            } else {
-                                "This phone has no gyroscope for a lock."
-                            }
-                        },
-                        Modifier.weight(1f),
-                        icon = "lock",
-                        enabled = vm.heading.canHold,
-                    )
-                }
-                Step.MEASURING -> Jadwal(Modifier.fillMaxWidth()) {
-                    Text("Phone flat on the wall", style = Type.title)
-                    Spacer(Modifier.height(4.dp))
-                    Text(
-                        when {
-                            hs.heading.isNaN() -> "Waiting for the compass…"
-                            hs.tilt > 15.0 -> "Lay the phone flat, long side against the wall."
-                            else -> "Wall direction now: ${Angles.fmt(hs.heading, 1)}°"
-                        },
-                        style = Type.bodySmall,
-                    )
-                    Spacer(Modifier.height(10.dp))
-                    GoldButton(
-                        if (averaging) "Hold still…" else "Measure",
-                        { averaging = true },
-                        Modifier.fillMaxWidth(),
-                        enabled = !averaging && !hs.heading.isNaN() && hs.tilt <= 15.0,
-                    )
-                }
+            when {
+                hs.hold != null -> NoticeLine(Palette.Green, "Using the gyro hold: walls measure exactly")
+                fieldOff -> NoticeLine(Palette.Red, "Compass unsettled here: set it with the sun", "Sun", onSun)
             }
-            lockMsg?.let { Text(it, style = Type.bodySmall.copy(color = Palette.Green)) }
 
-            if (step == Step.DONE && wall != null && q != null) {
+            if (facing != null && shown == null && q != null) {
                 Jadwal(Modifier.fillMaxWidth()) {
-                    SmallCaps("Save this room")
+                    SmallCaps("Save this wall")
                     Spacer(Modifier.height(6.dp))
                     BasicTextField(
                         value = name,
@@ -192,7 +193,7 @@ fun RoomScreen(vm: SamtViewModel) {
                             .semantics { contentDescription = "Room name" },
                         decorationBox = { inner ->
                             Box {
-                                if (name.isEmpty()) Text("e.g. Office basement", style = Type.body.copy(color = Palette.Text3))
+                                if (name.isEmpty()) Text("e.g. Bedroom, window wall", style = Type.body.copy(color = Palette.Text3))
                                 inner()
                             }
                         },
@@ -202,11 +203,10 @@ fun RoomScreen(vm: SamtViewModel) {
                         "Save",
                         {
                             val method = vm.heading.state.value.hold?.source?.label ?: "compass"
-                            val r = Room(System.currentTimeMillis(), name.ifBlank { "Room" }.trim(), wall!!, q, method, System.currentTimeMillis())
+                            val r = Room(System.currentTimeMillis(), name.ifBlank { "Room" }.trim(), facing!!, q, method, System.currentTimeMillis())
                             vm.saveRoom(r)
                             shown = r
-                            step = Step.IDLE
-                            wall = null
+                            facing = null
                             name = ""
                         },
                         Modifier.fillMaxWidth(),
@@ -215,20 +215,20 @@ fun RoomScreen(vm: SamtViewModel) {
             }
 
             if (rooms.isNotEmpty()) {
-                SmallCaps("Saved rooms")
+                SmallCaps("Saved walls")
                 Jadwal(Modifier.fillMaxWidth()) {
                     rooms.forEachIndexed { i, r ->
                         Row(
                             Modifier
                                 .fillMaxWidth()
                                 .heightIn(min = 52.dp)
-                                .clickable(role = Role.Button) { shown = r; wall = null; step = Step.IDLE },
+                                .clickable(role = Role.Button) { shown = r; facing = null },
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Column(Modifier.weight(1f)) {
                                 Text(r.name, style = Type.body)
                                 Text(
-                                    "${Angles.fmt(abs(r.relative), 1)}° ${if (r.relative >= 0) "right" else "left"} of the wall · ${r.method}",
+                                    "Face the wall, turn ${Angles.fmt(abs(r.relative), 1)}° ${if (r.relative >= 0) "right" else "left"} · set by ${r.method}",
                                     style = Type.caption,
                                 )
                             }
@@ -244,68 +244,87 @@ fun RoomScreen(vm: SamtViewModel) {
                     }
                 }
             }
+            if (shown != null || facing != null) {
+                LineButton("Clear", { shown = null; facing = null }, Modifier.fillMaxWidth())
+            }
             Spacer(Modifier.height(8.dp))
         }
     }
 }
 
-/** A floor plan in the style of the user's own sketch: the wall line, the Qibla line, and the angle between them. */
+/** The wall at the top, you facing it, and the turn to the Qibla. */
 @Composable
-private fun RoomPlan(relative: Double?) {
+private fun WallPlan(relative: Double?) {
     val measurer = rememberTextMeasurer()
     Canvas(
         Modifier
             .fillMaxWidth()
-            .height(250.dp),
+            .height(230.dp),
     ) {
         val w = size.width
-        val h = size.height
-        val room = Rect(w * 0.24f, h * 0.10f, w * 0.76f, h * 0.96f)
-        val t = 7.dp.toPx()
         val gold = Palette.Gold
-        val outer = Path().apply { addRect(room) }
-        val inner = Path().apply { addRect(Rect(room.left + t, room.top + t, room.right - t, room.bottom - t)) }
-        drawPath(outer, gold.copy(alpha = 0.16f))
-        drawPath(inner, Palette.InkDeep)
-        drawPath(outer, gold, style = Stroke(1.2.dp.toPx()))
-        drawPath(inner, gold, style = Stroke(0.9.dp.toPx()))
-        // Phone against the left wall, and the wall line
-        val px = room.left + t + 2.dp.toPx()
-        val py = room.top + room.height * 0.36f
-        drawRect(gold, Offset(px, py), androidx.compose.ui.geometry.Size(11.dp.toPx(), 24.dp.toPx()), style = Stroke(1.3.dp.toPx()))
-        drawLine(Palette.Text.copy(alpha = 0.5f), Offset(px + 5.5.dp.toPx(), py - 4.dp.toPx()), Offset(px + 5.5.dp.toPx(), room.top + t + 8.dp.toPx()), 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)))
-        val label = androidx.compose.ui.text.TextStyle(fontFamily = Fonts.Body, fontSize = 10.sp, color = Palette.Text2)
-        drawText(measurer, "phone flat", Offset(px + 16.dp.toPx(), py + 2.dp.toPx()), label)
-        drawText(measurer, "on the wall", Offset(px + 16.dp.toPx(), py + 14.dp.toPx()), label)
+        val wallY = 26.dp.toPx()
+        val wallH = 12.dp.toPx()
+        // The wall, with brick-like hatching
+        val left = w * 0.08f
+        val right = w * 0.92f
+        drawRect(gold.copy(alpha = 0.18f), Offset(left, wallY - wallH), Size(right - left, wallH))
+        var x = left
+        while (x < right) {
+            drawLine(gold.copy(alpha = 0.35f), Offset(x, wallY), Offset(x + wallH, wallY - wallH), 1f)
+            x += 9.dp.toPx()
+        }
+        drawLine(gold, Offset(left, wallY), Offset(right, wallY), 2.dp.toPx())
+        val label = TextStyle(fontFamily = Fonts.Body, fontSize = 11.sp, color = Palette.Text2)
+        drawText(measurer, "WALL", Offset(left, wallY - wallH - 16.dp.toPx()), label.copy(letterSpacing = 2.sp))
+
+        // You, facing the wall. When the Qibla is behind you, stand in the middle so the line has room.
+        val behind = relative != null && abs(relative) > 90.0
+        val you = Offset(w / 2, if (behind) (wallY + size.height) / 2 + 8.dp.toPx() else size.height - 34.dp.toPx())
+        drawLine(Palette.Text.copy(alpha = 0.5f), you, Offset(w / 2, wallY + 6.dp.toPx()), 1.2.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(8f, 8f)))
+        drawCircle(Palette.Panel, 13.dp.toPx(), you)
+        drawCircle(gold, 13.dp.toPx(), you, style = Stroke(1.5.dp.toPx()))
+        val arrow = Path().apply {
+            moveTo(you.x, you.y - 8.dp.toPx())
+            lineTo(you.x + 6.dp.toPx(), you.y + 4.dp.toPx())
+            lineTo(you.x, you.y + 1.dp.toPx())
+            lineTo(you.x - 6.dp.toPx(), you.y + 4.dp.toPx())
+            close()
+        }
+        drawPath(arrow, gold)
+        drawText(measurer, "you", Offset(you.x + 18.dp.toPx(), you.y - 8.dp.toPx()), label)
 
         if (relative != null) {
-            val mat = Offset(room.left + room.width * 0.42f, room.top + room.height * 0.74f)
-            val ang = Math.toRadians(relative)
-            val len = room.height * 0.82f
-            val end = Offset(mat.x + (len * sin(ang)).toFloat(), mat.y - (len * cos(ang)).toFloat())
-            drawLine(Palette.Text.copy(alpha = 0.45f), mat, Offset(mat.x, mat.y - room.height * 0.4f), 1.dp.toPx(), pathEffect = PathEffect.dashPathEffect(floatArrayOf(6f, 6f)))
-            rotate(relative.toFloat(), pivot = mat) {
-                val mw = 13.dp.toPx()
-                val mh = 23.dp.toPx()
-                drawRect(gold.copy(alpha = 0.16f), Offset(mat.x - mw, mat.y - mh), androidx.compose.ui.geometry.Size(2 * mw, 2 * mh))
-                drawRect(gold, Offset(mat.x - mw, mat.y - mh), androidx.compose.ui.geometry.Size(2 * mw, 2 * mh), style = Stroke(1.dp.toPx()))
-            }
-            drawLine(gold, mat, end, 2.dp.toPx())
-            val r = 46.dp.toPx()
+            val a = Math.toRadians(relative)
+            val dx = sin(a).toFloat()
+            val dy = -cos(a).toFloat()
+            // As long as the line can be while the Kaaba at its end stays inside the drawing
+            val m = 22.dp.toPx()
+            var len = size.height - 70.dp.toPx()
+            if (dx > 1e-3f) len = min(len, (w - m - you.x) / dx)
+            if (dx < -1e-3f) len = min(len, (m - you.x) / dx)
+            if (dy > 1e-3f) len = min(len, (size.height - m - you.y) / dy)
+            if (dy < -1e-3f) len = min(len, (wallY + m - you.y) / dy)
+            val end = Offset(you.x + len * dx, you.y + len * dy)
+            drawLine(gold, you, end, 2.2.dp.toPx(), cap = StrokeCap.Round)
+            val r = 40.dp.toPx()
             drawArc(
                 gold,
                 startAngle = -90f,
                 sweepAngle = relative.toFloat(),
                 useCenter = false,
-                topLeft = Offset(mat.x - r, mat.y - r),
-                size = androidx.compose.ui.geometry.Size(2 * r, 2 * r),
-                style = Stroke(1.4.dp.toPx()),
+                topLeft = Offset(you.x - r, you.y - r),
+                size = Size(2 * r, 2 * r),
+                style = Stroke(1.5.dp.toPx()),
             )
             val mid = Math.toRadians(relative / 2)
-            val lr = 62.dp.toPx()
-            val txt = measurer.measure("${Angles.fmt(abs(relative), 1)}°", androidx.compose.ui.text.TextStyle(fontFamily = Fonts.Display, fontWeight = FontWeight.Bold, fontSize = 15.sp, color = gold))
-            drawText(txt, topLeft = Offset(mat.x + (lr * sin(mid)).toFloat() - txt.size.width / 2f, mat.y - (lr * cos(mid)).toFloat() - txt.size.height / 2f))
-            drawKaaba(end, 20.dp.toPx())
+            val lr = 58.dp.toPx()
+            val txt = measurer.measure(
+                "${Angles.fmt(abs(relative), 1)}°",
+                TextStyle(fontFamily = Fonts.Display, fontWeight = FontWeight.Bold, fontSize = 17.sp, color = gold),
+            )
+            drawText(txt, topLeft = Offset(you.x + (lr * sin(mid)).toFloat() - txt.size.width / 2f, you.y - (lr * cos(mid)).toFloat() - txt.size.height / 2f))
+            drawKaaba(end, 30.dp.toPx())
         }
     }
 }
