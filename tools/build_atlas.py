@@ -18,7 +18,8 @@ File layout (little-endian), read by AtlasFile.kt:
   cells:   (180*360 + 1) x u32, first record index of each cell
   names:   u16 length + UTF-8 bytes per place
   keys:    u8 length + ASCII search key
-  search:  u32 record index + u32 key offset per entry, sorted by key then population. Each place has entries
+  search:  u32 record index (top bit set for an alternate name) + u32 key offset per entry, sorted by key then
+           population. Each place has entries
            for its name and its ASCII name, and big places also for a few Latin-script alternate names
            (so "Mecca" finds Makkah and "Zurich" finds Zürich).
   countries: 2 ASCII bytes code + u16 length + UTF-8 name
@@ -103,10 +104,13 @@ def is_latin(text):
 
 
 def keys_for(name, ascii_name, alternates, pop):
+    """Search keys for a place as (key, is_alternate) pairs; the place's own names come first."""
     keys = []
+    seen = set()
     for k in (search_key(name), search_key(ascii_name)):
-        if k and k not in keys:
-            keys.append(k)
+        if k and k not in seen:
+            seen.add(k)
+            keys.append((k, False))
     cap = alternate_cap(pop)
     if cap and alternates:
         extra = 0
@@ -115,8 +119,9 @@ def keys_for(name, ascii_name, alternates, pop):
             if len(alt) < 4 or alt.isupper() or not is_latin(alt):
                 continue
             k = search_key(alt)
-            if len(k) >= 3 and k not in keys:
-                keys.append(k)
+            if len(k) >= 3 and k not in seen:
+                seen.add(k)
+                keys.append((k, True))
                 extra += 1
                 if extra >= cap:
                     break
@@ -169,10 +174,12 @@ FIXTURE = [
     ("Zürich", "Zuerich", 47.36667, 8.55000, "CH", "CH.ZH", 341730, "Zurich,Zurigo"),
     ("Łódź", "Lodz", 51.75000, 19.46667, "PL", "", 768755, ""),
     ("N'Djamena", "N'Djamena", 12.10672, 15.04440, "TD", "", 721081, "Fort-Lamy"),
+    ("Islamabad", "Islamabad", 33.72148, 73.04329, "PK", "", 1014825, ""),
+    ("Chattogram", "Chattogram", 22.33840, 91.83168, "BD", "", 2581643, "Chittagong,Islamabad"),
 ]
 FIXTURE_COUNTRIES = {"GB": "United Kingdom", "SA": "Saudi Arabia", "PK": "Pakistan", "BR": "Brazil",
                      "FJ": "Fiji", "WS": "Samoa", "SJ": "Svalbard and Jan Mayen", "CH": "Switzerland",
-                     "PL": "Poland", "TD": "Chad"}
+                     "PL": "Poland", "TD": "Chad", "BD": "Bangladesh"}
 FIXTURE_ADMIN1 = {"GB.ENG": "England", "SA.14": "Makkah Region", "SA.05": "Madinah Region",
                   "PK.04": "Punjab", "BR.27": "São Paulo", "FJ.C": "Central", "WS.11": "Tuamasaga",
                   "CH.ZH": "Zurich"}
@@ -204,13 +211,14 @@ def write(places, countries, admin1, out):
         name_off = len(names)
         names += struct.pack("<H", len(nb)) + nb
         first_key_off = None
-        for k in keys_for(name, ascii_name, alternates, pop) or [b""]:
+        for k, alt in keys_for(name, ascii_name, alternates, pop) or [(b"", False)]:
             key_off = len(keys)
             keys += struct.pack("<B", len(k)) + k
             if first_key_off is None:
                 first_key_off = key_off
             if k:
-                entries.append((k, -pop, ri, key_off))
+                # The top bit marks an alternate name, which ranks lower in the results.
+                entries.append((k, -pop, ri | (0x80000000 if alt else 0), key_off))
         recs += struct.pack("<iiIIIHH", round(lat * 1e6), round(lon * 1e6), min(pop, 0xFFFFFFFF), name_off,
                             first_key_off, country_index[cc], admin_index.get(a1, NO_ADMIN))
         cells[cell_of(lat, lon) + 1] += 1

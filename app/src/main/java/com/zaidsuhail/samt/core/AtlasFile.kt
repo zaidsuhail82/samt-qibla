@@ -103,8 +103,8 @@ class AtlasFile(buffer: ByteBuffer) {
     private fun recLon(i: Int) = b.getInt(offRecords + i * 24 + 4) / 1e6
     private fun recPop(i: Int) = u32(offRecords + i * 24 + 8)
 
-    /** Search entry [i]: a record and one of its names (name, ASCII name or an alternate name). */
-    private fun entryRecord(i: Int) = b.getInt(offSearch + i * 8)
+    /** Search entry [i]: a record and one of its names. The top bit marks an alternate name. */
+    private fun entryRaw(i: Int) = b.getInt(offSearch + i * 8)
 
     private fun entryKey(i: Int): ByteArray {
         val off = offKeys + b.getInt(offSearch + i * 8 + 4)
@@ -182,14 +182,19 @@ class AtlasFile(buffer: ByteBuffer) {
             val mid = (lo + hi) ushr 1
             if (compare(entryKey(mid), qb) < 0) lo = mid + 1 else hi = mid
         }
-        val hits = LinkedHashSet<Int>()
+        // Bigger places first. A match on an old or foreign name counts as a place 30 times smaller, so
+        // "Islamabad" lists the capital before Chattogram, which once had that name.
+        val score = HashMap<Int, Double>()
         var i = lo
-        while (i < searchCount && hits.size < 4000) {
+        while (i < searchCount && score.size < 4000) {
             if (!startsWith(entryKey(i), qb)) break
-            hits.add(entryRecord(i))
+            val raw = entryRaw(i)
+            val rec = raw and 0x7FFFFFFF
+            val s = recPop(rec).toDouble() / (if (raw < 0) ALTERNATE_PENALTY else 1.0)
+            if (s > (score[rec] ?: -1.0)) score[rec] = s
             i++
         }
-        return hits.sortedByDescending { recPop(it) }.take(limit).map { place(it) }
+        return score.entries.sortedByDescending { it.value }.take(limit).map { place(it.key) }
     }
 
     private fun compare(a: ByteArray, q: ByteArray): Int {
@@ -214,6 +219,7 @@ class AtlasFile(buffer: ByteBuffer) {
             'þ' to "th", 'ı' to "i", 'ħ' to "h", 'ŧ' to "t", 'ŀ' to "l", 'ĸ' to "k", 'ŋ' to "n",
         )
         private const val APOSTROPHES = "'’ʼ`´‘ʻ"
+        private const val ALTERNATE_PENALTY = 30.0
         private val MARKS = Regex("\\p{M}+")
         private val NOT_ALNUM = Regex("[^a-z0-9]+")
 

@@ -59,6 +59,11 @@ android {
         compose = true
     }
 
+    testOptions {
+        // The screen test runs the real app on a simulated phone (Robolectric).
+        unitTests.isIncludeAndroidResources = true
+    }
+
     androidResources {
         // The atlas is read straight from the APK, so it must stay uncompressed.
         noCompress.add("bin")
@@ -99,4 +104,9 @@ dependencies {
     implementation("net.sf.geographiclib:GeographicLib-Java:2.0")
 
     testImplementation("junit:junit:4.13.2")
+    testImplementation(composeBom)
+    testImplementation("androidx.compose.ui:ui-test-junit4")
+    testImplementation("androidx.test:core:1.6.1")
+    testImplementation("org.robolectric:robolectric:4.16")
+    debugImplementation("androidx.compose.ui:ui-test-manifest")
 }

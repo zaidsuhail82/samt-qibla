@@ -50,7 +50,7 @@ jobs:
           SAMT_KEY_PASSWORD: ${{ secrets.SAMT_KEY_PASSWORD }}
         run: |
           chmod +x gradlew
-          ./gradlew --no-daemon testDebugUnitTest assembleDebug bundleRelease || { echo "Retrying in 60 s"; sleep 60; ./gradlew --no-daemon testDebugUnitTest assembleDebug bundleRelease; }
+          ./gradlew --no-daemon testDebugUnitTest --tests 'com.zaidsuhail.samt.core.*' assembleDebug bundleRelease || { echo "Retrying in 60 s"; sleep 60; ./gradlew --no-daemon testDebugUnitTest --tests 'com.zaidsuhail.samt.core.*' assembleDebug bundleRelease; }
 
       - name: Check the app has no internet permission
         run: |
@@ -61,11 +61,18 @@ jobs:
             exit 1
           fi
 
+      - name: Draw every screen on a simulated phone
+        continue-on-error: true
+        run: ./gradlew --no-daemon testDebugUnitTest --tests 'com.zaidsuhail.samt.ScreensTest'
+
       - uses: actions/upload-artifact@v4
-        if: failure()
+        if: always()
         with:
-          name: test-reports
-          path: app/build/reports/tests/
+          name: screens
+          path: |
+            app/build/screens/
+            app/build/reports/tests/
+          if-no-files-found: ignore
 
       - uses: actions/upload-artifact@v4
         with:

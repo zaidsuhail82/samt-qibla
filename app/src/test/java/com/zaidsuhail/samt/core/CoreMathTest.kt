@@ -174,7 +174,7 @@ class CoreMathTest {
     fun atlasFixtureFindsPlaces() {
         val bytes = javaClass.getResourceAsStream("/atlas_fixture.bin")!!.readBytes()
         val atlas = AtlasFile(ByteBuffer.wrap(bytes))
-        assertEquals(15, atlas.count)
+        assertEquals(17, atlas.count)
         val (near, km) = atlas.nearest(51.5105, -0.5950)!!
         assertEquals("Slough", near.name)
         assertEquals("Slough, England, United Kingdom", near.fullName)
@@ -200,6 +200,9 @@ class CoreMathTest {
         assertEquals(listOf("London"), atlas.search("lond").map { it.name })
         assertEquals(listOf("London", "Longyearbyen"), atlas.search("lon").map { it.name })
         assertEquals(1, atlas.search("zu").size)
+        // A place's own name ranks above a bigger place's old name
+        assertEquals(listOf("Islamabad", "Chattogram"), atlas.search("islamabad").map { it.name })
+        assertEquals("Chattogram", atlas.search("chittagong").first().name)
         assertEquals("strasse", AtlasFile.normalize("Straße"))
         assertEquals("o hare", AtlasFile.normalize("O Hare"))
         assertEquals("ohare", AtlasFile.normalize("O’Hare"))
