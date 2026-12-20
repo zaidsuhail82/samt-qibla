@@ -126,8 +126,10 @@ class ScreensTest {
 
             open("Choose a place")
             shot(scenario, "7d-atlas")
-            open("Earth")
 
+            // From here on no screen animates without end, so the test clock can run by itself. Scrolling waits
+            // for its animation, which would never finish on a clock that only moves when told to.
+            compose.mainClock.autoAdvance = true
             open("Prayer")
             step(1500)
             shot(scenario, "8-prayer-start")
