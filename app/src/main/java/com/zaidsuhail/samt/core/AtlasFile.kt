@@ -48,6 +48,7 @@ class AtlasFile(buffer: ByteBuffer) {
     private val offKeys: Int
     private val offCountries: Int
     private val offAdmin1: Int
+    private val searchCount: Int
     val dataDate: Int
 
     private val countryCodes: Array<String>
@@ -58,7 +59,7 @@ class AtlasFile(buffer: ByteBuffer) {
         val magic = ByteArray(8)
         b.position(0)
         b.get(magic)
-        require(String(magic, Charsets.US_ASCII) == "SAMTPL01") { "Not a Samt atlas file" }
+        require(String(magic, Charsets.US_ASCII) == "SAMTPL02") { "Not a Samt atlas file" }
         count = b.getInt(8)
         countryCount = b.getInt(12)
         admin1Count = b.getInt(16)
@@ -70,6 +71,7 @@ class AtlasFile(buffer: ByteBuffer) {
         offCountries = b.getInt(40)
         offAdmin1 = b.getInt(44)
         dataDate = b.getInt(56)
+        searchCount = b.getInt(60)
 
         var p = offCountries
         countryCodes = Array(countryCount) { "" }
@@ -101,8 +103,11 @@ class AtlasFile(buffer: ByteBuffer) {
     private fun recLon(i: Int) = b.getInt(offRecords + i * 24 + 4) / 1e6
     private fun recPop(i: Int) = u32(offRecords + i * 24 + 8)
 
-    private fun key(i: Int): ByteArray {
-        val off = offKeys + b.getInt(offRecords + i * 24 + 16)
+    /** Search entry [i]: a record and one of its names (name, ASCII name or an alternate name). */
+    private fun entryRecord(i: Int) = b.getInt(offSearch + i * 8)
+
+    private fun entryKey(i: Int): ByteArray {
+        val off = offKeys + b.getInt(offSearch + i * 8 + 4)
         val len = b.get(off).toInt() and 0xFF
         return bytes(off + 1, len)
     }
@@ -132,14 +137,15 @@ class AtlasFile(buffer: ByteBuffer) {
         val found = ArrayList<Pair<Int, Double>>()
         val latSpan = ceil(maxKm / 111.0).toInt() + 1
         val cosLat = max(0.01, cos(lat * PI / 180.0))
-        val lonSpan = min(180, ceil(maxKm / (111.0 * cosLat)).toInt() + 1)
+        val lonSpan = ceil(maxKm / (111.0 * cosLat)).toInt() + 1
         val li0 = floor(lat + 90.0).toInt().coerceIn(0, 179)
         val lo0 = floor(lon + 180.0).toInt()
+        // Near the poles the search can wrap all the way round: visit each column once.
+        val columns = if (2 * lonSpan + 1 >= 360) (0 until 360).toList() else (-lonSpan..lonSpan).map { Math.floorMod(lo0 + it, 360) }
         for (dl in -latSpan..latSpan) {
             val li = li0 + dl
             if (li < 0 || li > 179) continue
-            for (dlo in -lonSpan..lonSpan) {
-                val lo = Math.floorMod(lo0 + dlo, 360)
+            for (lo in columns) {
                 val cell = li * 360 + lo
                 val s = cellStart(cell)
                 val e = cellStart(cell + 1)
@@ -162,29 +168,29 @@ class AtlasFile(buffer: ByteBuffer) {
         return null
     }
 
-    /** Places whose name starts with [query] (accents and case ignored), biggest first. */
+    /**
+     * Places with a name that starts with [query], biggest first. Accents, case and apostrophes are ignored, and
+     * well-known other names work too ("Mecca" finds Makkah, "Zurich" finds Zürich).
+     */
     fun search(query: String, limit: Int = 30): List<Place> {
         val q = normalize(query)
         if (q.isEmpty()) return emptyList()
         val qb = q.toByteArray(Charsets.US_ASCII)
         var lo = 0
-        var hi = count
+        var hi = searchCount
         while (lo < hi) {
             val mid = (lo + hi) ushr 1
-            if (compare(key(searchRec(mid)), qb) < 0) lo = mid + 1 else hi = mid
+            if (compare(entryKey(mid), qb) < 0) lo = mid + 1 else hi = mid
         }
-        val hits = ArrayList<Int>()
+        val hits = LinkedHashSet<Int>()
         var i = lo
-        while (i < count && hits.size < 4000) {
-            val rec = searchRec(i)
-            if (!startsWith(key(rec), qb)) break
-            hits.add(rec)
+        while (i < searchCount && hits.size < 4000) {
+            if (!startsWith(entryKey(i), qb)) break
+            hits.add(entryRecord(i))
             i++
         }
         return hits.sortedByDescending { recPop(it) }.take(limit).map { place(it) }
     }
-
-    private fun searchRec(i: Int) = b.getInt(offSearch + i * 4)
 
     private fun compare(a: ByteArray, q: ByteArray): Int {
         val n = min(a.size, q.size)
@@ -202,11 +208,25 @@ class AtlasFile(buffer: ByteBuffer) {
     }
 
     companion object {
+        // Letters that do not split into a base letter and an accent. Must match tools/build_atlas.py.
+        private val SPECIAL = mapOf(
+            'ß' to "ss", 'æ' to "ae", 'œ' to "oe", 'ø' to "o", 'ł' to "l", 'đ' to "d", 'ð' to "d",
+            'þ' to "th", 'ı' to "i", 'ħ' to "h", 'ŧ' to "t", 'ŀ' to "l", 'ĸ' to "k", 'ŋ' to "n",
+        )
+        private const val APOSTROPHES = "'’ʼ`´‘ʻ"
+        private val MARKS = Regex("\\p{M}+")
+        private val NOT_ALNUM = Regex("[^a-z0-9]+")
+
+        /** The search form of a name: no accents, lower case, letters and digits only. */
         fun normalize(s: String): String {
-            val n = Normalizer.normalize(s, Normalizer.Form.NFKD)
-                .replace(Regex("\\p{M}+"), "")
-                .lowercase()
-            return n.replace(Regex("[^a-z0-9]+"), " ").trim()
+            val n = MARKS.replace(Normalizer.normalize(s, Normalizer.Form.NFKD), "").lowercase()
+            val sb = StringBuilder(n.length)
+            for (c in n) {
+                if (APOSTROPHES.indexOf(c) >= 0) continue
+                val m = SPECIAL[c]
+                if (m != null) sb.append(m) else sb.append(c)
+            }
+            return NOT_ALNUM.replace(sb, " ").trim()
         }
 
         fun haversineKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {

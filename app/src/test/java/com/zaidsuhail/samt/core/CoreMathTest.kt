@@ -174,7 +174,7 @@ class CoreMathTest {
     fun atlasFixtureFindsPlaces() {
         val bytes = javaClass.getResourceAsStream("/atlas_fixture.bin")!!.readBytes()
         val atlas = AtlasFile(ByteBuffer.wrap(bytes))
-        assertEquals(12, atlas.count)
+        assertEquals(15, atlas.count)
         val (near, km) = atlas.nearest(51.5105, -0.5950)!!
         assertEquals("Slough", near.name)
         assertEquals("Slough, England, United Kingdom", near.fullName)
@@ -184,6 +184,25 @@ class CoreMathTest {
         assertEquals("São Paulo", atlas.search("sao p").first().name)
         assertEquals("Lahore", atlas.search("LAH").first().name)
         assertTrue(atlas.search("zzz").isEmpty())
+        // Accents, special letters, apostrophes and well-known other names
+        assertEquals("Zürich", atlas.search("zurich").first().name)
+        assertEquals("Zürich", atlas.search("Zuerich").first().name)
+        assertEquals("Zürich", atlas.search("ZÜRICH").first().name)
+        assertEquals("Łódź", atlas.search("lodz").first().name)
+        assertEquals("Łódź", atlas.search("Łódź").first().name)
+        assertEquals("N'Djamena", atlas.search("ndjamena").first().name)
+        assertEquals("N'Djamena", atlas.search("N’Djamena").first().name)
+        assertEquals("Makkah", atlas.search("mecca").first().name)
+        assertEquals("Makkah", atlas.search("Makkah").first().name)
+        assertEquals("Medina", atlas.search("madinah").first().name)
+        assertEquals("London", atlas.search("londres").first().name)
+        // A place found by several of its names is listed once
+        assertEquals(listOf("London"), atlas.search("lond").map { it.name })
+        assertEquals(listOf("London", "Longyearbyen"), atlas.search("lon").map { it.name })
+        assertEquals(1, atlas.search("zu").size)
+        assertEquals("strasse", AtlasFile.normalize("Straße"))
+        assertEquals("o hare", AtlasFile.normalize("O Hare"))
+        assertEquals("ohare", AtlasFile.normalize("O’Hare"))
         // Across the date line: Apia is closer to a point just west of 180 than Suva is to it
         val (dateline, _) = atlas.nearest(-14.0, -171.0)!!
         assertEquals("Apia", dateline.name)

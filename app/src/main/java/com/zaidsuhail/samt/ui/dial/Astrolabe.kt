@@ -139,7 +139,7 @@ private fun DialFace(qibla: Double?, rotationDeg: () -> Float, disturbed: Boolea
             Canvas(Modifier.fillMaxSize()) {
                 val s = size.minDimension / 360f
                 val c = Offset(size.width / 2, size.height / 2)
-                val a = Math.toRadians((qibla + rotationDeg()).toDouble())
+                val a = Math.toRadians(qibla + rotationDeg())
                 val p = Offset(c.x + (108f * s * sin(a)).toFloat(), c.y - (108f * s * cos(a)).toFloat())
                 drawKaaba(p, 25f * s)
             }

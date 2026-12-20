@@ -13,7 +13,7 @@ Developed by Muhammad Zaid Suhail.
 - **Checks on the compass.** The measured field strength and dip are compared with the model. When they do not match (metal nearby), the app says so.
 - **Without the compass.** The sun, the moon or a shadow give the true direction from their computed positions. After a fix, the gyroscope holds the direction for several minutes, so metal no longer matters.
 - **Rooms.** Measure a wall once and the Qibla is given as an angle from that wall.
-- **Offline atlas.** About 185,000 towns and cities from GeoNames, searchable with no internet.
+- **Offline atlas.** About 238,000 towns and cities from GeoNames, searchable with no internet. Accents and well-known other names work too ("Mecca" finds Makkah).
 
 ## Build
 

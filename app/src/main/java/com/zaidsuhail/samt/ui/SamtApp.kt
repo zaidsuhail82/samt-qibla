@@ -17,11 +17,15 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
 import com.zaidsuhail.samt.SamtViewModel
+import com.zaidsuhail.samt.data.CrashLog
 import com.zaidsuhail.samt.ui.components.BottomNav
+import com.zaidsuhail.samt.ui.components.CrashDialog
 import com.zaidsuhail.samt.ui.components.Tab
 import com.zaidsuhail.samt.ui.screens.AtlasScreen
 import com.zaidsuhail.samt.ui.screens.CalibrateScreen
@@ -46,6 +50,8 @@ private fun Screen.tab(): Tab? = when (this) {
 @Composable
 fun SamtApp(vm: SamtViewModel) {
     SamtTheme {
+        val context = LocalContext.current
+        var crash by remember { mutableStateOf(CrashLog.take(context)) }
         var screen by rememberSaveable { mutableStateOf(Screen.QIBLA) }
         var previous by rememberSaveable { mutableStateOf(Screen.QIBLA) }
         fun go(s: Screen) {
@@ -108,6 +114,7 @@ fun SamtApp(vm: SamtViewModel) {
                             }
                         }
                     }
+                    crash?.let { CrashDialog(it) { crash = null } }
                     if (screen != Screen.SKY) {
                         BottomNav(screen.tab()) { t ->
                             go(
