@@ -453,7 +453,7 @@ def card():
     o.append(mark)
     for i, line in enumerate(["An offline Qibla compass with exact prayer times. It finds the",
                               "shortest path to the Kaaba over the real shape of the Earth."]):
-        t, _ = text(line, "body", 24, 44, 478 + i * 34, TEXT2)
+        t, _ = text(line, "body", 26, 44, 479 + i * 35, TEXT2)
         o.append(t)
     o.append("</g>")
     o.append(f'<rect x=".75" y=".75" width="{W - 1.5}" height="{H - 1.5}" rx="12" fill="none" stroke="#2A3B6E" stroke-width="1.5"/>')
