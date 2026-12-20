@@ -167,6 +167,15 @@ class ScreensTest {
             shot(scenario, "8j-prayer-day-night")
             open("Night look")
             step(800)
+            // The sky at set moments: midday, sunset, the shafaq, late dusk.
+            compose.onNodeWithText("Times for".uppercase()).performScrollTo()
+            for ((alt, name) in listOf(35.0 to "8k-sky-day", 1.5 to "8l-sky-sunset", -8.0 to "8m-sky-shafaq", -14.0 to "8n-sky-late-dusk")) {
+                com.zaidsuhail.samt.ui.theme.SkyClock.fixedAltitude = alt
+                step(1600)
+                shot(scenario, name)
+            }
+            com.zaidsuhail.samt.ui.theme.SkyClock.fixedAltitude = null
+            step(800)
             widget(app)
             compose.onNodeWithContentDescription("Prayer alerts").performScrollTo().performClick()
             step(1500)

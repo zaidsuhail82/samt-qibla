@@ -129,6 +129,11 @@ fun SamtTheme(mode: ThemeMode = ThemeMode.NIGHT, content: @Composable () -> Unit
     )
 }
 
+/** Holds the sky at a chosen sun altitude instead of the real one, for pictures of each kind of sky in the tests. */
+object SkyClock {
+    var fixedAltitude by mutableStateOf<Double?>(null)
+}
+
 /** The clear sky's colours for the Prayer tab: zenith, middle and horizon, and how far the sun is below the horizon. */
 data class SkyPaint(val zenith: Color, val mid: Color, val horizon: Color, val sunAltitude: Double) {
     /** 0 for a black sky, 1 for white: how light the sky is behind the top of the screen. */

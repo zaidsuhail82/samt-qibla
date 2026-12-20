@@ -30,6 +30,7 @@ import com.zaidsuhail.samt.core.SkyColours
 import com.zaidsuhail.samt.core.SunCalc
 import com.zaidsuhail.samt.ui.screens.MathsScreen
 import com.zaidsuhail.samt.ui.theme.Palette
+import com.zaidsuhail.samt.ui.theme.SkyClock
 import com.zaidsuhail.samt.ui.theme.SkyPaint
 import kotlinx.coroutines.delay
 import com.zaidsuhail.samt.SamtViewModel
@@ -123,9 +124,10 @@ fun SamtApp(vm: SamtViewModel) {
         val skyLat = prayer.mosque?.lat ?: place.lat
         val skyLon = prayer.mosque?.lon ?: place.lon
         val skyReady = prayer.mosque != null || place.ready
+        val fixedSky = SkyClock.fixedAltitude
         val sky = if (screen == Screen.PRAYER && skyReady && vm.splashDone) {
-            remember(skyLat, skyLon, minute) {
-                val alt = SunCalc.position(minute, skyLat, skyLon).altitude
+            remember(skyLat, skyLon, minute, fixedSky) {
+                val alt = fixedSky ?: SunCalc.position(minute, skyLat, skyLon).altitude
                 val c = SkyColours.at(alt)
                 SkyPaint(Color(0xFF000000.toInt() or c[0]), Color(0xFF000000.toInt() or c[1]), Color(0xFF000000.toInt() or c[2]), alt)
             }

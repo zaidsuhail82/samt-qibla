@@ -390,7 +390,9 @@ fun DetailsScreen(vm: SamtViewModel, onBack: () -> Unit, onMaths: () -> Unit = {
                 Spacer(Modifier.height(4.dp))
                 Text(
                     "GeographicLib by Charles Karney (MIT licence). World Magnetic Model 2025 by NOAA and the British Geological Survey " +
-                        "(public domain). Place names from GeoNames (geonames.org), CC BY 4.0. Fonts: Reem Kufi, Amiri, Cormorant Garamond " +
+                        "(public domain). Place names from GeoNames (geonames.org), CC BY 4.0. Mosques from OpenStreetMap " +
+                        "(© OpenStreetMap contributors, ODbL) and Wikidata (CC0). Sky colours from a physical model after Bruneton and " +
+                        "Hillaire, with the ASTM G-173 sun and ozone data from the University of Bremen. Fonts: Reem Kufi, Amiri, Cormorant Garamond " +
                         "and EB Garamond (SIL Open Font Licence).",
                     style = Type.caption,
                 )

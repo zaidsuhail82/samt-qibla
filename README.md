@@ -67,15 +67,18 @@ Developed by Muhammad Zaid Suhail.
 
 ## Prayer times
 
-Every time is worked out on the phone from the sun's position (NOAA's solar equations), for the exact spot and date. No timetable is downloaded.
+Every time is worked out on the phone from the sun's position, for the exact spot and second. No timetable is downloaded.
 
 - **Sunrise and Maghrib** are when the sun's top edge touches the horizon: 0.833° below it, allowing for the air bending the light.
-- **Zawal** is while the sun's disc crosses its highest point, about two minutes. **Dhuhr** starts once its trailing edge has passed. Many timetables add a few minutes either side to be safe; the app shows the exact crossing.
-- **Asr** is when a shadow equals the object's length plus its noon shadow. The **Hanafi** Asr, at twice the length, is shown too.
-- **Fajr and Isha** depend on how far below the horizon the sun must be for dawn's first light and dusk's last, and scholars set this differently. The app shows every common method side by side: Muslim World League, Moonsighting Committee, ISNA, Karachi, Egypt, Umm al-Qura, Kuwait, Qatar, Singapore and Tehran.
-- **High latitudes.** Where the sky never gets dark enough, as in UK summers, a night rule gives Fajr and Isha from a share of the night.
+- **Zawal** is while the sun's disc crosses its highest point, about two minutes. **Dhuhr** starts once its trailing edge has passed.
+- **Asr** is when a shadow equals the object's length plus its noon shadow (twice the length for the Hanafi Asr). Shadows are cast by the sun as you see it, so both shadows are taken from the sun lifted by the air, which most apps leave out.
+- **Fajr and Isha** depend on how dark the sky must be. The app groups the methods: by the seasons (the Moonsighting Committee, with the general, red and white shafaq) and by a fixed angle (Muslim World League, ISNA, Karachi, Egypt, Umm al-Qura, Kuwait, Qatar, Singapore, Tehran).
+- **Summer nights.** Where the sign never comes, as in UK summers, the app uses the local relative estimation agreed by the Muslim World League Fiqh Council and the International Astronomical Center (2009): the real time whenever the sign is there, however late, and on nights it never comes, this place's own share of the night, averaged over the year, with 5-minute steps so nothing jumps. The classic seventh, middle and angle rules are there too.
+- **The night.** Its middle counted from sunset to Fajr (and to sunrise, which some use), Tahajjud in the last third, and the prayer of Dawud.
 
-This is why mosques and apps can differ. In Slough on 20 December 2026, the Muslim World League puts Isha at 17:53, while the Moonsighting Committee puts it at 17:34. Start times are rounded up to the minute, so nobody starts early; you can turn on the exact second.
+In Slough on 20 December 2026 the Muslim World League puts Isha at 17:53 and the Moonsighting Committee at 17:34. In June the sun there never gets 17° below the horizon; the app shows how each rule handles that, with the year's numbers for that exact place. The maths screen in the app gives every formula with today's values.
+
+The Prayer tab takes the colour of the real sky over you, worked out from sunlight scattering in the air (Rayleigh and haze), ozone absorption and the Earth's shadow, for the sun's exact depth below the horizon. A home screen widget shows the next prayer with a countdown.
 
 The Hijri date follows the Umm al-Qura calendar. Where the month starts by local moon sighting, it can differ by a day.
 
@@ -139,7 +142,8 @@ The unit tests check the maths against outside references:
 - GeographicLib by Charles Karney, MIT licence
 - World Magnetic Model 2025 by NOAA and the British Geological Survey, public domain
 - Place names from [GeoNames](https://www.geonames.org), CC BY 4.0
-- Mosque list from [Wikidata](https://www.wikidata.org), CC0
+- Mosques from [OpenStreetMap](https://www.openstreetmap.org/copyright) (© OpenStreetMap contributors, ODbL) and [Wikidata](https://www.wikidata.org), CC0
+- Sky colours from a physical model after Bruneton's precomputed atmospheric scattering (sunlight spectrum ASTM G-173, ozone cross-sections from the University of Bremen) and Hillaire's multiple scattering
 - adhan-js, MIT licence, used only as a reference in the tests
 - Fonts: Reem Kufi, Amiri, Cormorant Garamond and EB Garamond, SIL Open Font Licence
 
