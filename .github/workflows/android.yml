@@ -74,6 +74,18 @@ jobs:
             app/build/reports/tests/
           if-no-files-found: ignore
 
+      - name: Keep the screen pictures on a draft release
+        if: github.ref == 'refs/heads/main' && hashFiles('app/build/screens/*.png') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate -q '.[] | select(.tag_name == "ci-screens") | .id'); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+          done
+          gh release create ci-screens app/build/screens/*.png --draft --target "$GITHUB_SHA" \
+            --title "Screens from the build" \
+            --notes "Each screen drawn on a simulated phone during the build. This is a draft, so only you can see it."
+
       - uses: actions/upload-artifact@v4
         with:
           name: samt-qibla-test-apk
