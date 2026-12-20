@@ -98,6 +98,11 @@ def claim_ids(e, prop):
 
 # Kept whatever the records say: Hagia Sophia (a mosque again since 2020) and the Ibrahimi Mosque in Hebron.
 ALWAYS = {"Q12506", "Q204200"}
+# The app leaves out the mosques of the Ahmadiyya movement (Qadiani and Lahori). Most are found through
+# their religion, owner or operator on Wikidata; these are listed by hand in case a record lacks those.
+AHMADI = ("ahmadiyya", "ahmadi ", "qadiani", "qadian")
+AHMADI_QIDS = {"Q1365569", "Q2368416"}  # Fazl Mosque (The London Mosque), Baitul Futuh
+AHMADI_NAMES = ("baitul futuh", "the london mosque", "fazl mosque", "mubarak mosque, tilford")
 # Working mosques whose records still carry an old museum or destroyed state (Trabzon since 2013; Baku rebuilt in the 1990s).
 ALWAYS_NAMES = ("hagia sophia", "bibi-heybat")
 MOSQUE_WORDS = ("mosque", "masjid", "jami", "camii", "cami ", "mezquita", "mescid", "džamija", "xhamia", "hagia sophia", "jama ")
@@ -155,11 +160,14 @@ def main():
         it["places"] = claim_ids(e, "P131")
         it["types"] = claim_ids(e, "P31")
         it["use"] = claim_ids(e, "P5817")
+        # Religion, owner and operator: used to leave out the mosques of the Ahmadiyya movement.
+        it["faith"] = claim_ids(e, "P140") + claim_ids(e, "P127") + claim_ids(e, "P137")
         it["ended"] = bool(e.get("claims", {}).get("P576"))
         refs.update(it["countries"])
         refs.update(it["places"][:1])
         refs.update(it["types"])
         refs.update(it["use"])
+        refs.update(it["faith"])
     names = entities(refs, "labels")
 
     def why_not(qid, it):
@@ -174,6 +182,9 @@ def main():
             return "listed"
         n = it["en"].lower()
         named_mosque = any(w in n for w in MOSQUE_WORDS)
+        faith = " ".join(label(names.get(f, {}), "en").lower() for f in it["faith"])
+        if any(w in faith or w in n for w in AHMADI) or qid in AHMADI_QIDS or any(n.startswith(x) for x in AHMADI_NAMES):
+            return "Ahmadiyya"
         if it["ended"] and not n.startswith("jameh mosque"):
             return "demolished or closed"
         for u in it["use"]:

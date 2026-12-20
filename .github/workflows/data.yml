@@ -6,12 +6,15 @@ on:
 jobs:
   fetch:
     runs-on: ubuntu-latest
+    timeout-minutes: 300
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@v5
       - name: Query Wikidata
         run: python3 tools/fetch_mosques.py
+      - name: Query OpenStreetMap
+        run: python3 tools/fetch_osm_mosques.py
       - name: Keep the result on a draft release
         env:
           GH_TOKEN: ${{ github.token }}
@@ -19,5 +22,5 @@ jobs:
           for id in $(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate -q '.[] | select(.tag_name == "ci-data") | .id'); do
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
           done
-          gh release create ci-data tools/data/mosques.tsv --draft --target "$GITHUB_SHA" \
-            --title "Data from the build" --notes "Mosque list fetched from Wikidata. Draft, so only you can see it."
+          gh release create ci-data tools/data/mosques.tsv tools/data/mosques-osm.tsv.gz --draft --target "$GITHUB_SHA" \
+            --title "Data from the build" --notes "Mosque lists fetched from Wikidata and OpenStreetMap. Draft, so only you can see it."
