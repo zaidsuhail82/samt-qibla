@@ -29,6 +29,7 @@ import com.zaidsuhail.samt.ui.art.ArtData
 import com.zaidsuhail.samt.ui.components.drawKaaba
 import com.zaidsuhail.samt.ui.components.pathOf
 import com.zaidsuhail.samt.ui.theme.Palette
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.math.sqrt
@@ -84,7 +85,7 @@ private class DialPaths(
 
 private fun buildPaths(): DialPaths {
     val blade = Path().apply {
-        moveTo(0f, -94f); lineTo(5.6f, -80f); lineTo(3.3f, -26f); lineTo(0f, -19f); lineTo(-3.3f, -26f); lineTo(-5.6f, -80f); close()
+        moveTo(0f, -84f); lineTo(5.6f, -71f); lineTo(3.3f, -26f); lineTo(0f, -19f); lineTo(-3.3f, -26f); lineTo(-5.6f, -71f); close()
     }
     val tail = Path().apply {
         moveTo(0f, 19f); lineTo(3f, 25f); lineTo(2.2f, 56f); lineTo(0f, 63f); lineTo(-2.2f, 56f); lineTo(-3f, 25f); close()
@@ -140,8 +141,8 @@ private fun DialFace(qibla: Double?, rotationDeg: () -> Float, disturbed: Boolea
                 val s = size.minDimension / 360f
                 val c = Offset(size.width / 2, size.height / 2)
                 val a = Math.toRadians(qibla + rotationDeg())
-                val p = Offset(c.x + (108f * s * sin(a)).toFloat(), c.y - (108f * s * cos(a)).toFloat())
-                drawKaaba(p, 25f * s)
+                val p = Offset(c.x + (KAABA_RADIUS * s * sin(a)).toFloat(), c.y - (KAABA_RADIUS * s * cos(a)).toFloat())
+                drawKaaba(p, KAABA_SIZE * s)
             }
         }
         // Fixed glass, hairline and centre pin.
@@ -188,14 +189,31 @@ private fun DrawScope.drawLimbAndPlate() {
     drawCircle(Color(0xFF1E1402), 135f, Offset.Zero, style = Stroke(1.2f))
 }
 
-private fun DrawScope.drawArtAt(path: Path, art: Art, angle: Float, radius: Float, color: Color) {
+// Where the Kaaba sits on the alidade, and how big it is, in dial units (the dial is 360 across).
+private const val KAABA_RADIUS = 104f
+private const val KAABA_SIZE = 38f
+
+// Lettering is drawn larger than it was shaped, so it reads easily on a phone.
+private const val RIM_SCALE = 1.4f
+private const val DEGREE_SCALE = 1.4f
+private const val KUFIC_SCALE = 1.3f
+private const val LATIN_SCALE = 1.35f
+
+/** Draws a shaped word or numeral centred at [radius] on the line at [angle], turned to follow the circle. */
+private fun DrawScope.drawArtAt(path: Path, art: Art, angle: Float, radius: Float, color: Color, scale: Float = 1f) {
     val cx = (art.x0 + art.x1) / 2f
     val cy = (art.y0 + art.y1) / 2f
     withTransform({
         rotate(angle, pivot = Offset.Zero)
-        translate(-cx, -radius - cy)
+        translate(0f, -radius)
+        scale(scale, scale, pivot = Offset.Zero)
+        translate(-cx, -cy)
     }) { drawPath(path, color) }
 }
+
+/** True when a label at [angle] would sit under the Kaaba or the alidade, [clear] degrees either side. */
+private fun underKaaba(angle: Int, qibla: Float?, clear: Float): Boolean =
+    qibla != null && abs(((angle - qibla) % 360f + 540f) % 360f - 180f) < clear
 
 private fun DrawScope.drawEngraving(p: DialPaths, qibla: Float?) {
     val eng = Palette.Engrave
@@ -219,7 +237,7 @@ private fun DrawScope.drawEngraving(p: DialPaths, qibla: Float?) {
         )
     }
     // Arabic numerals on the rim, every 10 degrees
-    for ((d, art) in ArtData.rimNumerals) drawArtAt(p.rim.getValue(d), art, d.toFloat(), 158.6f, eng)
+    for ((d, art) in ArtData.rimNumerals) drawArtAt(p.rim.getValue(d), art, d.toFloat(), 158.6f, eng, RIM_SCALE)
     drawPath(p.north, eng)
 
     // Engraved lines on the lapis plate
@@ -234,9 +252,15 @@ private fun DrawScope.drawEngraving(p: DialPaths, qibla: Float?) {
         val cy = -cos(a).toFloat()
         drawLine(gold.copy(alpha = 0.2f), Offset(sx * 88f, cy * 88f), Offset(sx * 131.5f, cy * 131.5f), 0.5f)
     }
-    for ((d, art) in ArtData.degreeNumbers) drawArtAt(p.degrees.getValue(d), art, d.toFloat(), 121f, Palette.Text.copy(alpha = 0.8f))
-    for ((d, art) in ArtData.cardinalArabic) drawArtAt(p.cardinal.getValue(d), art, d.toFloat(), 118f, gold)
-    for ((d, art) in ArtData.cardinalLatin) drawArtAt(p.latin.getValue(d), art, d.toFloat(), 101f, Palette.Text)
+    for ((d, art) in ArtData.degreeNumbers) {
+        if (!underKaaba(d, qibla, 15f)) drawArtAt(p.degrees.getValue(d), art, d.toFloat(), 121f, Palette.Text.copy(alpha = 0.85f), DEGREE_SCALE)
+    }
+    for ((d, art) in ArtData.cardinalArabic) {
+        if (!underKaaba(d, qibla, 20f)) drawArtAt(p.cardinal.getValue(d), art, d.toFloat(), 118f, gold, KUFIC_SCALE)
+    }
+    for ((d, art) in ArtData.cardinalLatin) {
+        if (!underKaaba(d, qibla, 16f)) drawArtAt(p.latin.getValue(d), art, d.toFloat(), 101f, Palette.Text, LATIN_SCALE)
+    }
 
     // The alidade, pointing at the Qibla bearing
     if (qibla != null) {
@@ -248,13 +272,13 @@ private fun DrawScope.drawEngraving(p: DialPaths, qibla: Float?) {
             )
             drawPath(p.blade, metal)
             drawPath(p.blade, Color(0xFF4A3410), style = Stroke(0.7f))
-            drawLine(Color(0xB34A3410), Offset(0f, -86f), Offset(0f, -27f), 0.6f)
-            drawRect(metal, Offset(-9.5f, -66f), Size(19f, 3.4f))
-            drawRect(Color(0xFF4A3410), Offset(-9.5f, -66f), Size(19f, 3.4f), style = Stroke(0.5f))
+            drawLine(Color(0xB34A3410), Offset(0f, -78f), Offset(0f, -27f), 0.6f)
+            drawRect(metal, Offset(-9.5f, -60f), Size(19f, 3.4f))
+            drawRect(Color(0xFF4A3410), Offset(-9.5f, -60f), Size(19f, 3.4f), style = Stroke(0.5f))
             drawPath(p.tail, Palette.Silver.copy(alpha = 0.7f))
             drawCircle(Palette.Ink, 2.6f, Offset(0f, 59f))
             drawCircle(Palette.Silver.copy(alpha = 0.8f), 2.6f, Offset(0f, 59f), style = Stroke(0.8f))
-            drawLine(Palette.GoldBright, Offset(0f, -122f), Offset(0f, -138.5f), 1.6f, cap = StrokeCap.Round)
+            drawLine(Palette.GoldBright, Offset(0f, -125f), Offset(0f, -138.5f), 1.6f, cap = StrokeCap.Round)
             drawPath(p.tip, Palette.GoldBright)
         }
     }

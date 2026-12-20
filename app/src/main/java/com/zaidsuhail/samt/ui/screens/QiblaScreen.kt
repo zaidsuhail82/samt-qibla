@@ -7,6 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
@@ -179,7 +180,8 @@ fun QiblaScreen(
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center,
         ) {
-            val dialW = min(maxWidth - 48.dp, (maxHeight - 200.dp) / 1.115f).coerceAtLeast(180.dp)
+            // The compass is the main thing: as wide as the screen allows, leaving room for the lines below it.
+            val dialW = min(maxWidth - 16.dp, (maxHeight - 150.dp) / 1.115f).coerceAtLeast(180.dp)
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 AstrolabeInstrument(
                     qibla = qibla,
@@ -194,7 +196,7 @@ fun QiblaScreen(
                     },
                     modifier = Modifier.width(dialW),
                 )
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(8.dp))
                 Cartouche(Modifier.width(300.dp)) {
                     when {
                         qibla == null -> Text("Finding your location", style = Type.value)
@@ -214,11 +216,11 @@ fun QiblaScreen(
                         }
                     }
                 }
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(8.dp))
                 SmallCaps("Qibla · from true north")
                 Text(
                     if (qibla == null) "—" else "${Angles.fmt(qibla, 2)}°",
-                    style = Type.bigNumber,
+                    style = Type.bigNumber.copy(fontSize = 42.sp, lineHeight = 44.sp),
                     modifier = Modifier.clickable(role = Role.Button, onClick = onDetails),
                 )
                 if (qibla != null) Text(Angles.fromEastWest(qibla), style = Type.bodySmall, textAlign = TextAlign.Center)
@@ -229,7 +231,8 @@ fun QiblaScreen(
             Jadwal(
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 22.dp, vertical = 10.dp),
+                    .padding(horizontal = 22.dp, vertical = 8.dp),
+                padding = PaddingValues(horizontal = 14.dp, vertical = 8.dp),
             ) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     LineIcon("pin", Palette.Gold, 20.dp)
