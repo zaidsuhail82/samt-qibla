@@ -177,6 +177,17 @@ class ScreensTest {
             com.zaidsuhail.samt.ui.theme.SkyClock.fixedAltitude = null
             step(800)
             widget(app)
+
+            // The other tabs in the day look. The compass animates without end, so the clock goes back to manual.
+            compose.mainClock.autoAdvance = false
+            open("Day look")
+            step(1200)
+            for ((tab, name) in listOf("Qibla" to "11-qibla-day", "Earth" to "11b-earth-day", "Sun" to "11c-sun-day", "Room" to "11d-room-day")) {
+                open(tab)
+                point(sensors, rotation, 100.0)
+                step(1500)
+                shot(scenario, name)
+            }
             compose.onNodeWithContentDescription("Prayer alerts").performScrollTo().performClick()
             step(1500)
             compose.onNodeWithText("Try the alert sound").performScrollTo()

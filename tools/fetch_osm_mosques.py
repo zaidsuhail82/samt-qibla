@@ -65,16 +65,32 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tile", type=int, default=10)
     ap.add_argument("--no-global", action="store_true")
+    ap.add_argument("--bbox", help="south,west,north,east: only this area, in 2 degree boxes")
+    ap.add_argument("--out", default=OUT)
     a = ap.parse_args()
+    out = a.out
     rows = {}
     missing = []
-    # One request for the whole world uses the tag index and is often quicker than many boxes.
-    text = None if a.no_global else fetch(query(None, 1800), 4, 1800)
+    if a.bbox:
+        s0, w0, n0, e0 = (float(x) for x in a.bbox.split(","))
+        tiles = []
+        lat = s0
+        while lat < n0:
+            lon = w0
+            while lon < e0:
+                tiles.append((lat, lon, min(lat + 2, n0), min(lon + 2, e0)))
+                lon += 2
+            lat += 2
+        text = None
+    else:
+        tiles = None
+        # One request for the whole world uses the tag index and is often quicker than many boxes.
+        text = None if a.no_global else fetch(query(None, 1800), 4, 1800)
     if text:
         print(f"whole world in one request: {take(text, rows)} mosques", file=sys.stderr)
     else:
         t = a.tile
-        tiles = [(s, w, min(s + t, 90), w + t) for s in range(-60, 90, t) for w in range(-180, 180, t)]
+        tiles = tiles or [(s, w, min(s + t, 90), w + t) for s in range(-60, 90, t) for w in range(-180, 180, t)]
         for b in tiles:
             text = fetch(query(b, 600), 3, 600)
             if text is None:
@@ -96,15 +112,15 @@ def main():
                     print(f"piece {sub}: {take(text, rows)} mosques ({len(rows)} so far)", file=sys.stderr)
                 time.sleep(2)
         missing = still
-    os.makedirs(os.path.dirname(OUT), exist_ok=True)
-    with gzip.open(OUT, "wt", encoding="utf-8", newline="") as f:
+    os.makedirs(os.path.dirname(out), exist_ok=True)
+    with gzip.open(out, "wt", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
         w.writerow(["type", "id", "lat", "lon"] + FIELDS)
         for r in rows.values():
             w.writerow([c.replace("\t", " ").replace("\n", " ") for c in r])
     with open(MISSING, "w") as f:
         f.write("".join(f"{b}\n" for b in missing))
-    print(f"wrote {OUT}: {len(rows)} mosques, {os.path.getsize(OUT)} bytes; {len(missing)} areas missing")
+    print(f"wrote {out}: {len(rows)} mosques, {os.path.getsize(out)} bytes; {len(missing)} areas missing")
     if not rows:
         raise SystemExit(1)
 
