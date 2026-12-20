@@ -212,5 +212,7 @@ class ScreensTest {
             drawn!!
         }
         File(out, "$name.png").outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        bitmap.recycle()
+        System.gc()
     }
 }

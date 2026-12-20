@@ -62,6 +62,8 @@ android {
     testOptions {
         // The screen test runs the real app on a simulated phone (Robolectric).
         unitTests.isIncludeAndroidResources = true
+        // The screen test draws full-size pictures of every screen on a simulated phone.
+        unitTests.all { it.maxHeapSize = "4g" }
     }
 
     androidResources {

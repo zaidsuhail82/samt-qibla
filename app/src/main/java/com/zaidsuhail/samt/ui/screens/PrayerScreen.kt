@@ -214,7 +214,7 @@ fun PrayerScreen(vm: SamtViewModel, onMosques: () -> Unit, onAtlas: () -> Unit) 
     }
 
     Column(Modifier.fillMaxSize()) {
-        Header(ArtData.titlePrayer, "مواقيت الصلاة", "PRAYER TIMES · FROM THE SUN, FOR THIS SPOT")
+        Header(ArtData.titlePrayer, "مواقيت الصلاة", "PRAYER TIMES · FOR THIS SPOT")
         Column(
             Modifier
                 .fillMaxSize()

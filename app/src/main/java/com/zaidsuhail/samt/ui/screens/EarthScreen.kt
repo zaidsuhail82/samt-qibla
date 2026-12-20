@@ -7,6 +7,8 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -65,11 +67,13 @@ import com.zaidsuhail.samt.core.AtlasFile
 import com.zaidsuhail.samt.core.Globe
 import com.zaidsuhail.samt.core.Kaaba
 import com.zaidsuhail.samt.core.NeedleSpring
+import com.zaidsuhail.samt.core.SunCalc
 import com.zaidsuhail.samt.ui.art.ArtData
 import com.zaidsuhail.samt.ui.components.Cartouche
 import com.zaidsuhail.samt.ui.components.Dot
 import com.zaidsuhail.samt.ui.components.FrameIconButton
 import com.zaidsuhail.samt.ui.components.Header
+import com.zaidsuhail.samt.ui.components.Jadwal
 import com.zaidsuhail.samt.ui.components.LineIcon
 import com.zaidsuhail.samt.ui.components.NoticeLine
 import com.zaidsuhail.samt.ui.components.drawKaaba
@@ -177,7 +181,7 @@ fun EarthScreen(vm: SamtViewModel, onAtlas: () -> Unit, onCalibrate: () -> Unit,
 
     Column(Modifier.fillMaxSize()) {
         Header(
-            ArtData.titleEarth, "الأرض", "THE EARTH · THE SHORTEST WAY TO THE KAABA",
+            ArtData.titleEarth, "الأرض", "EARTH · THE WAY TO THE KAABA",
             left = { FrameIconButton("pin", "Choose a place", onAtlas) },
             right = { FrameIconButton("search", if (closer) "Whole Earth" else "Closer view") { closer = !closer } },
         )
@@ -201,7 +205,7 @@ fun EarthScreen(vm: SamtViewModel, onAtlas: () -> Unit, onCalibrate: () -> Unit,
                 .fillMaxWidth(),
             contentAlignment = Alignment.Center,
         ) {
-            val side = min(maxWidth.value - 16f, maxHeight.value - 132f).coerceAtLeast(200f).dp
+            val side = min(maxWidth.value - 16f, maxHeight.value - 196f).coerceAtLeast(200f).dp
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 GlobeView(
                     lat0 = lat0,
@@ -236,17 +240,41 @@ fun EarthScreen(vm: SamtViewModel, onAtlas: () -> Unit, onCalibrate: () -> Unit,
                         }
                     }
                 }
-                Spacer(Modifier.height(8.dp))
-                if (qibla != null) {
-                    Text(
-                        "${Angles.group(km, 0)} km to the Kaaba along the Earth's surface, starting at ${Angles.fmt(qibla, 2)}° from true north",
-                        style = Type.bodySmall,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.padding(horizontal = 24.dp),
-                    )
+                Spacer(Modifier.height(10.dp))
+                val q = place.qibla
+                if (q != null) {
+                    val kaabaSun = SunCalc.position(minute * 60_000, Kaaba.LAT, Kaaba.LON).altitude
+                    val sky = when {
+                        kaabaSun > -0.833 -> "day"
+                        kaabaSun > -18.0 -> "twilight"
+                        else -> "night"
+                    }
+                    Jadwal(
+                        Modifier
+                            .width(side)
+                            .padding(horizontal = 6.dp),
+                        padding = PaddingValues(horizontal = 12.dp, vertical = 6.dp),
+                    ) {
+                        Row {
+                            Fact("Qibla from true north", "${Angles.fmt(q.bearing, 2)}°", Modifier.weight(1f))
+                            Fact("Along the Earth", "${Angles.group(km, 0)} km", Modifier.weight(1f), end = true)
+                        }
+                        Row {
+                            Fact("In Makkah now", "${makkahTime(minute * 60_000)}, $sky", Modifier.weight(1f))
+                            Fact("You, seen from the Kaaba", "${Angles.fmt(q.bearingFromKaaba, 1)}°", Modifier.weight(1f), end = true)
+                        }
+                    }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun Fact(label: String, value: String, modifier: Modifier = Modifier, end: Boolean = false) {
+    Column(modifier.padding(vertical = 4.dp), horizontalAlignment = if (end) Alignment.End else Alignment.Start) {
+        Text(label, style = Type.caption.copy(fontSize = 11.sp))
+        Text(value, style = Type.value.copy(fontSize = 18.sp, color = Palette.Gold))
     }
 }
 
@@ -488,6 +516,17 @@ private fun placeLabels(
         c + Offset(sin(a).toFloat(), -cos(a).toFloat()) * rr
     }
     kaabaAt?.let { taken.add(Rect(it, 15 * dp)) }
+    if (qibla != null) {
+        val a = Math.toRadians(qibla)
+        val dir = Offset(sin(a).toFloat(), -cos(a).toFloat())
+        val ang = km / EARTH_KM
+        val len = min(if (ang >= Math.PI / 2) r else (k * sin(ang)).toFloat(), r)
+        var t = 10 * dp
+        while (t < len) {
+            taken.add(Rect(c + dir * t, 4 * dp))
+            t += 7 * dp
+        }
+    }
 
     fun style(sizeSp: Float, color: Color, spacing: Float, bold: Boolean = false, display: Boolean = false) = TextStyle(
         fontFamily = if (display) Fonts.Display else Fonts.Body,
@@ -526,9 +565,12 @@ private fun placeLabels(
     if (placeName != null) {
         val st = style(12.5f, Palette.GoldPale, 0.4f, bold = true, display = true)
         val layout = measurer.measure(placeName, st)
-        val tl = Offset(c.x - layout.size.width / 2f, c.y + 8 * dp)
-        val rect = Rect(tl, Size(layout.size.width.toFloat(), layout.size.height.toFloat()))
-        taken.add(rect.inflate(pad))
+        val w = layout.size.width.toFloat()
+        val h = layout.size.height.toFloat()
+        // Below the mark unless the gold line runs downwards; then above it.
+        val down = qibla != null && abs(Angles.norm180(qibla - 180.0)) < 75.0
+        val tl = if (down) Offset(c.x - w / 2f, c.y - 9 * dp - h) else Offset(c.x - w / 2f, c.y + 8 * dp)
+        taken.add(Rect(tl, Size(w, h)).inflate(pad))
         out.add(Placed(layout, tl, null))
     }
     if (qibla != null && kaabaAt == null) {

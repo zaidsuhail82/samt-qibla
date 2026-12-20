@@ -87,7 +87,7 @@ fun MosqueScreen(vm: SamtViewModel, onBack: () -> Unit) {
 
     Column(Modifier.fillMaxSize()) {
         Header(
-            ArtData.titleMosques, "المساجد", "MOSQUES · PRAYER TIMES FOR ANY OF THEM",
+            ArtData.titleMosques, "المساجد", "MOSQUES OF THE WORLD",
             left = { FrameIconButton("back", "Back", onBack) },
         )
         Column(Modifier.padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
