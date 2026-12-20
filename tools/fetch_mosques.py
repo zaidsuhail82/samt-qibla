@@ -3,6 +3,9 @@
 Fetches the world's best-known mosques with their coordinates from Wikidata (CC0) and writes
 tools/data/mosques.tsv. "Best known" means linked from many Wikipedia languages, or very large.
 
+Step 1 asks the query service only for the mosque ids, links, coordinates and capacity (a light query that
+does not time out). Step 2 reads names, countries and towns from the Wikidata API in batches of 50.
+
   python3 tools/fetch_mosques.py [--min-links 8] [--min-capacity 5000]
 """
 import argparse
@@ -16,35 +19,81 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "tools", "data", "mosques.tsv")
-ENDPOINT = "https://query.wikidata.org/sparql"
+ENDPOINTS = ["https://query.wikidata.org/sparql", "https://qlever.cs.uni-freiburg.de/api/wikidata"]
+API = "https://www.wikidata.org/w/api.php"
 UA = "samt-qibla-build/1.0 (https://github.com/zaidsuhail82/samt-qibla)"
 
 QUERY = """
-SELECT ?m ?en ?ar ?coord ?links ?cap ?countryLabel ?placeLabel WHERE {
-  ?m wdt:P31/wdt:P279? wd:Q32815 ;
-     wdt:P625 ?coord ;
-     wikibase:sitelinks ?links .
+PREFIX wd: <http://www.wikidata.org/entity/>
+PREFIX wdt: <http://www.wikidata.org/prop/direct/>
+PREFIX wikibase: <http://wikiba.se/ontology#>
+SELECT ?m ?links ?coord ?cap WHERE {
+  { SELECT DISTINCT ?type WHERE { ?type wdt:P279* wd:Q32815 . } }
+  ?m wdt:P31 ?type ;
+     wikibase:sitelinks ?links ;
+     wdt:P625 ?coord .
   OPTIONAL { ?m wdt:P1083 ?cap . }
-  FILTER(?links >= %(links)d || ?cap >= %(cap)d)
-  OPTIONAL { ?m rdfs:label ?en FILTER(LANG(?en) = "en") }
-  OPTIONAL { ?m rdfs:label ?ar FILTER(LANG(?ar) = "ar") }
-  OPTIONAL { ?m wdt:P17 ?country . ?country rdfs:label ?countryLabel FILTER(LANG(?countryLabel) = "en") }
-  OPTIONAL { ?m wdt:P131 ?place . ?place rdfs:label ?placeLabel FILTER(LANG(?placeLabel) = "en") }
+  FILTER(?links >= %(links)d || (BOUND(?cap) && ?cap >= %(cap)d))
 }
 """
 
 
-def run(query):
-    url = ENDPOINT + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
-    for attempt in range(5):
+def get(url, accept="application/json"):
+    req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": accept})
+    with urllib.request.urlopen(req, timeout=150) as r:
+        return json.load(r)
+
+
+def sparql(query):
+    for attempt in range(6):
+        endpoint = ENDPOINTS[attempt % len(ENDPOINTS)]
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/sparql-results+json"})
-            with urllib.request.urlopen(req, timeout=120) as r:
-                return json.load(r)["results"]["bindings"]
+            url = endpoint + "?" + urllib.parse.urlencode({"query": query, "format": "json"})
+            rows = get(url, "application/sparql-results+json")["results"]["bindings"]
+            print(f"{endpoint}: {len(rows)} rows", file=sys.stderr)
+            return rows
         except Exception as e:  # noqa: BLE001
-            print(f"attempt {attempt + 1} failed: {e}", file=sys.stderr)
-            time.sleep(10 * (attempt + 1))
+            print(f"{endpoint} attempt {attempt + 1} failed: {e}", file=sys.stderr)
+            time.sleep(5 * (attempt + 1))
     raise SystemExit("Wikidata did not answer")
+
+
+def entities(ids, props):
+    out = {}
+    ids = sorted(ids)
+    for i in range(0, len(ids), 50):
+        chunk = ids[i:i + 50]
+        q = urllib.parse.urlencode({
+            "action": "wbgetentities", "ids": "|".join(chunk), "props": props,
+            "languages": "en|ar", "languagefallback": "0", "format": "json",
+        })
+        for attempt in range(5):
+            try:
+                out.update(get(API + "?" + q).get("entities", {}))
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"api attempt {attempt + 1} failed: {e}", file=sys.stderr)
+                time.sleep(5 * (attempt + 1))
+        else:
+            raise SystemExit("Wikidata API did not answer")
+        time.sleep(0.2)
+    return out
+
+
+def label(e, lang):
+    return (e.get("labels", {}).get(lang) or {}).get("value", "")
+
+
+def claim_ids(e, prop):
+    ids = []
+    for c in e.get("claims", {}).get(prop, []):
+        if c.get("rank") == "deprecated":
+            continue
+        v = c.get("mainsnak", {}).get("datavalue", {}).get("value")
+        if isinstance(v, dict) and "id" in v:
+            ids.append((c.get("rank"), v["id"]))
+    preferred = [i for r, i in ids if r == "preferred"]
+    return preferred or [i for _, i in ids]
 
 
 def parse_point(wkt):
@@ -58,41 +107,53 @@ def main():
     ap.add_argument("--min-links", type=int, default=8)
     ap.add_argument("--min-capacity", type=int, default=5000)
     a = ap.parse_args()
-    rows = run(QUERY % {"links": a.min_links, "cap": a.min_capacity})
+    rows = sparql(QUERY % {"links": a.min_links, "cap": a.min_capacity})
     items = {}
     for b in rows:
         qid = b["m"]["value"].rsplit("/", 1)[-1]
-        it = items.setdefault(qid, {"qid": qid, "places": set(), "coords": []})
-        it["en"] = b.get("en", {}).get("value", it.get("en", ""))
-        it["ar"] = b.get("ar", {}).get("value", it.get("ar", ""))
-        it["links"] = int(b["links"]["value"])
+        it = items.setdefault(qid, {"qid": qid, "coords": [], "cap": 0})
+        it["links"] = int(float(b["links"]["value"]))
         if "cap" in b:
             try:
-                it["cap"] = max(it.get("cap", 0), int(float(b["cap"]["value"])))
+                it["cap"] = max(it["cap"], int(float(b["cap"]["value"])))
             except ValueError:
                 pass
-        it["country"] = b.get("countryLabel", {}).get("value", it.get("country", ""))
-        if "placeLabel" in b:
-            it["places"].add(b["placeLabel"]["value"])
         try:
             p = parse_point(b["coord"]["value"])
             if p not in it["coords"]:
                 it["coords"].append(p)
         except ValueError:
             pass
+    print(f"{len(items)} mosques", file=sys.stderr)
+
+    ents = entities(items.keys(), "labels|claims")
+    refs = set()
+    for qid, it in items.items():
+        e = ents.get(qid, {})
+        it["en"] = label(e, "en")
+        it["ar"] = label(e, "ar")
+        it["countries"] = claim_ids(e, "P17")
+        it["places"] = claim_ids(e, "P131")
+        refs.update(it["countries"])
+        refs.update(it["places"][:1])
+    names = entities(refs, "labels")
+
     out = []
     for it in items.values():
         if not it["en"] or not it["coords"]:
             continue
         lat, lon = it["coords"][0]
-        out.append([it["qid"], it["en"], it["ar"], f"{lat:.6f}", f"{lon:.6f}", it["country"],
-                    "; ".join(sorted(it["places"])), it["links"], it.get("cap", ""), len(it["coords"])])
+        # More than one country on record (a disputed place): leave the country out and show the town only.
+        country = label(names.get(it["countries"][0], {}), "en") if len(it["countries"]) == 1 else ""
+        place = label(names.get(it["places"][0], {}), "en") if it["places"] else ""
+        out.append([it["qid"], it["en"], it["ar"], f"{lat:.6f}", f"{lon:.6f}", country, place,
+                    it["links"], it["cap"] or "", len(it["coords"])])
     out.sort(key=lambda r: (-int(r[7]), r[1]))
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with open(OUT, "w", newline="") as f:
-        w = csv.writer(f, delimiter="\t", lineterminator="\n")
-        w.writerow(["qid", "name", "name_ar", "lat", "lon", "country", "places", "sitelinks", "capacity", "coord_count"])
-        w.writerows(out)
+        w = csv.writer(f, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
+        w.writerow(["qid", "name", "name_ar", "lat", "lon", "country", "place", "sitelinks", "capacity", "coord_count"])
+        w.writerows([[str(c).replace("\t", " ").replace("\n", " ") for c in r] for r in out])
     print(f"wrote {OUT}: {len(out)} mosques")
 
 
