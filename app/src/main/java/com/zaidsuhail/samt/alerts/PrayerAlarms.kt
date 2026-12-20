@@ -21,6 +21,7 @@ import com.zaidsuhail.samt.core.Upcoming
 import com.zaidsuhail.samt.data.AlertSound
 import com.zaidsuhail.samt.data.PrayerSettings
 import com.zaidsuhail.samt.data.Prefs
+import com.zaidsuhail.samt.widget.PrayerWidget
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -206,6 +207,7 @@ object PrayerAlarms {
         // An alert that comes very late (the phone was off) is skipped rather than shown at the wrong time.
         if (ev != null && now - at < 30 * 60_000L) notify(context, ev, at)
         reschedule(context, maxOf(now, at) + 500)
+        PrayerWidget.updateAll(context)
     }
 }
 
@@ -219,5 +221,6 @@ class PrayerAlarmReceiver : BroadcastReceiver() {
 class RescheduleReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         PrayerAlarms.reschedule(context)
+        PrayerWidget.updateAll(context)
     }
 }

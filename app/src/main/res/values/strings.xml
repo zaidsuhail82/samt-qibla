@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Samt Qibla</string>
+    <string name="widget_label">Prayer times</string>
+    <string name="widget_description">The next prayer with a countdown, and today\'s times for where you are.</string>
 </resources>

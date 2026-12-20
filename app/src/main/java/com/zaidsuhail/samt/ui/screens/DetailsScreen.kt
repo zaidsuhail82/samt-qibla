@@ -1,5 +1,7 @@
 package com.zaidsuhail.samt.ui.screens
 
+import com.zaidsuhail.samt.ui.components.Chip
+import com.zaidsuhail.samt.ui.theme.ThemeMode
 import android.content.Context
 import android.content.pm.PackageManager
 import android.os.Build
@@ -131,7 +133,7 @@ private val ARABIC_WORDS = listOf(
 )
 
 @Composable
-fun DetailsScreen(vm: SamtViewModel, onBack: () -> Unit) {
+fun DetailsScreen(vm: SamtViewModel, onBack: () -> Unit, onMaths: () -> Unit = {}) {
     val context = LocalContext.current
     val place by vm.place.collectAsState()
     val loc by vm.location.state.collectAsState()
@@ -187,6 +189,14 @@ fun DetailsScreen(vm: SamtViewModel, onBack: () -> Unit) {
                 .padding(horizontal = 18.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
+            val theme by vm.theme.collectAsState()
+            Section("Look") {
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    ThemeMode.entries.forEach { m -> Chip(m.title, theme == m, onClick = { vm.setTheme(m) }) }
+                }
+                Spacer(Modifier.height(10.dp))
+                LineButton("The maths behind every number", onMaths, Modifier.fillMaxWidth(), icon = "sigma")
+            }
             val q = place.qibla
             val field = place.field
             val ex = extras

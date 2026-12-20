@@ -56,6 +56,7 @@ fun Header(
     subtitle: String,
     left: (@Composable () -> Unit)? = null,
     right: (@Composable () -> Unit)? = null,
+    subtitleColor: Color = Palette.Text2,
 ) {
     Row(
         Modifier
@@ -67,7 +68,7 @@ fun Header(
         Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
             Calligraphy(art, 30.dp, arabic)
             Spacer(Modifier.height(3.dp))
-            Text(subtitle, style = Type.label.copy(fontSize = 10.5.sp, color = Palette.Text2), textAlign = TextAlign.Center)
+            Text(subtitle, style = Type.label.copy(fontSize = 10.5.sp, color = subtitleColor), textAlign = TextAlign.Center)
         }
         Box(Modifier.size(48.dp), contentAlignment = Alignment.Center) { right?.invoke() }
     }
@@ -90,6 +91,7 @@ fun FrameIconButton(icon: String, description: String, onClick: () -> Unit) {
 fun Jadwal(
     modifier: Modifier = Modifier,
     padding: PaddingValues = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
+    fill: Color = Palette.Panel,
     content: @Composable ColumnScope.() -> Unit,
 ) {
     Column(
@@ -103,7 +105,7 @@ fun Jadwal(
                     style = Stroke(1.dp.toPx()),
                 )
             }
-            .background(Palette.Panel)
+            .background(fill)
             .border(1.dp, Palette.Gold.copy(alpha = 0.55f))
             .padding(padding),
         content = content,
@@ -189,7 +191,10 @@ fun Cartouche(modifier: Modifier = Modifier, content: @Composable RowScope.() ->
             .height(48.dp)
             .background(Brush.horizontalGradient(listOf(Color(0xFF8C6A2B), Color(0xFFF1D896), Color(0xFF8C6A2B))), CartoucheShape)
             .padding(1.5.dp)
-            .background(Brush.verticalGradient(listOf(Color(0xFF17244E), Color(0xFF0D1638))), CartoucheShape),
+            .background(
+                Brush.verticalGradient(if (Palette.dark) listOf(Color(0xFF17244E), Color(0xFF0D1638)) else listOf(Color(0xFFFBF6EA), Color(0xFFEFE4CA))),
+                CartoucheShape,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         Row(
@@ -328,7 +333,7 @@ fun BottomNav(current: Tab?, onSelect: (Tab) -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Color(0xFF0C1536), Color(0xFF080F28))))
+            .background(Brush.verticalGradient(listOf(Palette.NavTop, Palette.NavBottom)))
             .drawBehind {
                 drawLine(Palette.Gold.copy(alpha = 0.5f), Offset(0f, 0f), Offset(size.width, 0f), 1.dp.toPx())
                 drawLine(Palette.Gold.copy(alpha = 0.2f), Offset(0f, 3.dp.toPx()), Offset(size.width, 3.dp.toPx()), 1.dp.toPx())

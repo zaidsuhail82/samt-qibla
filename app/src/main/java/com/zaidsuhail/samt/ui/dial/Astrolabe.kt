@@ -176,14 +176,22 @@ private fun DrawScope.drawLimbAndPlate() {
     drawCircle(Color(0xFF281A04), 176.6f, Offset.Zero, style = Stroke(1.2f))
     drawCircle(Color(0x59FFF0C8), 175.2f, Offset.Zero, style = Stroke(0.8f))
     drawCircle(
-        Brush.radialGradient(
-            0f to Color(0xFF213166), 0.52f to Color(0xFF15224C), 1f to Color(0xFF0B1432),
-            center = Offset(0f, -27f), radius = 160f,
-        ),
+        // Indigo plate by night, ivory plate by day, so the engraving in the theme's ink always shows.
+        if (Palette.dark) {
+            Brush.radialGradient(
+                0f to Color(0xFF213166), 0.52f to Color(0xFF15224C), 1f to Color(0xFF0B1432),
+                center = Offset(0f, -27f), radius = 160f,
+            )
+        } else {
+            Brush.radialGradient(
+                0f to Color(0xFFFBF6EA), 0.52f to Color(0xFFF1E7CF), 1f to Color(0xFFE0D1AE),
+                center = Offset(0f, -27f), radius = 160f,
+            )
+        },
         135f, Offset.Zero,
     )
     drawCircle(
-        Brush.radialGradient(0.82f to Color.Transparent, 1f to Color.Black.copy(alpha = 0.7f), center = Offset.Zero, radius = 135f),
+        Brush.radialGradient(0.82f to Color.Transparent, 1f to Color.Black.copy(alpha = if (Palette.dark) 0.7f else 0.25f), center = Offset.Zero, radius = 135f),
         135f, Offset.Zero,
     )
     drawCircle(Color(0xFF1E1402), 135f, Offset.Zero, style = Stroke(1.2f))

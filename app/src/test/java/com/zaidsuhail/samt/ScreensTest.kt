@@ -136,10 +136,38 @@ class ScreensTest {
             compose.onNodeWithContentDescription("Moonsighting Committee").performScrollTo().performClick()
             step(1500)
             shot(scenario, "8b-prayer-methods")
-            compose.onNodeWithText("Fajr and Isha · choose how to count".uppercase()).performScrollTo()
             compose.onNodeWithText("Times for".uppercase()).performScrollTo()
             step(800)
             shot(scenario, "8c-prayer")
+            compose.onNodeWithText("The night".uppercase()).performScrollTo()
+            step(600)
+            shot(scenario, "8e-prayer-night")
+            compose.onNodeWithContentDescription("Which one should I follow?").performScrollTo().performClick()
+            step(800)
+            shot(scenario, "8f-prayer-help")
+            compose.onNodeWithContentDescription("Muslim World League").performScrollTo().performClick()
+            step(2500)
+            compose.onNodeWithText("Summer nights, when the sign never comes".uppercase()).performScrollTo()
+            step(800)
+            shot(scenario, "8g-prayer-summer")
+            compose.onNodeWithText("The maths, for the curious").performScrollTo().performClick()
+            step(1500)
+            shot(scenario, "8h-maths")
+            open("Back")
+            step(800)
+            open("Day look")
+            step(1500)
+            compose.onNodeWithText("Times for".uppercase()).performScrollTo()
+            step(800)
+            shot(scenario, "8i-prayer-day")
+            compose.onNodeWithContentDescription("Moonsighting Committee").performScrollTo().performClick()
+            step(1500)
+            compose.onNodeWithText("The night".uppercase()).performScrollTo()
+            step(600)
+            shot(scenario, "8j-prayer-day-night")
+            open("Night look")
+            step(800)
+            widget(app)
             compose.onNodeWithContentDescription("Prayer alerts").performScrollTo().performClick()
             step(1500)
             compose.onNodeWithText("Try the alert sound").performScrollTo()
@@ -178,6 +206,29 @@ class ScreensTest {
             for (k in 0..3) e.values[k] = q[k].toFloat()
             e.values[4] = Math.toRadians(3.0).toFloat()
             shadowOf(sensors).sendSensorEventToListeners(e)
+        }
+    }
+
+    /** The home screen widget, drawn the way a launcher would draw it. */
+    private fun widget(app: Application) {
+        try {
+            val views = com.zaidsuhail.samt.widget.PrayerWidget.views(app)
+            val parent = android.widget.FrameLayout(app)
+            val v = views.apply(app, parent)
+            val dm = app.resources.displayMetrics
+            val w = (350 * dm.density).toInt()
+            val h = (130 * dm.density).toInt()
+            v.measure(android.view.View.MeasureSpec.makeMeasureSpec(w, android.view.View.MeasureSpec.EXACTLY), android.view.View.MeasureSpec.makeMeasureSpec(h, android.view.View.MeasureSpec.EXACTLY))
+            v.layout(0, 0, w, h)
+            val bmp = Bitmap.createBitmap(w + 40, h + 40, Bitmap.Config.ARGB_8888)
+            val c = Canvas(bmp)
+            c.drawColor(0xFF33415C.toInt())
+            c.translate(20f, 20f)
+            v.draw(c)
+            File(out, "10-widget.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            println("screen 10-widget drawn")
+        } catch (e: Throwable) {
+            println("widget could not be drawn here: $e")
         }
     }
 

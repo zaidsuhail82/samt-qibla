@@ -27,6 +27,8 @@ import com.zaidsuhail.samt.location.LocationEngine
 import com.zaidsuhail.samt.sensors.HeadingEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import com.zaidsuhail.samt.ui.theme.ThemeMode
+import com.zaidsuhail.samt.widget.PrayerWidget
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
@@ -80,6 +82,16 @@ class SamtViewModel(app: Application) : AndroidViewModel(app) {
     private val _prayer = MutableStateFlow(prefs.loadPrayer())
     val prayer: StateFlow<PrayerSettings> = _prayer.asStateFlow()
 
+    private val _theme = MutableStateFlow(prefs.loadTheme())
+    val theme: StateFlow<ThemeMode> = _theme.asStateFlow()
+
+    fun setTheme(m: ThemeMode) {
+        prefs.saveTheme(m)
+        _theme.value = m
+        val app = getApplication<Application>()
+        viewModelScope.launch(Dispatchers.Default) { PrayerWidget.updateAll(app) }
+    }
+
     /** The alert that is set now, if any. */
     private val _nextAlert = MutableStateFlow<Upcoming?>(null)
     val nextAlert: StateFlow<Upcoming?> = _nextAlert.asStateFlow()
@@ -88,6 +100,8 @@ class SamtViewModel(app: Application) : AndroidViewModel(app) {
 
     /** The opening screen with the developer credit shows once per launch. */
     var splashDone by mutableStateOf(false)
+    /** Set when the app is opened from the prayer widget, so it starts on the Prayer tab. */
+    var openPrayer by mutableStateOf(false)
 
     private var lastKey = ""
 
@@ -156,6 +170,7 @@ class SamtViewModel(app: Application) : AndroidViewModel(app) {
         val app = getApplication<Application>()
         viewModelScope.launch {
             _nextAlert.value = withContext(Dispatchers.Default) { PrayerAlarms.reschedule(app) }
+            withContext(Dispatchers.Default) { PrayerWidget.updateAll(app) }
         }
     }
 

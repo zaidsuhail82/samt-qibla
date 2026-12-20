@@ -5,6 +5,7 @@ import com.zaidsuhail.samt.core.Angles
 import com.zaidsuhail.samt.core.NightRule
 import com.zaidsuhail.samt.core.PrayerEvent
 import com.zaidsuhail.samt.core.PrayerMethod
+import com.zaidsuhail.samt.ui.theme.ThemeMode
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -111,6 +112,13 @@ class Prefs(context: Context) {
         )
     }
 
+    /** Day, night, or like the phone. The app's own look, night, until changed. */
+    fun loadTheme(): ThemeMode = sp.getString("theme", null)?.let { n -> ThemeMode.entries.firstOrNull { it.name == n } } ?: ThemeMode.NIGHT
+
+    fun saveTheme(m: ThemeMode) {
+        sp.edit().putString("theme", m.name).apply()
+    }
+
     fun saveChosen(p: ChosenPlace?) {
         val e = sp.edit()
         if (p == null) {
@@ -144,7 +152,8 @@ class Prefs(context: Context) {
         }
         return PrayerSettings(
             method = sp.getString("prayer_method", null)?.let { n -> PrayerMethod.entries.firstOrNull { it.name == n } },
-            rule = sp.getString("prayer_rule", null)?.let { n -> NightRule.entries.firstOrNull { it.name == n } },
+            // A rule picked before the relative estimation existed (version 1) gives way to it once.
+            rule = if (sp.getInt("prayer_rule_version", 1) < 2) null else sp.getString("prayer_rule", null)?.let { n -> NightRule.entries.firstOrNull { it.name == n } },
             alertsOn = sp.getBoolean("prayer_alerts", false),
             events = events ?: PrayerEvent.entries.toSet(),
             sound = sp.getString("prayer_sound", null)?.let { n -> AlertSound.entries.firstOrNull { it.name == n } } ?: AlertSound.DEFAULT,
@@ -161,6 +170,7 @@ class Prefs(context: Context) {
         sp.edit()
             .putString("prayer_method", p.method?.name)
             .putString("prayer_rule", p.rule?.name)
+            .putInt("prayer_rule_version", 2)
             .putBoolean("prayer_alerts", p.alertsOn)
             .putStringSet("prayer_events", p.events.map { it.name }.toSet())
             .putString("prayer_sound", p.sound.name)

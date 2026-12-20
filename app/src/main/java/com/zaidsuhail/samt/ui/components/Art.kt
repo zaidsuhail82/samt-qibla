@@ -127,6 +127,11 @@ object Icons {
         "trash" to "M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13",
         "mosque" to "M3 20.5h18 M6 20.5v-7.2a6 6 0 0 1 12 0v7.2 M12 7.3V3.8 M10.4 20.5v-3.3a1.6 1.6 0 0 1 3.2 0v3.3 M20 20.5V9.5 M19 9.5h2",
         "bell" to "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0",
+        "up" to "M5.5 14.5 L12 8 L18.5 14.5",
+        "down" to "M5.5 9.5 L12 16 L18.5 9.5",
+        "info" to "M12 3.5a8.5 8.5 0 1 0 0.01 0z M12 10.5v6 M12 7.3v0.4",
+        "sigma" to "M17 5H7l5.5 7L7 19h10",
+        "theme" to "M12 3.5a8.5 8.5 0 1 0 0.01 0z M12 3.5v17 M12 3.5a8.5 8.5 0 0 1 0 17",
         "seal" to star8,
         "eight" to eight,
     )

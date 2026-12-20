@@ -318,7 +318,14 @@ private fun GlobeView(
                     r + 12.dp.toPx(),
                     c,
                 )
-                drawCircle(Brush.radialGradient(listOf(Color(0xFF223468), Color(0xFF111C44), Color(0xFF0B1435)), c, r), r, c)
+                drawCircle(
+                    Brush.radialGradient(
+                        if (Palette.dark) listOf(Color(0xFF223468), Color(0xFF111C44), Color(0xFF0B1435))
+                        else listOf(Color(0xFFF6F1E4), Color(0xFFE6DCC4), Color(0xFFD3C5A4)),
+                        c, r,
+                    ),
+                    r, c,
+                )
                 clipPath(window) {
                     drawImage(
                         night,

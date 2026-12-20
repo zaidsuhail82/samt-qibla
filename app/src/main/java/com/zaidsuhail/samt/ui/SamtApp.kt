@@ -15,13 +15,23 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import com.zaidsuhail.samt.MainActivity
+import com.zaidsuhail.samt.core.SkyColours
+import com.zaidsuhail.samt.core.SunCalc
+import com.zaidsuhail.samt.ui.screens.MathsScreen
+import com.zaidsuhail.samt.ui.theme.Palette
+import com.zaidsuhail.samt.ui.theme.SkyPaint
+import kotlinx.coroutines.delay
 import com.zaidsuhail.samt.SamtViewModel
 import com.zaidsuhail.samt.data.CrashLog
 import com.zaidsuhail.samt.ui.components.BottomNav
@@ -41,14 +51,14 @@ import com.zaidsuhail.samt.ui.screens.SunScreen
 import com.zaidsuhail.samt.ui.theme.ManuscriptBackground
 import com.zaidsuhail.samt.ui.theme.SamtTheme
 
-enum class Screen { QIBLA, EARTH, PRAYER, SUN, ROOM, ATLAS, MOSQUES, DETAILS, CALIBRATE, SKY }
+enum class Screen { QIBLA, EARTH, PRAYER, SUN, ROOM, ATLAS, MOSQUES, DETAILS, CALIBRATE, SKY, MATHS }
 
 private val MAIN = setOf(Screen.QIBLA, Screen.EARTH, Screen.PRAYER, Screen.SUN, Screen.ROOM)
 
 private fun Screen.tab(): Tab? = when (this) {
     Screen.QIBLA, Screen.DETAILS, Screen.CALIBRATE -> Tab.QIBLA
     Screen.EARTH -> Tab.EARTH
-    Screen.PRAYER, Screen.MOSQUES -> Tab.PRAYER
+    Screen.PRAYER, Screen.MOSQUES, Screen.MATHS -> Tab.PRAYER
     Screen.SUN, Screen.SKY -> Tab.SUN
     Screen.ROOM -> Tab.ROOM
     Screen.ATLAS -> null
@@ -56,11 +66,13 @@ private fun Screen.tab(): Tab? = when (this) {
 
 @Composable
 fun SamtApp(vm: SamtViewModel) {
-    SamtTheme {
+    val theme by vm.theme.collectAsState()
+    SamtTheme(theme) {
         val context = LocalContext.current
         var crash by remember { mutableStateOf(CrashLog.take(context)) }
         var screen by rememberSaveable { mutableStateOf(Screen.QIBLA) }
         var previous by rememberSaveable { mutableStateOf(Screen.QIBLA) }
+        var mathsFrom by rememberSaveable { mutableStateOf(Screen.PRAYER) }
         fun go(s: Screen) {
             previous = screen
             screen = s
@@ -86,12 +98,43 @@ fun SamtApp(vm: SamtViewModel) {
             when (screen) {
                 Screen.DETAILS, Screen.CALIBRATE, Screen.ATLAS -> back()
                 Screen.MOSQUES -> screen = Screen.PRAYER
+                Screen.MATHS -> screen = mathsFrom
                 Screen.SKY -> screen = if (previous == Screen.SKY) Screen.SUN else previous
                 else -> screen = Screen.QIBLA
             }
         }
 
-        ManuscriptBackground {
+        LaunchedEffect(vm.openPrayer) {
+            if (vm.openPrayer) {
+                screen = Screen.PRAYER
+                vm.openPrayer = false
+            }
+        }
+        // The Prayer tab takes the colour of the real sky over the place its times are for.
+        val place by vm.place.collectAsState()
+        val prayer by vm.prayer.collectAsState()
+        var minute by remember { mutableLongStateOf(System.currentTimeMillis()) }
+        LaunchedEffect(screen) {
+            while (screen == Screen.PRAYER) {
+                minute = System.currentTimeMillis()
+                delay(20_000)
+            }
+        }
+        val skyLat = prayer.mosque?.lat ?: place.lat
+        val skyLon = prayer.mosque?.lon ?: place.lon
+        val skyReady = prayer.mosque != null || place.ready
+        val sky = if (screen == Screen.PRAYER && skyReady && vm.splashDone) {
+            remember(skyLat, skyLon, minute) {
+                val alt = SunCalc.position(minute, skyLat, skyLon).altitude
+                val c = SkyColours.at(alt)
+                SkyPaint(Color(0xFF000000.toInt() or c[0]), Color(0xFF000000.toInt() or c[1]), Color(0xFF000000.toInt() or c[2]), alt)
+            }
+        } else null
+        // Status bar icons: dark over a light page or a bright sky, light otherwise.
+        val lightTop = if (sky != null) sky.lightness > 0.5f else !Palette.dark
+        LaunchedEffect(lightTop) { (context as? MainActivity)?.bars(lightBackground = lightTop) }
+
+        ManuscriptBackground(sky = sky) {
             if (!vm.splashDone) {
                 SplashScreen(onDone = { vm.splashDone = true })
             } else {
@@ -123,12 +166,13 @@ fun SamtApp(vm: SamtViewModel) {
                                     onCalibrate = { go(Screen.CALIBRATE) },
                                     onSun = { go(Screen.SUN) },
                                 )
-                                Screen.PRAYER -> PrayerScreen(vm, onMosques = { go(Screen.MOSQUES) }, onAtlas = { go(Screen.ATLAS) })
+                                Screen.PRAYER -> PrayerScreen(vm, sky, onMosques = { go(Screen.MOSQUES) }, onAtlas = { go(Screen.ATLAS) }, onMaths = { mathsFrom = Screen.PRAYER; go(Screen.MATHS) })
+                                Screen.MATHS -> MathsScreen(vm, onBack = { screen = mathsFrom })
                                 Screen.MOSQUES -> MosqueScreen(vm, onBack = { screen = Screen.PRAYER })
                                 Screen.SUN -> SunScreen(vm, onSkyFix = { go(Screen.SKY) })
                                 Screen.ROOM -> RoomScreen(vm, onSun = { go(Screen.SUN) })
                                 Screen.ATLAS -> AtlasScreen(vm, onUsed = { back() }, onBack = { back() })
-                                Screen.DETAILS -> DetailsScreen(vm, onBack = { back() })
+                                Screen.DETAILS -> DetailsScreen(vm, onBack = { back() }, onMaths = { mathsFrom = Screen.DETAILS; go(Screen.MATHS) })
                                 Screen.CALIBRATE -> CalibrateScreen(vm, onBack = { back() })
                                 Screen.SKY -> SkyFixScreen(vm, onDone = { screen = Screen.QIBLA }, onBack = { screen = Screen.SUN })
                             }
