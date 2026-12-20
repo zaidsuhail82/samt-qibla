@@ -31,10 +31,11 @@ jobs:
           path: .geonames
           key: geonames-${{ steps.month.outputs.month }}
 
-      - name: Build the offline atlas from GeoNames
+      - name: Build the offline atlas from GeoNames, and every mosque from OpenStreetMap and Wikidata
         run: >-
           python3 tools/build_atlas.py --download --cache .geonames --out app/src/main/assets/atlas/places.bin
           --mosques tools/data/mosques.tsv --mosques-out app/src/main/assets/atlas/mosques.tsv
+          --osm-mosques tools/data/mosques-osm.tsv.gz --local-out app/src/main/assets/atlas/mosques.bin
 
       - name: Load the upload key (only if the secrets are set)
         env:

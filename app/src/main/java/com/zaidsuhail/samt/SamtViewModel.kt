@@ -27,6 +27,7 @@ import com.zaidsuhail.samt.location.LocationEngine
 import com.zaidsuhail.samt.sensors.HeadingEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
+import com.zaidsuhail.samt.core.MosqueFile
 import com.zaidsuhail.samt.ui.theme.ThemeMode
 import com.zaidsuhail.samt.widget.PrayerWidget
 import kotlinx.coroutines.flow.StateFlow
@@ -77,7 +78,8 @@ class SamtViewModel(app: Application) : AndroidViewModel(app) {
     val rooms: StateFlow<List<Room>> = _rooms.asStateFlow()
 
     private val mosqueRepo = MosqueRepo(app)
-    val mosques: StateFlow<List<Mosque>?> = mosqueRepo.list
+    val mosques: StateFlow<MosqueFile?> = mosqueRepo.file
+    val mosquesMissing: StateFlow<Boolean> = mosqueRepo.missing
 
     private val _prayer = MutableStateFlow(prefs.loadPrayer())
     val prayer: StateFlow<PrayerSettings> = _prayer.asStateFlow()
@@ -151,6 +153,8 @@ class SamtViewModel(app: Application) : AndroidViewModel(app) {
         }
         heading.declination = ui.field?.declination ?: 0.0
         _place.value = ui
+        // The widget names the place it shows times for.
+        ui.displayName?.let { if (source != Source.CHOSEN) prefs.saveLastPlaceName(it) }
         // A place picked in an older version has no time zone saved yet: take it from the atlas.
         if (chosen != null && chosen.tz == null && ui.nearest?.timeZone != null) {
             val c = chosen.copy(tz = ui.nearest.timeZone)
@@ -182,7 +186,10 @@ class SamtViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun loadMosques() {
-        viewModelScope.launch { mosqueRepo.load() }
+        viewModelScope.launch {
+            mosqueRepo.load()
+            atlasRepo.load()
+        }
     }
 
     fun onStart() {

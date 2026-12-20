@@ -338,6 +338,192 @@ def write_mosques(places, src, out):
     print(f"wrote {out}: {len(rows)} mosques")
 
 
+# Ahmadiyya (Qadiani and Lahori) mosques are left out. OpenStreetMap marks most with denomination=ahmadiyya or an
+# Ahmadiyya operator. Names count only in the community's own phrases, because old Sunni mosques can carry the word
+# for other reasons: al-Ahmadiyya in Baghdad (1796) is named after Ahmad Agha, and the Ahmadi mosque in Tanta after
+# Ahmad al-Badawi.
+AHMADI_DENOMINATIONS = {"ahmadiyya", "ahmadi", "ahmadiyah", "ahmadiya", "ahmadiyyah", "qadiani", "qadiyani", "lahori"}
+AHMADI_PHRASES = ("ahmadiyya muslim", "ahmadiyyah muslim", "ahmadiya muslim", "ahmadiyya anjuman", "ahmadiyya jamaat",
+                  "jamaat e ahmadiyya", "jamaat ahmadiyya", "ahmadiyya mission", "ahmadiyya community",
+                  "qadiani", "qadiyani", "lahori jamaat", "baitul futuh", "bait ul futuh",
+                  "fazl mosque", "masjid fazl", "the london mosque")
+
+
+def is_ahmadi(name, name_en, denomination, operator):
+    if (denomination or "").strip().lower() in AHMADI_DENOMINATIONS:
+        return True
+    if "ahmadiyya" in (operator or "").lower() or "ahmadiyah" in (operator or "").lower():
+        return True
+    key = " ".join(search_key(x).decode("ascii", "ignore") for x in (name, name_en or "") if x)
+    return any(p in key for p in AHMADI_PHRASES)
+
+
+def write_local_mosques(places, osm_path, wikidata_path, out):
+    """
+    Writes mosques.bin: every named mosque in OpenStreetMap (© OpenStreetMap contributors, ODbL) plus the
+    well-known ones from Wikidata (CC0), for finding the mosques near you and searching by name.
+
+    File layout (little-endian), read by MosqueFile.kt:
+      header 64 bytes: magic "SAMTMQ01", u32 count, u32 offCells, u32 offRecords, u32 offStrings, u32 offKeys,
+                       u32 keysLength, u32 dataDate, u32 famousCount, u32 offFamous, then zeros
+      records: 20 bytes each, sorted by 1x1 degree cell, then best known first:
+               i32 lat*1e6, i32 lon*1e6, u32 stringOffset, u32 place (record index of its town in places.bin,
+               or 0xFFFFFFFF), u8 flags (1 = well known), u8 rank, u16 capacity / 100
+      cells:   (180*360 + 1) x u32, first record of each cell
+      strings: per record u8 length + UTF-8 name, u8 length + Arabic name, u8 length + English name
+      keys:    one ASCII search line per record, in record order, each ended by \n
+      famous:  u32 record indexes of the well-known mosques, best known first
+    """
+    import gzip
+    order = sorted(range(len(places)), key=lambda i: (cell_of(places[i][2], places[i][3]), -places[i][6]))
+    record_of = {pi: ri for ri, pi in enumerate(order)}
+    grid = {}
+    for i, p in enumerate(places):
+        grid.setdefault(cell_of(p[2], p[3]), []).append(i)
+
+    def dist(lat, lon, lat2, lon2):
+        dlat = math.radians(lat2 - lat)
+        dlon = math.radians(lon2 - lon)
+        h = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat)) * math.cos(math.radians(lat2)) * math.sin(dlon / 2) ** 2
+        return 2 * 6371.0 * math.asin(min(1.0, math.sqrt(h)))
+
+    def around(lat, lon, rings):
+        li = int((lat + 90) // 1)
+        lo = int((lon + 180) // 1)
+        for dl in range(-rings, rings + 1):
+            i = li + dl
+            if not 0 <= i < 180:
+                continue
+            for dlo in range(-rings, rings + 1):
+                yield from grid.get(i * 360 + (lo + dlo) % 360, [])
+
+    def town(lat, lon):
+        """The place biggest for how close it is within 25 km, else the nearest place within about 3 degrees."""
+        best, score = None, 0.0
+        for i in around(lat, lon, 1):
+            p = places[i]
+            d = dist(lat, lon, p[2], p[3])
+            if d <= 25.0:
+                sc = max(p[6], 1) * math.exp(-d / 8.0)
+                if sc > score:
+                    best, score = i, sc
+        if best is None:
+            for rings in (2, 3):
+                cand = list(around(lat, lon, rings))
+                if cand:
+                    best = min(cand, key=lambda i: dist(lat, lon, places[i][2], places[i][3]))
+                    break
+        return record_of[best] if best is not None else 0xFFFFFFFF
+
+    rows = []   # name, ar, en, lat, lon, famous, rank, capacity
+    dropped = 0
+    if osm_path and os.path.exists(osm_path):
+        with gzip.open(osm_path, "rt", encoding="utf-8") as f:
+            header = f.readline().rstrip("\n").split("\t")
+            col = {n: i for i, n in enumerate(header)}
+
+            def at(r, n):
+                i = col.get(n)
+                return r[i].strip() if i is not None and i < len(r) else ""
+            seen = {}
+            for line in f:
+                r = line.rstrip("\n").split("\t")
+                try:
+                    lat, lon = float(at(r, "lat")), float(at(r, "lon"))
+                except ValueError:
+                    continue
+                name = at(r, "name")
+                if not name:
+                    continue
+                en, ar = at(r, "name:en"), at(r, "name:ar")
+                if is_ahmadi(name, en, at(r, "denomination"), at(r, "operator")):
+                    dropped += 1
+                    continue
+                # The same mosque is often mapped twice (a point and its building): keep one per name within 60 m.
+                k = (search_key(name), round(lat * 500), round(lon * 500))
+                if k in seen:
+                    continue
+                seen[k] = True
+                rows.append([name, ar if ar != name else "", en if en != name else "", lat, lon, 0, 0, 0])
+    print(f"OpenStreetMap: {len(rows)} mosques, {dropped} Ahmadiyya left out")
+
+    # Well-known mosques from Wikidata: mark the matching OpenStreetMap one, or add it.
+    cell_rows = {}
+    for i, r in enumerate(rows):
+        cell_rows.setdefault(cell_of(r[3], r[4]), []).append(i)
+    added = matched = 0
+    if wikidata_path and os.path.exists(wikidata_path):
+        with open(wikidata_path, encoding="utf-8") as f:
+            header = f.readline().rstrip("\n").split("\t")
+            col = {n: i for i, n in enumerate(header)}
+            for line in f:
+                w = line.rstrip("\n").split("\t")
+                if is_ahmadi(w[col["name"]], "", "", ""):
+                    dropped += 1
+                    continue
+                lat, lon = float(w[col["lat"]]), float(w[col["lon"]])
+                links = int(float(w[col["sitelinks"]] or 0)) if "sitelinks" in col else 0
+                cap = int(float(w[col["capacity"]] or 0)) if w[col["capacity"]] else 0
+                rank = min(255, 40 + links)
+                near = [i for i in cell_rows.get(cell_of(lat, lon), []) if dist(lat, lon, rows[i][3], rows[i][4]) < 0.25]
+                if near:
+                    i = min(near, key=lambda i: dist(lat, lon, rows[i][3], rows[i][4]))
+                    r = rows[i]
+                    r[5], r[6], r[7] = 1, max(r[6], rank), max(r[7], cap)
+                    if not r[1] and w[col["name_ar"]]:
+                        r[1] = w[col["name_ar"]]
+                    if not r[2] and not r[0].isascii():
+                        r[2] = w[col["name"]]
+                    matched += 1
+                else:
+                    rows.append([w[col["name"]], w[col["name_ar"]], "", lat, lon, 1, rank, cap])
+                    added += 1
+    print(f"Wikidata: {matched} matched, {added} added; {dropped} Ahmadiyya left out in all")
+
+    def cut(b):
+        b = b[:255]
+        while b:
+            try:
+                b.decode("utf-8")
+                return b
+            except UnicodeDecodeError:
+                b = b[:-1]
+        return b
+
+    rows.sort(key=lambda r: (cell_of(r[3], r[4]), -r[6]))
+    recs, strs, keys = bytearray(), bytearray(), bytearray()
+    cells = [0] * (180 * 360 + 1)
+    famous = []
+    for ri, (name, ar, en, lat, lon, fam, rank, cap) in enumerate(rows):
+        off = len(strs)
+        for t in (name, ar, en):
+            b = cut(t.encode("utf-8"))
+            strs += struct.pack("<B", len(b)) + b
+        keys += (search_key(name) + (b" " + search_key(en) if en else b"")).replace(b"\n", b" ") + b"\n"
+        recs += struct.pack("<iiIIBBH", round(lat * 1e6), round(lon * 1e6), off, town(lat, lon), fam, rank, min((cap + 50) // 100, 0xFFFF))
+        cells[cell_of(lat, lon) + 1] += 1
+        if fam:
+            famous.append((-rank, ri))
+    for i in range(1, len(cells)):
+        cells[i] += cells[i - 1]
+    famous.sort()
+    fam_bytes = struct.pack(f"<{len(famous)}I", *[ri for _, ri in famous])
+    cell_bytes = struct.pack(f"<{len(cells)}I", *cells)
+    off = 64
+    off_rec = off; off += len(recs)
+    off_cells = off; off += len(cell_bytes)
+    off_str = off; off += len(strs)
+    off_keys = off; off += len(keys)
+    off_fam = off; off += len(fam_bytes)
+    date = int(datetime.date.today().strftime("%Y%m%d"))
+    header = b"SAMTMQ01" + struct.pack("<9I", len(rows), off_cells, off_rec, off_str, off_keys, len(keys), date, len(famous), off_fam)
+    header += b"\0" * (64 - len(header))
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "wb") as f:
+        f.write(header + recs + cell_bytes + strs + keys + fam_bytes)
+    print(f"wrote {out}: {len(rows)} mosques, {len(famous)} well known, {off / 1e6:.1f} MB")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--download", action="store_true")
@@ -346,9 +532,13 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--mosques", help="tools/data/mosques.tsv")
     ap.add_argument("--mosques-out", help="where to write the mosque list for the app")
+    ap.add_argument("--osm-mosques", help="tools/data/mosques-osm.tsv.gz, from tools/fetch_osm_mosques.py")
+    ap.add_argument("--local-out", help="where to write mosques.bin, every mosque for searching and nearby")
     a = ap.parse_args()
     if a.fixture:
         write(FIXTURE, FIXTURE_COUNTRIES, FIXTURE_ADMIN1, a.out)
+        if a.local_out:
+            write_local_mosques(FIXTURE, a.osm_mosques, a.mosques, a.local_out)
         return
     if a.download:
         download(a.cache)
@@ -358,6 +548,8 @@ def main():
     write(places, countries, admin1, a.out)
     if a.mosques and a.mosques_out:
         write_mosques(places, a.mosques, a.mosques_out)
+    if a.local_out:
+        write_local_mosques(places, a.osm_mosques, a.mosques, a.local_out)
 
 
 if __name__ == "__main__":

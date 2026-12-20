@@ -41,6 +41,7 @@ import com.zaidsuhail.samt.core.Angles
 import com.zaidsuhail.samt.core.AtlasFile
 import com.zaidsuhail.samt.core.Qibla
 import com.zaidsuhail.samt.data.Mosque
+import com.zaidsuhail.samt.data.MosqueRepo
 import com.zaidsuhail.samt.ui.art.ArtData
 import com.zaidsuhail.samt.ui.components.Chip
 import com.zaidsuhail.samt.ui.components.FrameIconButton
@@ -54,11 +55,13 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
-private class MosqueRow(val m: Mosque, val km: Double?, val fromYou: Double?)
+private class MosqueRow(val m: Mosque, val key: String, val km: Double?, val fromYou: Double?, val wellKnown: Boolean)
 
 @Composable
 fun MosqueScreen(vm: SamtViewModel, onBack: () -> Unit) {
-    val list by vm.mosques.collectAsState()
+    val file by vm.mosques.collectAsState()
+    val missing by vm.mosquesMissing.collectAsState()
+    val atlas by vm.atlas.collectAsState()
     val place by vm.place.collectAsState()
     val s by vm.prayer.collectAsState()
     LaunchedEffect(Unit) { vm.loadMosques() }
@@ -66,28 +69,52 @@ fun MosqueScreen(vm: SamtViewModel, onBack: () -> Unit) {
     var query by rememberSaveable { mutableStateOf("") }
     var nearest by rememberSaveable { mutableStateOf(true) }
     var rows by remember { mutableStateOf<List<MosqueRow>?>(null) }
-    LaunchedEffect(list, place.ready, place.lat, place.lon, query, nearest) {
-        val all = list ?: return@LaunchedEffect
-        delay(80)
-        rows = withContext(Dispatchers.Default) {
-            val q = AtlasFile.normalize(query)
-            val hits = if (q.isEmpty()) all else all.filter { m -> AtlasFile.normalize("${m.name} ${m.place} ${m.country}").contains(q) }
-            val out = hits.map { m ->
+    var heading by remember { mutableStateOf("") }
+    LaunchedEffect(file, atlas, place.ready, place.lat, place.lon, query, nearest) {
+        val f = file ?: return@LaunchedEffect
+        delay(120)
+        val result = withContext(Dispatchers.Default) {
+            val q = query.trim()
+            val picked = LinkedHashMap<Int, Boolean>()
+            var title: String
+            if (q.isEmpty()) {
+                if (nearest && place.ready) {
+                    // The mosques around you; further out if there are few.
+                    var near = f.nearby(place.lat, place.lon, 25.0, 200)
+                    if (near.size < 8) near = f.nearby(place.lat, place.lon, 120.0, 200)
+                    near.forEach { picked[it.first] = true }
+                    title = "Near you"
+                } else {
+                    f.famous().forEach { picked[it] = true }
+                    title = "Well known around the world"
+                }
+            } else {
+                // A town's name lists its mosques; any name lists the mosques it matches.
+                val town = atlas?.search(q, 3)?.firstOrNull { AtlasFile.normalize(it.name).startsWith(AtlasFile.normalize(q)) && it.population >= 2000 }
+                town?.let { t -> f.nearby(t.lat, t.lon, if (t.population > 1_000_000) 15.0 else 8.0, 300).forEach { picked[it.first] = true } }
+                f.search(q, 300).forEach { picked[it] = true }
+                title = if (town != null) "In and around ${town.name}, and names with “$q”" else "Names with “$q”"
+            }
+            val out = picked.keys.map { i ->
+                val m = MosqueRepo.mosque(f, i, atlas)
+                val key = m.key
                 if (place.ready) {
                     val (b, d) = Qibla.inverse(place.lat, place.lon, m.lat, m.lon)
-                    MosqueRow(m, d / 1000.0, b)
+                    MosqueRow(m, key, d / 1000.0, b, f.wellKnown(i))
                 } else {
-                    MosqueRow(m, null, null)
+                    MosqueRow(m, key, null, null, f.wellKnown(i))
                 }
-            }
-            // The list arrives in order of how widely each mosque is known.
-            if (nearest && place.ready) out.sortedBy { it.km } else out
+            }.distinctBy { it.key }
+            val sorted = if (nearest && place.ready) out.sortedBy { it.km } else out
+            title to sorted
         }
+        heading = result.first
+        rows = result.second
     }
 
     Column(Modifier.fillMaxSize()) {
         Header(
-            ArtData.titleMosques, "المساجد", "MOSQUES OF THE WORLD",
+            ArtData.titleMosques, "المساجد", "MOSQUES · NEAR YOU AND THE WORLD OVER",
             left = { FrameIconButton("back", "Back", onBack) },
         )
         Column(Modifier.padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -109,7 +136,7 @@ fun MosqueScreen(vm: SamtViewModel, onBack: () -> Unit) {
                         LineIcon("search", Palette.Gold, 20.dp)
                         Spacer(Modifier.width(10.dp))
                         Box(Modifier.weight(1f)) {
-                            if (query.isEmpty()) Text("Mosque, town or country", style = Type.body.copy(color = Palette.Text3, fontSize = 16.sp))
+                            if (query.isEmpty()) Text("Mosque or town", style = Type.body.copy(color = Palette.Text3, fontSize = 16.sp))
                             inner()
                         }
                     }
@@ -117,7 +144,7 @@ fun MosqueScreen(vm: SamtViewModel, onBack: () -> Unit) {
             )
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Chip("Nearest first", nearest && place.ready, onClick = { nearest = true })
-                Chip("Best known first", !nearest || !place.ready, onClick = { nearest = false })
+                Chip(if (query.isBlank()) "Best known" else "Best known first", !nearest || !place.ready, onClick = { nearest = false })
             }
             s.mosque?.let { m ->
                 Notice(Palette.Gold, "Prayer times are for ${m.name}.", "Where I am", {
@@ -135,18 +162,25 @@ fun MosqueScreen(vm: SamtViewModel, onBack: () -> Unit) {
                 .padding(horizontal = 18.dp),
         ) {
             when {
-                r == null -> item { Text("Loading the mosque list…", style = Type.bodySmall, modifier = Modifier.padding(vertical = 12.dp)) }
-                list?.isEmpty() == true -> item { Text("The mosque list is missing from this build.", style = Type.bodySmall, modifier = Modifier.padding(vertical = 12.dp)) }
-                r.isEmpty() -> item { Text("No match. Try the English name, the town or the country.", style = Type.bodySmall, modifier = Modifier.padding(vertical = 12.dp)) }
+                missing -> item { Text("The mosque list is missing from this build.", style = Type.bodySmall, modifier = Modifier.padding(vertical = 12.dp)) }
+                r == null -> item { Text("Loading the mosques…", style = Type.bodySmall, modifier = Modifier.padding(vertical = 12.dp)) }
+                r.isEmpty() -> item {
+                    Text(
+                        if (query.isBlank()) "No mosque is mapped near here yet. Search for a town or a mosque by name."
+                        else "No match. Try another spelling, the English name, or the town.",
+                        style = Type.bodySmall,
+                        modifier = Modifier.padding(vertical = 12.dp),
+                    )
+                }
                 else -> {
                     item {
                         SmallCaps(
-                            "${Angles.group(r.size.toDouble(), 0)} mosques · tap one for its prayer times",
+                            "$heading · ${Angles.group(r.size.toDouble(), 0)} · tap one for its prayer times",
                             Modifier.padding(top = 6.dp, bottom = 4.dp),
                         )
                     }
-                    items(r, key = { it.m.key }) { row ->
-                        MosqueItem(row, selected = s.mosque?.key == row.m.key) {
+                    items(r, key = { it.key }) { row ->
+                        MosqueItem(row, selected = s.mosque?.key == row.key) {
                             vm.updatePrayer { it.copy(mosque = row.m) }
                             onBack()
                         }
@@ -155,7 +189,8 @@ fun MosqueScreen(vm: SamtViewModel, onBack: () -> Unit) {
             }
             item {
                 Text(
-                    "Mosques from Wikidata (CC0): those written about in many languages or holding 5,000 people or more. " +
+                    "${file?.count?.let { Angles.group(it.toDouble(), 0) + " mosques" } ?: "Mosques"} from OpenStreetMap (© OpenStreetMap contributors, ODbL) " +
+                        "and Wikidata (CC0), kept inside the app so no internet is needed. Mosques of the Ahmadiyya movement are left out. " +
                         "Distances and directions are along the Earth's surface (WGS-84).",
                     style = Type.caption.copy(fontSize = 11.sp),
                     modifier = Modifier.padding(vertical = 16.dp),
@@ -168,7 +203,7 @@ fun MosqueScreen(vm: SamtViewModel, onBack: () -> Unit) {
 @Composable
 private fun MosqueItem(row: MosqueRow, selected: Boolean, onClick: () -> Unit) {
     val m = row.m
-    val qibla = remember(m.key) { Qibla.compute(m.lat, m.lon) }
+    val qibla = remember(row.key) { Qibla.compute(m.lat, m.lon) }
     Row(
         Modifier
             .fillMaxWidth()
@@ -181,7 +216,8 @@ private fun MosqueItem(row: MosqueRow, selected: Boolean, onClick: () -> Unit) {
         Column(Modifier.weight(1f)) {
             Text(m.name, style = Type.body.copy(color = if (selected) Palette.GoldPale else Palette.Text), maxLines = 2, overflow = TextOverflow.Ellipsis)
             if (m.nameAr.isNotBlank()) Text(m.nameAr, style = Type.arabic.copy(fontSize = 14.sp, color = Palette.Text2), maxLines = 1, overflow = TextOverflow.Ellipsis)
-            if (m.where.isNotBlank()) Text(m.where, style = Type.caption)
+            val where = listOfNotNull(m.where.takeIf { it.isNotBlank() }, m.capacity?.let { "holds ${Angles.group(it.toDouble(), 0)}" }, if (row.wellKnown) "well known" else null)
+            if (where.isNotEmpty()) Text(where.joinToString(" · "), style = Type.caption)
             val parts = buildList {
                 row.km?.let { km ->
                     val dist = if (km < 10) Angles.fmt(km, 1) else Angles.group(km, 0)

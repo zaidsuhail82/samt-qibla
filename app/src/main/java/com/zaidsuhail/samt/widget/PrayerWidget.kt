@@ -130,7 +130,7 @@ object PrayerWidget {
         }
         val place = when {
             w.name.isNotBlank() -> w.name
-            else -> "Your last position"
+            else -> prefs.loadLastPlaceName() ?: "Your last position"
         }
         v.setTextViewText(R.id.place, if (s.method == null) "$place · pick a method in the app" else place)
 

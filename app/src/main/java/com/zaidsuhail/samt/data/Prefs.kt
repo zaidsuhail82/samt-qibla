@@ -112,6 +112,13 @@ class Prefs(context: Context) {
         )
     }
 
+    /** The name of the town nearest the last GPS position, for the widget. */
+    fun loadLastPlaceName(): String? = sp.getString("last_place_name", null)
+
+    fun saveLastPlaceName(name: String) {
+        if (sp.getString("last_place_name", null) != name) sp.edit().putString("last_place_name", name).apply()
+    }
+
     /** Day, night, or like the phone. The app's own look, night, until changed. */
     fun loadTheme(): ThemeMode = sp.getString("theme", null)?.let { n -> ThemeMode.entries.firstOrNull { it.name == n } } ?: ThemeMode.NIGHT
 

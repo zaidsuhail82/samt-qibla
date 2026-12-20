@@ -42,8 +42,8 @@ enum class PrayerMethod(
     val shafaq: Shafaq = Shafaq.GENERAL,
 ) {
     MOONSIGHTING("Moonsighting Committee", "Many UK and North American mosques", 18.0, 18.0, seasonal = true),
-    MOONSIGHTING_RED("Moonsighting Committee, red glow", "Isha when the red glow has gone", 18.0, 18.0, seasonal = true, shafaq = Shafaq.RED),
-    MOONSIGHTING_WHITE("Moonsighting Committee, white glow", "Isha when the white glow has gone", 18.0, 18.0, seasonal = true, shafaq = Shafaq.WHITE),
+    MOONSIGHTING_RED("Moonsighting Committee, red glow", "The Shafi'i, Maliki and Hanbali view of Isha", 18.0, 18.0, seasonal = true, shafaq = Shafaq.RED),
+    MOONSIGHTING_WHITE("Moonsighting Committee, white glow", "Abu Hanifa's view of Isha", 18.0, 18.0, seasonal = true, shafaq = Shafaq.WHITE),
     MWL("Muslim World League", "Europe, Far East, parts of America", 18.0, 17.0),
     ISNA("Islamic Society of North America", "North America", 15.0, 15.0),
     KARACHI("University of Islamic Sciences, Karachi", "Pakistan, India, Bangladesh, Afghanistan", 18.0, 18.0),

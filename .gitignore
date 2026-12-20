@@ -13,5 +13,6 @@ captures/
 .geonames/
 app/src/main/assets/atlas/places.bin
 app/src/main/assets/atlas/mosques.tsv
+app/src/main/assets/atlas/mosques.bin
 
 __pycache__/

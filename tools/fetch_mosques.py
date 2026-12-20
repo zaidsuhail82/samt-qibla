@@ -100,9 +100,12 @@ def claim_ids(e, prop):
 ALWAYS = {"Q12506", "Q204200"}
 # The app leaves out the mosques of the Ahmadiyya movement (Qadiani and Lahori). Most are found through
 # their religion, owner or operator on Wikidata; these are listed by hand in case a record lacks those.
-AHMADI = ("ahmadiyya", "ahmadi ", "qadiani", "qadian")
+# Names count only in the community's own phrases: old Sunni mosques such as al-Ahmadiyya in Baghdad (named after
+# Ahmad Agha) or the Ahmadi mosque in Tanta (after Ahmad al-Badawi) carry the word for other reasons.
+AHMADI = ("ahmadiyya", "ahmadiyyah", "qadiani", "qadiyani")
 AHMADI_QIDS = set()
-AHMADI_NAMES = ("baitul futuh", "the london mosque", "fazl mosque", "mubarak mosque, tilford")
+AHMADI_NAMES = ("baitul futuh", "the london mosque", "fazl mosque", "mubarak mosque, tilford", "ahmadiyya muslim",
+                "ahmadiyya anjuman", "ahmadiyya jamaat", "jamaat-e-ahmadiyya", "ahmadiyya mission", "qadiani", "qadiyani")
 # Working mosques whose records still carry an old museum or destroyed state (Trabzon since 2013; Baku rebuilt in the 1990s).
 ALWAYS_NAMES = ("hagia sophia", "bibi-heybat")
 MOSQUE_WORDS = ("mosque", "masjid", "jami", "camii", "cami ", "mezquita", "mescid", "džamija", "xhamia", "hagia sophia", "jama ")
@@ -183,7 +186,7 @@ def main():
         n = it["en"].lower()
         named_mosque = any(w in n for w in MOSQUE_WORDS)
         faith = " ".join(label(names.get(f, {}), "en").lower() for f in it["faith"])
-        if any(w in faith or w in n for w in AHMADI) or qid in AHMADI_QIDS or any(n.startswith(x) for x in AHMADI_NAMES):
+        if any(w in faith for w in AHMADI) or qid in AHMADI_QIDS or any(x in n for x in AHMADI_NAMES):
             return "Ahmadiyya"
         if it["ended"] and not n.startswith("jameh mosque"):
             return "demolished or closed"
