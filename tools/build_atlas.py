@@ -417,17 +417,23 @@ def write_local_mosques(places, osm_path, wikidata_path, out):
 
     rows = []   # name, ar, en, lat, lon, famous, rank, capacity
     dropped = 0
-    if osm_path and os.path.exists(osm_path):
-        with gzip.open(osm_path, "rt", encoding="utf-8") as f:
+    seen = {}
+    seen_ids = set()
+    # Several files can be given (the world, and fresher areas): each OpenStreetMap object counts once.
+    for path in [x for x in (osm_path or "").split(",") if x and os.path.exists(x)]:
+        with gzip.open(path, "rt", encoding="utf-8") as f:
             header = f.readline().rstrip("\n").split("\t")
             col = {n: i for i, n in enumerate(header)}
 
             def at(r, n):
                 i = col.get(n)
                 return r[i].strip() if i is not None and i < len(r) else ""
-            seen = {}
             for line in f:
                 r = line.rstrip("\n").split("\t")
+                oid = (at(r, "type"), at(r, "id"))
+                if oid in seen_ids:
+                    continue
+                seen_ids.add(oid)
                 try:
                     lat, lon = float(at(r, "lat")), float(at(r, "lon"))
                 except ValueError:

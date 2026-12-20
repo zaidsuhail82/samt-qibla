@@ -333,6 +333,8 @@ private fun GlobeView(
                         srcSize = IntSize(night.width, night.height),
                         dstOffset = IntOffset((c.x - r).roundToInt(), (c.y - r).roundToInt()),
                         dstSize = IntSize((2 * r).roundToInt(), (2 * r).roundToInt()),
+                        // A lighter shadow on the day globe, so the names on the night side still read.
+                        alpha = if (Palette.dark) 1f else 0.42f,
                         filterQuality = FilterQuality.Low,
                     )
                     drawPath(grid.first, Palette.Gold.copy(alpha = 0.10f), style = Stroke(0.8.dp.toPx()))
