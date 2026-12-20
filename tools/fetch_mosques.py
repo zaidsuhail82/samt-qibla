@@ -101,7 +101,7 @@ ALWAYS = {"Q12506", "Q204200"}
 # The app leaves out the mosques of the Ahmadiyya movement (Qadiani and Lahori). Most are found through
 # their religion, owner or operator on Wikidata; these are listed by hand in case a record lacks those.
 AHMADI = ("ahmadiyya", "ahmadi ", "qadiani", "qadian")
-AHMADI_QIDS = {"Q1365569", "Q2368416"}  # Fazl Mosque (The London Mosque), Baitul Futuh
+AHMADI_QIDS = set()
 AHMADI_NAMES = ("baitul futuh", "the london mosque", "fazl mosque", "mubarak mosque, tilford")
 # Working mosques whose records still carry an old museum or destroyed state (Trabzon since 2013; Baku rebuilt in the 1990s).
 ALWAYS_NAMES = ("hagia sophia", "bibi-heybat")
