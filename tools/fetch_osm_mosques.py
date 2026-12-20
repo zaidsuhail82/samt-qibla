@@ -17,60 +17,96 @@ import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "tools", "data", "mosques-osm.tsv.gz")
-ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://overpass.kumi.systems/api/interpreter",
-             "https://overpass.private.coffee/api/interpreter"]
+ENDPOINTS = ["https://overpass-api.de/api/interpreter", "https://maps.mail.ru/osm/tools/overpass/api/interpreter",
+             "https://overpass.kumi.systems/api/interpreter", "https://overpass.private.coffee/api/interpreter"]
 UA = "samt-qibla-build/1.0 (https://github.com/zaidsuhail82/samt-qibla)"
 FIELDS = ["name", "name:en", "name:ar", "denomination", "operator", "place_of_worship", "building", "wikidata"]
+MISSING = os.path.join(ROOT, "tools", "data", "mosques-osm-missing.txt")
 
-QUERY = """[out:csv(::type,::id,::lat,::lon,{fields}; true; "\\t")][timeout:900][maxsize:1073741824];
-nwr["amenity"="place_of_worship"]["religion"="muslim"]["name"]({s},{w},{n},{e});
-out center;"""
+HEAD = '[out:csv(::type,::id,::lat,::lon,{fields}; true; "\\t")][timeout:{timeout}][maxsize:2147483648];'
+BODY = 'nwr["amenity"="place_of_worship"]["religion"="muslim"]["name"]{bbox};\nout center;'
 
 
-def fetch(s, w, n, e):
-    q = QUERY.format(fields=",".join(f'"{f}"' for f in FIELDS), s=s, w=w, n=n, e=e)
+def query(bbox, timeout):
+    head = HEAD.format(fields=",".join(f'"{f}"' for f in FIELDS), timeout=timeout)
+    return head + "\n" + BODY.format(bbox=f"({bbox[0]},{bbox[1]},{bbox[2]},{bbox[3]})" if bbox else "")
+
+
+def fetch(q, attempts, timeout):
     data = urllib.parse.urlencode({"data": q}).encode()
-    for attempt in range(8):
+    for attempt in range(attempts):
         endpoint = ENDPOINTS[attempt % len(ENDPOINTS)]
         try:
             req = urllib.request.Request(endpoint, data=data, headers={"User-Agent": UA})
-            with urllib.request.urlopen(req, timeout=960) as r:
+            with urllib.request.urlopen(req, timeout=timeout + 120) as r:
                 text = r.read().decode("utf-8")
-            if "runtime error" in text[:2000] or "Too Many Requests" in text[:2000]:
-                raise RuntimeError(text[:300])
+            if not text.startswith("@type") or "runtime error" in text[:2000]:
+                raise RuntimeError(text[:200].replace("\n", " "))
             return text
         except Exception as ex:  # noqa: BLE001
-            print(f"  {endpoint} attempt {attempt + 1} failed: {ex}", file=sys.stderr)
-            time.sleep(20 * (attempt + 1))
-    raise SystemExit(f"Overpass did not answer for tile {s},{w},{n},{e}")
+            print(f"  {endpoint} attempt {attempt + 1} failed: {str(ex)[:160]}", file=sys.stderr)
+            time.sleep(min(30 * (attempt + 1), 180))
+    return None
+
+
+def take(text, rows):
+    reader = csv.reader(io.StringIO(text), delimiter="\t")
+    next(reader, None)
+    n = 0
+    for r in reader:
+        if len(r) < 4 or not r[2]:
+            continue
+        rows[(r[0], r[1])] = r
+        n += 1
+    return n
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tile", type=int, default=30)
+    ap.add_argument("--tile", type=int, default=10)
+    ap.add_argument("--no-global", action="store_true")
     a = ap.parse_args()
     rows = {}
-    t = a.tile
-    for s in range(-60, 90, t):
-        for w in range(-180, 180, t):
-            text = fetch(s, w, min(s + t, 90), w + t)
-            reader = csv.reader(io.StringIO(text), delimiter="\t")
-            header = next(reader, None)
-            n = 0
-            for r in reader:
-                if len(r) < 4 or not r[2]:
-                    continue
-                rows[(r[0], r[1])] = r
-                n += 1
-            print(f"tile {s},{w}: {n} mosques ({len(rows)} so far)", file=sys.stderr)
-            time.sleep(3)
+    missing = []
+    # One request for the whole world uses the tag index and is often quicker than many boxes.
+    text = None if a.no_global else fetch(query(None, 1800), 4, 1800)
+    if text:
+        print(f"whole world in one request: {take(text, rows)} mosques", file=sys.stderr)
+    else:
+        t = a.tile
+        tiles = [(s, w, min(s + t, 90), w + t) for s in range(-60, 90, t) for w in range(-180, 180, t)]
+        for b in tiles:
+            text = fetch(query(b, 600), 3, 600)
+            if text is None:
+                missing.append(b)
+                print(f"tile {b}: no answer, will try smaller pieces", file=sys.stderr)
+                continue
+            n = take(text, rows)
+            if n:
+                print(f"tile {b}: {n} mosques ({len(rows)} so far)", file=sys.stderr)
+            time.sleep(2)
+        still = []
+        for (s, w, n_, e) in missing:
+            h = (n_ - s) / 2
+            for sub in [(s, w, s + h, w + h), (s, w + h, s + h, e), (s + h, w, n_, w + h), (s + h, w + h, n_, e)]:
+                text = fetch(query(sub, 600), 6, 600)
+                if text is None:
+                    still.append(sub)
+                else:
+                    print(f"piece {sub}: {take(text, rows)} mosques ({len(rows)} so far)", file=sys.stderr)
+                time.sleep(2)
+        missing = still
     os.makedirs(os.path.dirname(OUT), exist_ok=True)
     with gzip.open(OUT, "wt", encoding="utf-8", newline="") as f:
         w = csv.writer(f, delimiter="\t", lineterminator="\n", quoting=csv.QUOTE_NONE, escapechar="\\")
         w.writerow(["type", "id", "lat", "lon"] + FIELDS)
         for r in rows.values():
             w.writerow([c.replace("\t", " ").replace("\n", " ") for c in r])
-    print(f"wrote {OUT}: {len(rows)} mosques, {os.path.getsize(OUT)} bytes")
+    with open(MISSING, "w") as f:
+        f.write("".join(f"{b}\n" for b in missing))
+    print(f"wrote {OUT}: {len(rows)} mosques, {os.path.getsize(OUT)} bytes; {len(missing)} areas missing")
+    if not rows:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":

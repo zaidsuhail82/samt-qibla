@@ -12,6 +12,7 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Query Wikidata
+        continue-on-error: true
         run: python3 tools/fetch_mosques.py
       - name: Query OpenStreetMap
         run: python3 tools/fetch_osm_mosques.py
@@ -22,5 +23,5 @@ jobs:
           for id in $(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate -q '.[] | select(.tag_name == "ci-data") | .id'); do
             gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
           done
-          gh release create ci-data tools/data/mosques.tsv tools/data/mosques-osm.tsv.gz --draft --target "$GITHUB_SHA" \
+          gh release create ci-data tools/data/mosques.tsv tools/data/mosques-osm.tsv.gz tools/data/mosques-osm-missing.txt --draft --target "$GITHUB_SHA" \
             --title "Data from the build" --notes "Mosque lists fetched from Wikidata and OpenStreetMap. Draft, so only you can see it."
