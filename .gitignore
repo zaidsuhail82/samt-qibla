@@ -1,0 +1,14 @@
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+.idea/
+*.iml
+.DS_Store
+captures/
+*.jks
+
+# Built in CI from GeoNames by tools/build_atlas.py
+.geonames/
+app/src/main/assets/atlas/places.bin

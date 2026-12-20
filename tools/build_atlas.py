@@ -1,0 +1,209 @@
+#!/usr/bin/env python3
+"""
+Builds the offline place file (places.bin) from GeoNames.
+
+GeoNames data: https://www.geonames.org, licensed under Creative Commons Attribution 4.0.
+Files used: cities500.zip (about 185,000 places with 500+ people), admin1CodesASCII.txt, countryInfo.txt.
+
+Usage:
+  python3 tools/build_atlas.py --download --cache .geonames --out app/src/main/assets/atlas/places.bin
+  python3 tools/build_atlas.py --fixture --out app/src/test/resources/atlas_fixture.bin
+
+File layout (little-endian), read by AtlasFile.kt:
+  header 64 bytes: magic "SAMTPL01", u32 count, u32 countries, u32 admin1, u32 offRecords, u32 offCells,
+                   u32 offNames, u32 offSearch, u32 offKeys, u32 offCountries, u32 offAdmin1,
+                   u32 cellsLat (180), u32 cellsLon (360), u32 dataDate (yyyymmdd), u32 reserved
+  records: 24 bytes each, sorted by 1x1 degree cell, then by population (largest first):
+           i32 lat*1e6, i32 lon*1e6, u32 population, u32 nameOffset, u32 keyOffset, u16 country, u16 admin1
+  cells:   (180*360 + 1) x u32, first record index of each cell
+  names:   u16 length + UTF-8 bytes per place
+  keys:    u8 length + ASCII search key per place
+  search:  u32 record index per place, sorted by key then population
+  countries: 2 ASCII bytes code + u16 length + UTF-8 name
+  admin1:  u16 length + UTF-8 name
+"""
+import argparse
+import datetime
+import io
+import os
+import re
+import struct
+import sys
+import time
+import unicodedata
+import urllib.request
+import zipfile
+
+BASE = "https://download.geonames.org/export/dump/"
+FILES = ["cities500.zip", "admin1CodesASCII.txt", "countryInfo.txt"]
+NO_ADMIN = 0xFFFF
+
+
+def download(cache):
+    os.makedirs(cache, exist_ok=True)
+    for name in FILES:
+        path = os.path.join(cache, name)
+        if os.path.exists(path) and os.path.getsize(path) > 1000:
+            print(f"cached {name}")
+            continue
+        for attempt in range(1, 6):
+            try:
+                print(f"downloading {name} (try {attempt})")
+                req = urllib.request.Request(BASE + name, headers={"User-Agent": "samt-qibla-build"})
+                with urllib.request.urlopen(req, timeout=120) as r:
+                    data = r.read()
+                if len(data) < 1000:
+                    raise IOError("file too small")
+                with open(path, "wb") as f:
+                    f.write(data)
+                break
+            except Exception as e:  # noqa: BLE001
+                print(f"  failed: {e}")
+                if attempt == 5:
+                    raise
+                time.sleep(10 * attempt)
+
+
+def search_key(name):
+    s = unicodedata.normalize("NFKD", name)
+    s = "".join(c for c in s if not unicodedata.combining(c)).lower()
+    s = re.sub(r"[^a-z0-9]+", " ", s).strip()
+    return s.encode("ascii", "ignore")[:255]
+
+
+def read_geonames(cache):
+    countries = {}
+    with open(os.path.join(cache, "countryInfo.txt"), encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("#") or not line.strip():
+                continue
+            p = line.rstrip("\n").split("\t")
+            countries[p[0]] = p[4]
+    admin1 = {}
+    with open(os.path.join(cache, "admin1CodesASCII.txt"), encoding="utf-8") as f:
+        for line in f:
+            p = line.rstrip("\n").split("\t")
+            if len(p) >= 2:
+                admin1[p[0]] = p[1]
+    places = []
+    with zipfile.ZipFile(os.path.join(cache, "cities500.zip")) as z:
+        with z.open("cities500.txt") as raw:
+            for line in io.TextIOWrapper(raw, encoding="utf-8"):
+                p = line.rstrip("\n").split("\t")
+                if len(p) < 15:
+                    continue
+                name, ascii_name = p[1], p[2] or p[1]
+                lat, lon = float(p[4]), float(p[5])
+                cc, a1 = p[8], p[10]
+                pop = int(p[14] or 0)
+                places.append((name, ascii_name, lat, lon, cc, f"{cc}.{a1}" if a1 else "", pop))
+    return places, countries, admin1
+
+
+FIXTURE = [
+    # name, ascii, lat, lon, country, admin1 code, population
+    ("Slough", "Slough", 51.50949, -0.59541, "GB", "GB.ENG", 164455),
+    ("Windsor", "Windsor", 51.48333, -0.60000, "GB", "GB.ENG", 32184),
+    ("Maidenhead", "Maidenhead", 51.52279, -0.71986, "GB", "GB.ENG", 63580),
+    ("London", "London", 51.50853, -0.12574, "GB", "GB.ENG", 8961989),
+    ("Sloane Square", "Sloane Square", 51.49230, -0.15640, "GB", "GB.ENG", 1000),
+    ("Mecca", "Mecca", 21.42664, 39.82563, "SA", "SA.14", 1323624),
+    ("Medina", "Medina", 24.46861, 39.61417, "SA", "SA.05", 1300000),
+    ("Lahore", "Lahore", 31.55800, 74.35071, "PK", "PK.04", 6310888),
+    ("São Paulo", "Sao Paulo", -23.54750, -46.63611, "BR", "BR.27", 10021295),
+    ("Suva", "Suva", -18.14161, 178.44149, "FJ", "FJ.C", 77366),
+    ("Apia", "Apia", -13.83333, -171.76666, "WS", "WS.11", 40407),
+    ("Longyearbyen", "Longyearbyen", 78.22334, 15.64689, "SJ", "", 2060),
+]
+FIXTURE_COUNTRIES = {"GB": "United Kingdom", "SA": "Saudi Arabia", "PK": "Pakistan", "BR": "Brazil",
+                     "FJ": "Fiji", "WS": "Samoa", "SJ": "Svalbard and Jan Mayen"}
+FIXTURE_ADMIN1 = {"GB.ENG": "England", "SA.14": "Makkah Region", "SA.05": "Madinah Region",
+                  "PK.04": "Punjab", "BR.27": "São Paulo", "FJ.C": "Central", "WS.11": "Tuamasaga"}
+
+
+def cell_of(lat, lon):
+    li = min(179, max(0, int((lat + 90.0) // 1)))
+    lo = int((lon + 180.0) // 1) % 360
+    return li * 360 + lo
+
+
+def write(places, countries, admin1, out):
+    country_codes = sorted({p[4] for p in places})
+    country_index = {c: i for i, c in enumerate(country_codes)}
+    admin_codes = sorted({p[5] for p in places if p[5] and p[5] in admin1})
+    admin_index = {c: i for i, c in enumerate(admin_codes)}
+    if len(admin_codes) >= NO_ADMIN or len(country_codes) >= 0xFFFF:
+        raise SystemExit("too many regions for u16")
+
+    order = sorted(range(len(places)), key=lambda i: (cell_of(places[i][2], places[i][3]), -places[i][6]))
+    names = bytearray()
+    keys = bytearray()
+    recs = bytearray()
+    rec_keys = []
+    cells = [0] * (180 * 360 + 1)
+    for ri, pi in enumerate(order):
+        name, ascii_name, lat, lon, cc, a1, pop = places[pi]
+        nb = name.encode("utf-8")[:65535]
+        k = search_key(ascii_name) or search_key(name)
+        name_off = len(names)
+        names += struct.pack("<H", len(nb)) + nb
+        key_off = len(keys)
+        keys += struct.pack("<B", len(k)) + k
+        recs += struct.pack("<iiIIIHH", round(lat * 1e6), round(lon * 1e6), min(pop, 0xFFFFFFFF), name_off, key_off,
+                            country_index[cc], admin_index.get(a1, NO_ADMIN))
+        rec_keys.append((k, -pop, ri))
+        cells[cell_of(lat, lon) + 1] += 1
+    for i in range(1, len(cells)):
+        cells[i] += cells[i - 1]
+    search = bytearray()
+    for _k, _p, ri in sorted(rec_keys):
+        search += struct.pack("<I", ri)
+    ctab = bytearray()
+    for c in country_codes:
+        n = countries.get(c, c).encode("utf-8")
+        ctab += c.encode("ascii")[:2].ljust(2, b"?") + struct.pack("<H", len(n)) + n
+    atab = bytearray()
+    for a in admin_codes:
+        n = admin1[a].encode("utf-8")
+        atab += struct.pack("<H", len(n)) + n
+    cell_bytes = struct.pack(f"<{len(cells)}I", *cells)
+
+    off = 64
+    off_rec = off; off += len(recs)
+    off_cells = off; off += len(cell_bytes)
+    off_names = off; off += len(names)
+    off_search = off; off += len(search)
+    off_keys = off; off += len(keys)
+    off_c = off; off += len(ctab)
+    off_a = off; off += len(atab)
+    date = int(datetime.date.today().strftime("%Y%m%d"))
+    header = b"SAMTPL01" + struct.pack("<14I", len(places), len(country_codes), len(admin_codes), off_rec, off_cells,
+                                       off_names, off_search, off_keys, off_c, off_a, 180, 360, date, 0)
+    assert len(header) == 64
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "wb") as f:
+        f.write(header + recs + cell_bytes + names + search + keys + ctab + atab)
+    print(f"wrote {out}: {len(places)} places, {len(country_codes)} countries, {len(admin_codes)} regions, "
+          f"{off / 1e6:.1f} MB")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--download", action="store_true")
+    ap.add_argument("--cache", default=".geonames")
+    ap.add_argument("--fixture", action="store_true")
+    ap.add_argument("--out", required=True)
+    a = ap.parse_args()
+    if a.fixture:
+        write(FIXTURE, FIXTURE_COUNTRIES, FIXTURE_ADMIN1, a.out)
+        return
+    if a.download:
+        download(a.cache)
+    places, countries, admin1 = read_geonames(a.cache)
+    if len(places) < 100000:
+        raise SystemExit(f"only {len(places)} places read, refusing to build a thin atlas")
+    write(places, countries, admin1, a.out)
+
+
+if __name__ == "__main__":
+    sys.exit(main())

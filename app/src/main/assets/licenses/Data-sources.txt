@@ -1,0 +1,10 @@
+World Magnetic Model 2025 (WMM2025)
+Produced by the NOAA National Centers for Environmental Information and the
+British Geological Survey. The model and its coefficients are in the public domain.
+https://www.ncei.noaa.gov/products/world-magnetic-model
+
+GeoNames
+Place names, regions, countries, positions and populations from GeoNames
+(https://www.geonames.org), licensed under Creative Commons Attribution 4.0
+(https://creativecommons.org/licenses/by/4.0/). Changes: the cities500 list was
+converted into a compact offline file with a search index.
