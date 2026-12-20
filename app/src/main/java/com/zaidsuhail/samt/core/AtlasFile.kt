@@ -3,6 +3,7 @@ package com.zaidsuhail.samt.core
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.text.Normalizer
+import kotlin.math.atan2
 import kotlin.math.PI
 import kotlin.math.asin
 import kotlin.math.ceil
@@ -23,6 +24,8 @@ data class Place(
     val lat: Double,
     val lon: Double,
     val population: Long,
+    /** IANA time zone of the place, e.g. Europe/London. */
+    val timeZone: String? = null,
 ) {
     /** "Slough, England, United Kingdom" without repeating names. */
     val fullName: String
@@ -49,17 +52,20 @@ class AtlasFile(buffer: ByteBuffer) {
     private val offCountries: Int
     private val offAdmin1: Int
     private val searchCount: Int
+    private val offTimeZones: Int
+    private val timeZoneCount: Int
     val dataDate: Int
 
     private val countryCodes: Array<String>
     private val countryNames: Array<String>
     private val admin1Names: Array<String>
+    private val timeZones: Array<String>
 
     init {
         val magic = ByteArray(8)
         b.position(0)
         b.get(magic)
-        require(String(magic, Charsets.US_ASCII) == "SAMTPL02") { "Not a Samt atlas file" }
+        require(String(magic, Charsets.US_ASCII) == "SAMTPL03") { "Not a Samt atlas file" }
         count = b.getInt(8)
         countryCount = b.getInt(12)
         admin1Count = b.getInt(16)
@@ -72,6 +78,8 @@ class AtlasFile(buffer: ByteBuffer) {
         offAdmin1 = b.getInt(44)
         dataDate = b.getInt(56)
         searchCount = b.getInt(60)
+        offTimeZones = b.getInt(64)
+        timeZoneCount = b.getInt(68)
 
         var p = offCountries
         countryCodes = Array(countryCount) { "" }
@@ -89,6 +97,13 @@ class AtlasFile(buffer: ByteBuffer) {
             admin1Names[i] = String(bytes(p + 2, len), Charsets.UTF_8)
             p += 2 + len
         }
+        p = offTimeZones
+        timeZones = Array(timeZoneCount) { "" }
+        for (i in 0 until timeZoneCount) {
+            val len = u16(p)
+            timeZones[i] = String(bytes(p + 2, len), Charsets.US_ASCII)
+            p += 2 + len
+        }
     }
 
     private fun u16(pos: Int) = b.getShort(pos).toInt() and 0xFFFF
@@ -99,9 +114,9 @@ class AtlasFile(buffer: ByteBuffer) {
         return out
     }
 
-    private fun recLat(i: Int) = b.getInt(offRecords + i * 24) / 1e6
-    private fun recLon(i: Int) = b.getInt(offRecords + i * 24 + 4) / 1e6
-    private fun recPop(i: Int) = u32(offRecords + i * 24 + 8)
+    private fun recLat(i: Int) = b.getInt(offRecords + i * REC) / 1e6
+    private fun recLon(i: Int) = b.getInt(offRecords + i * REC + 4) / 1e6
+    private fun recPop(i: Int) = u32(offRecords + i * REC + 8)
 
     /** Search entry [i]: a record and one of its names. The top bit marks an alternate name. */
     private fun entryRaw(i: Int) = b.getInt(offSearch + i * 8)
@@ -113,11 +128,12 @@ class AtlasFile(buffer: ByteBuffer) {
     }
 
     fun place(i: Int): Place {
-        val base = offRecords + i * 24
+        val base = offRecords + i * REC
         val nameOff = offNames + b.getInt(base + 12)
         val name = String(bytes(nameOff + 2, u16(nameOff)), Charsets.UTF_8)
         val ci = u16(base + 20)
         val ai = u16(base + 22)
+        val ti = u16(base + 24)
         return Place(
             index = i,
             name = name,
@@ -127,7 +143,42 @@ class AtlasFile(buffer: ByteBuffer) {
             lat = recLat(i),
             lon = recLon(i),
             population = recPop(i),
+            timeZone = if (ti == 0xFFFF || ti >= timeZoneCount) null else timeZones[ti],
         )
+    }
+
+    /** Every place with at least [minPopulation] people, biggest first: for labels on the globe. */
+    fun biggest(minPopulation: Long): List<Place> {
+        val out = ArrayList<Int>()
+        for (i in 0 until count) if (recPop(i) >= minPopulation) out.add(i)
+        return out.sortedByDescending { recPop(it) }.map { place(it) }
+    }
+
+    /**
+     * Where each country's people live on average (population-weighted centre of its places), for putting the
+     * country's name on the globe. Map of country name to (lat, lon, people).
+     */
+    fun countryCentres(): List<Triple<String, Pair<Double, Double>, Long>> {
+        val x = DoubleArray(countryCount)
+        val y = DoubleArray(countryCount)
+        val z = DoubleArray(countryCount)
+        val people = LongArray(countryCount)
+        for (i in 0 until count) {
+            val ci = u16(offRecords + i * REC + 20)
+            if (ci >= countryCount) continue
+            val w = recPop(i).toDouble()
+            val la = Math.toRadians(recLat(i))
+            val lo = Math.toRadians(recLon(i))
+            x[ci] += w * cos(la) * cos(lo)
+            y[ci] += w * cos(la) * sin(lo)
+            z[ci] += w * sin(la)
+            people[ci] += recPop(i)
+        }
+        return (0 until countryCount).filter { people[it] > 0 }.map { c ->
+            val lat = Math.toDegrees(atan2(z[c], sqrt(x[c] * x[c] + y[c] * y[c])))
+            val lon = Math.toDegrees(atan2(y[c], x[c]))
+            Triple(countryNames[c], lat to lon, people[c])
+        }
     }
 
     private fun cellStart(cell: Int) = b.getInt(offCells + cell * 4)
@@ -213,6 +264,8 @@ class AtlasFile(buffer: ByteBuffer) {
     }
 
     companion object {
+        private const val REC = 28
+
         // Letters that do not split into a base letter and an accent. Must match tools/build_atlas.py.
         private val SPECIAL = mapOf(
             'ß' to "ss", 'æ' to "ae", 'œ' to "oe", 'ø' to "o", 'ł' to "l", 'đ' to "d", 'ð' to "d",

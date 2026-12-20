@@ -1,0 +1,1598 @@
+qid	name	name_ar	lat	lon	country	place	sitelinks	capacity	coord_count
+Q12506	Hagia Sophia	آيا صوفيا	41.008333	28.980000	Turkey	Fatih	152		1
+Q428858	Al-Masjid Al-Haram	المسجد الحرام	21.422500	39.826111	Saudi Arabia	Mecca	109	820000	1
+Q12192963	Al-Aqsa Mosque	المصلى القبلي	31.776111	35.235833		Jerusalem	103	5000	1
+Q80541	Sultan Ahmed Mosque	جامع السلطان أحمد	41.005385	28.976825	Turkey	Eminönü	89	10000	1
+Q172077	Dome of the Rock	قبة الصخرة	31.778056	35.235278		Old City of Jerusalem	87		1
+Q486080	Prophet's Mosque	المسجد النبوي	24.468333	39.610833	Saudi Arabia	Medina	86	600000	1
+Q183562	Umayyad Mosque	جامع بني أمية الكبير	33.511389	36.306667	Syria	Damascus	78		1
+Q178643	Süleymaniye Mosque	مسجد سليمان القانوني	41.016111	28.963889	Turkey	Fatih	69		1
+Q330872	Badshahi Mosque	مسجد بادشاهي	31.588055	74.309444	Pakistan	Lahore	68	100000	1
+Q184534	Selimiye Mosque	جامع السليمية	41.678056	26.559444	Turkey	Edirne	68		1
+Q233678	Jama Masjid, Delhi	المسجد الجامع بدلهي	28.650833	77.233056	India	Chandni Chowk tehsil	61	25	1
+Q276569	Quba Mosque	مسجد قباء	24.439167	39.617222	Saudi Arabia	Medina	61		1
+Q683632	Great Mosque of Djenné	الجامع الكبير في جينيه	13.905278	-4.555555	Mali	Djenné	57		1
+Q695604	Sheikh Zayed Mosque	جامع الشيخ زايد	24.412000	54.474000	United Arab Emirates	Abu Dhabi	56		1
+Q500983	Faisal Mosque	مسجد الملك فيصل	33.729722	73.037222	Pakistan	Islamabad	55	300000	1
+Q204200	Cavern of the Patriarchs	المسجد الإبراهيمي	31.524672	35.110758	Palestine	Hebron	54		1
+Q41346	Hassan II Mosque	مسجد الحسن الثاني	33.607342	-7.632561	Morocco	Casablanca	54		1
+Q1256501	Jameh Mosque of Isfahan	مسجد أصفهان الجامع	32.669722	51.685278	Iran	District 3	54		1
+Q838359	Imam Ali Mosque	العتبة العلوية المقدسة	31.996111	44.314167	Iraq	Najaf	52		1
+Q1771696	Charminar	جهار منار	17.361607	78.474657	India	Hyderabad	51		1
+Q643098	Shah Mosque	مسجد الشاه	32.654806	51.677778	Iran	District 3	49		1
+Q1481968	Great Mosque of Aleppo	جامع حلب الكبير	36.199492	37.156911	Syria	Aleppo	48		1
+Q392564	Grand Mosque of Paris	مسجد باريس الكبير	48.841945	2.355000	France	5th arrondissement of Paris	47		1
+Q121198	Qol Şärif Mosque	مسجد قول شريف	55.798300	49.105200	Russia	Kazan	47	6000	1
+Q915413	Mosque of Ibn Tulun	مسجد ابن طولون	30.028750	31.249528	Egypt	Cairo Governorate	46		2
+Q1255269	Great Mosque of Kairouan	جامع عقبة بن نافع	35.681389	10.103889	Tunisia	Kairouan	45		1
+Q1962312	Nasir-ol-Molk Mosque	مسجد نصير الملك	29.608556	52.548472	Iran	District 8	45		1
+Q138388	Blue Mosque	المسجد الأزرق	36.708889	67.110833	Afghanistan	Mazar-i-Sharif	44		1
+Q1979112	Blue Mosque	المسجد الأزرق	40.178100	44.505600	Armenia	Yerevan	44		1
+Q2047700	Lala Mustafa Pasha Mosque	جامع لالا مصطفى باشا	35.124889	33.942727	Cyprus	Famagusta	44		1
+Q679218	Bibi-Khanym Mosque	مسجد بيبي خانم	39.660556	66.979722	Uzbekistan	Samarkand	43		1
+Q593115	Great Mosque of Samarra	المسجد الجامع في سامراء	34.206195	43.879850	Iraq	Samarra	43		1
+Q475379	Istiqlal Mosque	مسجد الاستقلال	-6.169722	106.830833	Indonesia	Pasar Baru	43	120000	1
+Q1137533	Koutoubia Mosque	جامع الكتبية	31.624124	-7.993541	Morocco	Marrakech	43		1
+Q644677	Şehzade Mosque	جامع شاهزاده	41.013794	28.957175	Turkey	Fatih	43		1
+Q911720	New Mosque	يني جامع	41.016875	28.972141	Turkey	Eminönü	42		1
+Q281900	Saint Petersburg Mosque	مسجد سانت بطرسبرغ	59.955167	30.323889	Russia	Petrogradsky District	42	5000	2
+Q581641	Divriği Great Mosque and Hospital	المسجد الكبير ومشفى ديوريجي	39.371222	38.121583	Turkey	Divriği	41		1
+Q312342	al-Azhar Mosque	الجامع الأزهر	30.045726	31.262696	Egypt	Cairo Governorate	41	20000	1
+Q820842	Great Mosque of Xi'an	مسجد شيان	34.263386	108.936656	People's Republic of China	Lianhu District	40		1
+Q853935	Kocatepe Mosque	جامع خوجه تبه	39.916667	32.860556	Turkey	Ankara	40		1
+Q842921	Omar Ali Saifuddien Mosque	مسجد السلطان عمر علي سيف الدين	4.889578	114.939136	Brunei	Bandar Seri Begawan	40		1
+Q309484	Al-Askari Shrine	العتبة العسكرية المقدسة	34.198889	43.873611	Iraq	Samarra	39		1
+Q756189	Fatih Istanbul Mosque	مسجد الفاتح	41.019722	28.949722	Turkey	Fatih	39		1
+Q176380	Ortaköy Mosque	جامع أورطة كوي	41.047331	29.026809	Turkey	Beşiktaş	39		1
+Q340549	Akhmad Kadyrov Mosque	مسجد أحمد قديروف	43.317500	45.693889	Russia	Grozny	38		1
+Q804009	Baitul Mukarram National Mosque	بيت المكرم	23.729444	90.412222	Bangladesh	Dhaka	38	40000	1
+Q2334553	Masjid al-Qiblatain	مسجد القبلتين	24.484100	39.578900	Saudi Arabia	Medina	37	2000	1
+Q3679864	Moscow Cathedral Mosque	مسجد موسكو الجامع	55.779167	37.626945	Russia	Moscow	37	10000	1
+Q856356	Sheikh Lotfollah Mosque	مسجد الشيخ لطف الله	32.657454	51.678535	Iran	District 3	37		1
+Q2352054	Wazir Khan Mosque	مسجد وزير خان	31.583056	74.323333	Pakistan	Lahore	37		1
+Q773704	Imam Husayn Mausoleum	العتبة الحسينية المقدسة	32.616389	44.032500	Iraq	Karbala	36		1
+Q1144576	Little Hagia Sophia	جامع آيا صوفيا الصغير	41.002778	28.971944	Turkey	Istanbul	36		1
+Q683511	Mosque of Amr ibn al-As	جامع عمرو بن العاص	30.010139	31.233161	Egypt	Cairo Governorate	36		1
+Q1356818	National Mosque of Malaysia	مسجد نغارا	3.141944	101.691667	Malaysia	Kuala Lumpur	36	15000	1
+Q2393680	Goharshad Mosque	مسجد كوهرشاد	36.287500	59.614722	Iran	Samen District	35		1
+Q652046	Muhammad Ali Mosque	مسجد محمد علي	30.028611	31.259722	Egypt	Cairo Governorate	35	10000	1
+Q1548443	Sultan Qaboos Grand Mosque	جامع السلطان قابوس الأكبر	23.583889	58.389167	Oman	Muscat	35	20000	1
+Q790052	Banya Bashi Mosque	مسجد بنيا باشي	42.699511	23.322575	Bulgaria	Oborishte District	34		1
+Q1519733	Blue Mosque	مسجد كبود	38.073586	46.301078	Iran	District 8	34		1
+Q603256	Niujie Mosque	مسجد نيوجيه	39.884444	116.358056	People's Republic of China	Niujie Subdistrict	34		1
+Q1137511	Rüstem Pasha Mosque	جامع رستم باشا	41.017591	28.968748	Turkey	Tahtakale	34		1
+Q1291612	Friday Mosque of Herat	مسجد الجمعة	34.343055	62.195833	Afghanistan	Herat	33		1
+Q1789776	Moschea di Roma	المسجد الكبير	41.934722	12.495000	Italy	Rome	33		1
+Q2344561	Putra Mosque	مسجد بوترا	2.936067	101.689050	Malaysia	Kuala Lumpur	33	15000	1
+Q1572472	Sokollu Mehmed Pasha I Mosque	جامع صقللي محمد باشا	41.004722	28.971945	Turkey	Istanbul	33		1
+Q1143296	Sultan Abdul Samad Jamek Mosque	المسجد الجامع كوالالمبور	3.148906	101.695961	Malaysia	Kuala Lumpur	33		1
+Q1009896	Šarena Mosque	مسجد سارينا زاميجا	42.005833	20.966667	North Macedonia	Tetovo	33		1
+Q154116	Al-Kadhimiya Mosque	العتبة الكاظمية المقدسة	33.379970	44.337960	Iraq	Baghdad	32		1
+Q788652	Baitul Futuh Mosque	مسجد بيت الفتوح	51.396111	-0.198889	United Kingdom	London	32		1
+Q853064	Bayezid II Mosque	جامع بايزيد الثاني	41.010278	28.965278	Turkey	Fatih	32		1
+Q1255835	Gazi Husrev-beg Mosque	جامع الغازي خسرو بك	43.859167	18.429028	Bosnia and Herzegovina	Stari Grad	32		1
+Q32339	Grand Mosque of Bursa	مسجد أولو جامع	40.183889	29.061944	Turkey	Bursa	32		1
+Q1356809	Ibrahim-al-Ibrahim Mosque	مسجد إبراهيم الإبراهيم	36.111944	-5.345556	United Kingdom	Gibraltar	32		1
+Q1325825	Id Kah Mosque	مسجد عيد غا	39.472270	75.984106	People's Republic of China	Kashgar	32	20000	1
+Q490898	Larabanga Mosque	مسجد لارابانكا	9.216600	-1.866600	Ghana	West Gonja Municipal District	32		1
+Q1430127	Abuja National Mosque	مسجد أبوجا الوطني	9.060833	7.492500	Nigeria	Abuja	31		1
+Q798610	Et'hem Bey Mosque	مسجد أدهم باي	41.327806	19.819361	Albania	Tirana	31		1
+Q992508	Huaisheng Mosque	مسجد هوايشينغ	23.125383	113.253586	People's Republic of China	Yuexiu District	31		1
+Q915851	Lal Masjid	المسجد الأحمر	33.712861	73.086972	Pakistan	Islamabad	31		1
+Q590900	Laleli Mosque	جامع لاله لي	41.010000	28.956667	Turkey	Istanbul	31		1
+Q1581190	Mihrimah Edirnekapı Mosque	جامع مهرماه سلطان	41.029167	28.935833	Turkey	Edirnekapı, Istanbul	31		1
+Q2151217	Mosque of Omar	مسجد عمر	31.777836	35.229589		Jerusalem	31		1
+Q3091562	Mosque of Omar Ibn Al-Khattab	مسجد عمر بن الخطاب	11.378056	-72.234444	Colombia	Maicao	31		1
+Q1973736	Mukhtarov Mosque	مسجد مختاروف	43.025833	44.675833	Russia	Vladikavkaz	31		1
+Q1430090	Nuruosmaniye Mosque	جامع نور عثمانية	41.010278	28.970278	Turkey	Fatih	31		1
+Q197094	Zeyrek Mosque	جامع زيرك كليسة	41.019722	28.957222	Turkey	Fatih	31		1
+Q2086076	Al Fateh Grand Mosque	جامع أحمد الفاتح	26.218889	50.598055	Bahrain	Manama	30	7000	1
+Q804208	Bajrakli Mosque	مسجد بجراكلي (بلغراد)	44.822200	20.457500	Serbia	Belgrade	30		1
+Q1267134	Ferhat Pasha Mosque	مسجد فرحات باشا	44.767414	17.187344	Bosnia and Herzegovina	Banja Luka	30		1
+Q1570185	Hala Sultan Tekke	مسجد لارنكا الكبير	34.885277	33.610013	Cyprus	Larnaca	30		1
+Q2471799	Ketchaoua Mosque	جامع كتشاوة	36.785000	3.060556	Algeria	Algiers	30		1
+Q1430119	Mosque-Madrassa of Sultan Hassan	مسجد ومدرسة السلطان الناصر حسن	30.031900	31.256700	Egypt	Cairo Governorate	30		1
+Q1813417	Nur-Astana Mosque	مسجد نور آستانا	51.126561	71.415737	Kazakhstan	Astana	30	5000	1
+Q4905930	Big Khan Mosque	جامع خان بيك	44.748672	33.881961		Bakhchysarai	29		1
+Q2086068	Dolmabahçe Mosque	جامع طولمة باغجة	41.036728	28.995289	Turkey	Beyoğlu	29		1
+Q956677	Eyüp Sultan Mosque	جامع أيوب سلطان	41.047947	28.933786	Turkey	Eyüpsultan	29		1
+Q1568666	Hagia Sophia, Trabzon	كنيسة آيا صوفيا	41.003333	39.696111	Turkey	Trabzon	29		1
+Q1574587	King Abdullah I Mosque	مسجد الملك عبد الله الأول	31.961580	35.913120	Jordan	Amman	29		1
+Q1710283	Tokyo Mosque	مسجد طوكيو	35.668139	139.676500	Japan	Shibuya	29		1
+Q2386475	Djamaa El Kebir of Algiers	الجامع الكبير لمدينة الجزائر	36.785278	3.064167	Algeria	Algiers	28		1
+Q1323845	El-Mursi Abul Abbas Mosque	مسجد أبو العباس المرسي	31.205609	29.882246	Egypt	Alexandria	28		1
+Q1628496	Emperor's Mosque	مسجد خنكار	43.857350	18.430724	Bosnia and Herzegovina	Stari Grad	28	500	1
+Q1334137	Kobe Mosque	مسجد كوبه	34.696111	135.187778	Japan	Naka-Yamate-dōri	28		1
+Q1265294	Sankore Madrasah	جامع سنكوري	16.775833	-3.005556	Mali	Timbuktu	28		1
+Q18341384	Çamlıca Mosque	جامع جامليجة	41.034300	29.070400	Turkey	Üsküdar	28	63000	1
+Q334716	Abu Hanifa Mosque	جامع الإمام الأعظم	33.371981	44.358405	Iraq	Baghdad	27		1
+Q23012984	Djamaa El Djazaïr	جامع الجزائر	36.735003	3.140222	Algeria	Mohammadia	27		2
+Q1681449	Jamkaran Mosque	مسجد جمكران	34.583889	50.914722	Iran	Qanavat Rural District	27		1
+Q1381468	Sabancı Merkez Camii	جامع صابانجي المركزي	36.991389	35.334167	Turkey	Adana	27	28500	1
+Q4022334	Shah Jahan Mosque	مسجد شاه جهان	24.747222	67.928056	Pakistan	Thatta	27		1
+Q308510	Sultan Salahuddin Abdul Aziz Mosque	مسجد السلطان صلاح الدين عبد العزيز	3.078611	101.520556	Malaysia	Shah Alam	27	24000	1
+Q2096562	Taza Pir Mosque	مسجد طازه بير	40.372097	49.828671	Azerbaijan	Yasamal raion	27		1
+Q775838	Al-Hakim Mosque	مسجد الحاكم بأمر الله	30.054444	31.263889	Egypt	Cairo Governorate	26		1
+Q1548318	Baiturrahman Grand Mosque	مسجد بيت الرحمن الكبير	5.553611	95.317194	Indonesia	Banda Aceh	26	30000	1
+Q856262	Bibi-Heybat Mosque	مسجد بيبي-هيبت	40.308611	49.820278	Azerbaijan	Baku	26		1
+Q2305473	Bodrum Mosque	جامع بودروم	41.008611	28.955556	Turkey	Fatih	26		1
+Q2279688	Al-Hussein Mosque	مسجد الإمام الحسين بالقاهرة	30.047800	31.263100	Egypt	Cairo Governorate	25		1
+Q642478	Arab Istanbul Mosque	جامع العرب	41.024445	28.970833	Turkey	Istanbul	25		1
+Q1549086	Bursa Green Mosque	الجامع الأخضر	40.182194	29.074611	Turkey	Bursa	25		1
+Q1070201	Cheraman Juma Masjid	مسجد شيرامان جمعة	10.212854	76.202091	India	Thrissur district	25		1
+Q2410449	Eski Imaret Mosque	جامع امارة العتيق	41.021667	28.955000	Turkey	Istanbul	25		1
+Q2424612	Fenari Isa Mosque	جامع فناري عيسى	41.015380	28.944000	Turkey	Fatih	25		1
+Q2390721	Juma-Jami Mosque	جامع كراي خان	45.195833	33.377222		Yevpatoriya	25		1
+Q1729060	Karadzozbey Mosque	مسجد كركوز بك	43.341382	17.813912	Bosnia and Herzegovina	Mostar	25		1
+Q4494668	Khazret Sultan Mosque	مسجد حضرة السلطان	51.125000	71.472222	Kazakhstan	Astana	25	10000	1
+Q3307794	Old Mosque (Edirne)	الجامع القديم	41.676712	26.555704	Turkey	Edirne	25		1
+Q2719785	Pertevniyal Mosque	جامع السلطانة الأم برتونهال	41.010000	28.953055	Turkey	Istanbul	25		1
+Q3308631	Sherefeli Mosque	جامع الشرفات الثلاث	41.678056	26.553500	Turkey	Edirne	25		1
+Q2565329	Yavuz Selim Mosque	مسجد سليم الأول	41.026600	28.951300	Turkey	Istanbul	25		1
+Q2480949	Djinguereber Mosque	مسجد جينغربر	16.771389	-3.010000	Mali	Timbuktu	24		1
+Q2914593	Hassan Bek Mosque	مسجد حسن بك	32.066414	34.763492	Israel	Tel Aviv	24		1
+Q4160569	Juma Mosque in Baku	مسجد الجمع	40.365611	49.835750	Azerbaijan	Sabail raion	24		1
+Q513756	King's Mosque in Pristina	المسجد الإمبراطوري	42.666997	21.167000	Kosovo	Pristina	24		1
+Q1811339	London Central Mosque	مسجد ريجنت بارك	51.529167	-0.165278	United Kingdom	City of Westminster	24		1
+Q121610806	Masjid Al-Aqsa	المسجد الأقصى	31.778000	35.236000		Jerusalem	24		1
+Q2991448	Moti Masjid, Delhi	مسجد موتي بالقلعة الحمراء	28.656823	77.243185	India	Delhi	24		1
+Q2097655	Sinan Pasha Mosque in Prizren	مسجد سنان باشا	42.208889	20.741389	Kosovo	Prizren	24		1
+Q2834259	Sixty Dome Mosque	مسجد الستين قبة	22.674500	89.741820	Bangladesh	Bagerhat District	24		1
+Q558159	Türkmenbaşy Mosque	مسجد تركمانباشي روحي	38.017778	58.252778	Turkmenistan	Ashgabat	24	10000	1
+Q2603790	White Mosque	المسجد الأبيض في الناصرة	32.703480	35.297570	Israel	Nazareth	24		1
+Q2334567	Yeni Üsküdar Mosque	جامع يني والدة	41.024787	29.015107	Turkey	Üsküdar	24		1
+Q2115869	Yukhari Govhar Agha Mosque	مسجد يوخاري غوهار آغا	39.760136	46.752428	Azerbaijan	Shusha District	24		1
+Q1573438	Yıldız Hamidi Mosque	جامع يلدز	41.049411	29.009936	Turkey	Istanbul	24		1
+Q311441	Al-Rifa'i Mosque	مسجد الرفاعي	30.032778	31.256667	Egypt	Cairo Governorate	23	10000	1
+Q1291779	Al-Zaytunah Mosque	مسجد الزيتونة	36.797222	10.171111	Tunisia	Tunis	23		1
+Q1246674	Ali Pasha's Mosque	مسجد علي باشا	43.857923	18.412789	Bosnia and Herzegovina	Centar Municipality	23		1
+Q2620007	Alâeddin Mosque	مسجد علاء الدين	37.873472	32.492778	Turkey	Konya	23		1
+Q238528	Berlin Mosque	مسجد برلين	52.487500	13.311667	Germany	Charlottenburg-Wilmersdorf	23	400	1
+Q836059	Cologne Central Mosque	مشروع مسجد كولونيا	50.945556	6.928333	Germany	Ehrenfeld	23	1200	1
+Q3906396	Great Mosque of Kufa	مسجد الكوفة	32.028611	44.400833	Iraq	Kufa	23		1
+Q18715177	Great Mosque of Tirana	مسجد نامازجه	41.325600	19.824200	Albania	Tirana	23		1
+Q2334536	Gül Mosque	مسجد جول	41.026824	28.956180	Turkey	Istanbul	23		1
+Q1758501	Kalenderhane Mosque	جامع قلندرخانه	41.013132	28.960304	Turkey	Fatih	23		1
+Q1942724	Mohammad Al-Amin Mosque	جامع محمد الأمين	33.894969	35.506369	Lebanon	Beirut	23		1
+Q1535049	Muhammad Mosque	مسجد محمد	40.365406	49.834698	Azerbaijan	Sabail raion	23		1
+Q7116539	Ozbek Han Mosque	مسجد أزبك خان	45.032300	35.094546	Ukraine	Staryi Krym	23		1
+Q1572395	Sinan Pasha Mosque	جامع سنان باشا	41.042343	29.006245	Turkey	Beşiktaş	23		1
+Q1153491	Abdallah Ibn Salam Mosque	مسجد عبد الله بن سلام	35.700000	-0.650278	Algeria	Oran	22		1
+Q1753844	Antalya Mosque	مسجد يفلي منارة	36.886389	30.704444	Turkey	Antalya	22		1
+Q622784	Aqsunqur Mosque	مسجد إبراهيم أغا مستحفظان	30.036111	31.260278	Egypt	Cairo Governorate	22		1
+Q2069929	Friday Mosque of Shamakhi	مسجد الجمعة في شماخى	40.626829	48.643912	Azerbaijan	Shamakhi District	22		1
+Q3675546	Great Mosque of Diyarbakır	المسجد الكبير	37.912222	40.235833	Turkey	Sur	22		1
+Q2548705	Great Mosque of Sana'a	الجامع الكبير	15.353089	44.214928	Yemen	Sanaa	22		1
+Q3397498	Green Mosque	المسجد الأخضر	36.758225	66.896701	Afghanistan	Balkh	22		1
+Q1572506	Hirami Ahmed Pasha Mosque	مسجد حيرامي أحمد باشا	41.027856	28.945789	Turkey	Istanbul	22		1
+Q1454816	Jameh Mosque of Yazd	جامع يزد	31.901389	54.368611	Iran	Yazd	22		1
+Q2326446	Kowloon Mosque and Islamic Centre	مسجد كاولون والمركز الإسلامي	22.298750	114.171750	People's Republic of China	Tsim Sha Tsui	22	3500	1
+Q608787	Koça Mustafa Pasha Mosque	مسجد خوجة مصطفى باشا	41.003400	28.928600	Turkey	Fatih	22		1
+Q2393668	Lala Tulpan	مسجد لالا تولبان	54.819722	56.055833	Russia	Ufa	22	1000	1
+Q2984031	Makhachkala Grand Mosque	مسجد الجمعة في محج قلعة	42.969167	47.493889	Russia	Sovetsky District	22	17000	1
+Q1907146	Masjid Sultan	مسجد سلطان	1.302140	103.859000	Singapore	Kampong Glam	22	5000	1
+Q2537376	Mihrimah Üsküdar Mosque	جامع مهرماه سلطان	41.026792	29.015980	Turkey	Üsküdar	22		1
+Q1267418	Mustafa Paşa Mosque	جامع مصطفى باشا	42.001944	21.435417	North Macedonia	Skopje	22		1
+Q3514109	Taj-ul-Masajid	تاج المساجد	23.262900	77.392800	India	Bhopal	22		1
+Q3396964	Agha Bozorg Mosque	مسجد أغا بزرك	33.978472	51.445139	Iran	Kashan County	21		1
+Q3250647	Al Abbas Mosque	العتبة العباسية	32.617189	44.036217	Iraq	Karbala	21		1
+Q62066735	Al Noor Mosque	مسجد النور	-43.532889	172.611806	New Zealand	Christchurch City	21		1
+Q1492495	Auburn Gallipoli Mosque	مسجد أوبورن غاليبولي	-33.865556	151.023611	Australia	New South Wales	21		1
+Q1044149	Carol I Mosque	مسجد كونستانتسا	44.173328	28.659683	Romania	Constanța	21		1
+Q993863	Ertuğrul Gazi Mosque	مسجد أرطغرل غازي	37.933056	58.398889	Turkmenistan	Ashgabat	21	5000	1
+Q18206214	Grand Jamia Mosque, Lahore	الجامع الكبير	31.368100	74.185787	Pakistan	Lahore	21	70000	1
+Q11957212	Great Mosque of Asmara	جامع الخلفاء الراشدين	15.338889	38.941667	Eritrea	Asmara	21		1
+Q3125809	Haji Piyada Mosque	مسجد الحاج بيادا	36.729762	66.885233	Afghanistan	Balkh	21		1
+Q668264	Islamic Centre Hamburg	المركز الإسلامي في هامبورغ	53.574569	10.008417	Germany	Hamburg-Nord	21	1500	1
+Q6127154	Jama Masjid, Fatehpur Sikri	مسجد فاتح بور سيكري الجامع	27.094610	77.662070	India	Fatehpur Sikri	21		1
+Q2855200	Jezzar Pasha Mosque	مسجد الجزار	32.922706	35.070314	Israel	Acre	21		1
+Q10566876	Kaohsiung Mosque	مسجد كاوهسيونغ	22.628000	120.341917	Taiwan	Zhengyi Village	21		1
+Q11772931	Kruszyniany Mosque	مسجد كروسزينياني	53.177740	23.813770	Poland	Kruszyniany	21		1
+Q862848	Kılıç Ali Pasha Mosque	جامع قلج علي باشا	41.026373	28.980928	Turkey	Beyoğlu	21		1
+Q3115759	Lisbon Central Mosque	المركز الإسلامي الثقافي في لشبونة	38.735547	-9.158528	Portugal	Lisbon	21		1
+Q15246895	Mardinli Mosque	مسجد ماردينلي	39.762269	46.753020	Azerbaijan	Shusha District	21		1
+Q536288	Mecca Masjid	مسجد مكة	17.360556	78.473333	India	Hyderabad	21	20000	1
+Q2667420	Mosque of Omar	مسجد عمر	31.704460	35.205500	Palestine	Bethlehem	21		1
+Q2393709	Pul-e Khishti Mosque	مسجد بل خشتي	34.515556	69.180278	Afghanistan	Kabul	21		1
+Q105061488	Qiyaslı Mosque	مسجد جياسلي	40.020933	46.916036	Azerbaijan	Aghdam	21		1
+Q5294275	Sayyidah Zaynab Mosque	مقام السيدة زينب في الشام	33.444444	36.340833	Syria	Sayyidah Zaynab	21		1
+Q496515	Seoul Central Mosque	مسجد سول المركزي	37.533333	126.997500	South Korea	Hannam-dong	21		1
+Q2006052	Tombul Mosque (Shumen)	مسجد تومبول	43.269444	26.910000	Bulgaria	Shumen	21		1
+Q1831907	Vakil Mosque	مسجد الوكيل	29.614167	52.545278	Iran	Fars Province	21		1
+Q3409617	Abdul Rahman Mosque	مسجد عبد الرحمن	34.520694	69.174306	Afghanistan	Kabul	20	10000	1
+Q4068391	Al-Salam Mosque	مسجد السلام	46.472800	30.739511	Ukraine	Odesa	20		1
+Q1003421	Bukui Mosque	مسجد بوكوي	47.348611	123.945000	People's Republic of China	Jianhua District	20		1
+Q1789166	Crystal Mosque	مسجد البلوري	5.322285	103.120663	Malaysia	Kuala Terengganu	20	1500	1
+Q2393693	Demak Great Mosque	مسجد دماك الكبير	-6.894730	110.637390	Indonesia	Demak	20		1
+Q3409197	Dzhumaya Mosque	مسجد دزومايا	42.147858	24.748343	Bulgaria	Plovdiv	20		1
+Q2474998	Federal Territory Mosque	مسجد المنطقة الفدرالية	3.171944	101.671111	Malaysia	Kuala Lumpur	20		1
+Q19951168	Fethija mosque	مسجد الفاتحية	44.816060	15.870000	Bosnia and Herzegovina	Bihać	20		1
+Q3440333	Great Mosque of Agadez	مسجد أغاديس	16.974200	7.988360	Niger	Agadez	20		1
+Q1548310	Great Mosque of Brussels	المسجد الكبير	50.843333	4.387778	Belgium	Brussels	20		1
+Q4430013	Hagia Sophia, Iznik	أياصوفيا إزنيق	40.429200	29.720170	Turkey	İznik	20		1
+Q19273430	Heydar Mosque	مسجد حيدر	40.429167	49.824444	Azerbaijan	Binagadi raion	20		1
+Q30447692	Ibn Rushd-Goethe mosque	مسجد ابن رشد - جوته	52.525000	13.349444	Germany	Bezirk Mitte	20		1
+Q4022343	Khalid ibn al-Walid Mosque	جامع خالد بن الوليد	34.736781	36.715589	Syria	Homs	20		1
+Q1557987	Lhasa Great Mosque	مسجد لاسا الكبير	29.650820	91.136700	People's Republic of China	Lhasa District	20		1
+Q932746	Mosque of Pasha Qasim	جامع غازي قاسم باشا	46.076944	18.228056	Hungary	Pécs	20		1
+Q2528801	Märcani Mosque	مسجد مرجاني	55.779722	49.117500	Russia	Kazan	20		1
+Q2622376	Nabi Habeel Mosque	مسجد النبي هابيل	33.621389	36.106111	Syria	Syria	20		1
+Q514563	Sancaktar Hayrettin Mosque	مسجد سانكاكتار هايريتين	41.002750	28.934667	Turkey	Istanbul	20		1
+Q717882	Taipei Grand Mosque	مسجد تايبيه الكبير	25.027933	121.534219	Taiwan	Da'an District	20	1000	1
+Q2415786	The Great Mosque of Salé	المسجد الأعظم بسلا	34.040000	-6.827500	Morocco	Salé	20		1
+Q874615	Vienna Islamic Centre	مركز فيينا الإسلامي	48.245000	16.397500	Austria	Vienna	20		1
+Q1572457	Zal Mahmud Pasha Mosque	جامع زال محمود باشا	41.044778	28.935822	Turkey	Istanbul	20		1
+Q1153320	Zeynep Sultan Mosque	مسجد زينب سلطان	41.010074	28.978415	Turkey	Fatih	20		1
+Q2705343	Şakirin Mosque	جامع الشاكرين	41.013100	29.024400	Turkey	Üsküdar	20	500	1
+Q1813398	Aghdam Mosque	مسجد الجمعة في أغدام	39.993333	46.931667	Azerbaijan	Aghdam	19		1
+Q2306453	Ahat Jami Mosque	مسجد آهات جامي	48.053195	37.719722	Ukraine	Donetsk	19	700	1
+Q4702696	Al-Khanqah al-Salahiyya Mosque	مسجد الخانقاة الصلاحية	31.778800	35.229314		Christian Quarter	19		1
+Q1707580	Al-Nasir Muhammad Mosque	مسجد ومدرسة الناصر قلاوون	30.029200	31.260900	Egypt	Cairo Governorate	19		1
+Q691589	Arnaudija Mosque	مسجد آرنوديا	44.769944	17.181778	Bosnia and Herzegovina	Banja Luka	19		1
+Q2706762	Atik Mustafa Pasha Mosque	مسجد عتيق مصطفى باشا	41.038600	28.944000	Turkey	Istanbul	19		1
+Q3906385	Batumi Mosque	مسجد باتومي	41.648660	41.643890	Georgia	Batumi	19		1
+Q190682	Central Mosque (Almaty)	المسجد المركزي بألماتي	43.268300	76.952920	Kazakhstan	Almaty	19	7000	1
+Q3846204	Emir Abdelkader Mosque	مسجد الأمير عبد القادر	36.347063	6.603337	Algeria	Constantine	19	15000	1
+Q1207606	Emir Sultan Mosque	جامع أمير سلطان	40.181111	29.081000	Turkey	Bursa	19		1
+Q5445954	Fethiye Mosque, Athens	مسجد فتحية	37.974486	23.726550	Greece	Athens Municipality	19		1
+Q1572481	Gazi Atik Ali Pasha Mosque	جامع عتيق علي باشا	41.008720	28.970550	Turkey	Istanbul	19		1
+Q1432832	Grand Mosque	المسجد الكبير	29.369722	47.978333	Kuwait	Kuwait City	19	11000	1
+Q1555175	Gurgi Mosque	جامع قرجي	32.899528	13.175417	Libya	Tripoli	19		1
+Q4022677	Kampala Mosque	مسجد أوغندا الوطني	0.300000	32.633333	Uganda	Kampala	19	12200	1
+Q2429589	Mangalia Mosque	مسجد أسمهان سلطان	43.810278	28.583055	Romania	Mangalia	19		1
+Q2420356	Mohabbat Khan Mosque	مسجد محبت خان	34.010650	71.573181	Pakistan	Peshawar	19		1
+Q55147092	Mosque of the Companions, Massawa	مسجد راس مدر	15.611996	39.480615	Eritrea	Massawa	19		1
+Q614237	Nusretiye Mosque	جامع النصرتية	41.027328	28.983161	Turkey	Beyoğlu	19		1
+Q1521003	Palatial mosque in Baku	المسج الجامع لباكوية	40.366069	49.833042	Azerbaijan	Sabail raion	19		1
+Q1634187	Soltan Mosque	مسجد السلطان	55.784000	49.109000	Russia	Kazan	19		1
+Q1193675	Stockholm Mosque	مسجد ستوكهولم	59.315789	18.074736	Sweden	Stockholm Municipality	19	2000	1
+Q2121610	Sultan Murad Mosque	مسجد سلطان مراد	42.001547	21.441436	North Macedonia	Skopje	19		1
+Q3906628	Sultan Suleiman Mosque	مسجد السلطان سليمان	47.077300	37.519100	Ukraine	Mariupol	19		1
+Q4022372	Zahir Mosque	مسجد زاهر	6.120280	100.365000	Malaysia	Kedah	19		1
+Q1673689	İsa Bey Mosque	مسجد عيسي بك	37.952222	27.365833	Turkey	Selçuk	19		1
+Q357320	Adina Mosque	مسجد أدينا	25.152557	88.164238	India	West Bengal	18		1
+Q12271333	Alaca Imaret Mosque	مسجد ألاغا عمارت	40.639171	22.949646	Greece	Thessaloniki Municipality	18		1
+Q4542914	Arabahmet Mosque	مسجد عرب أحمد	35.177100	33.357900		Nicosia	18		1
+Q6033876	Aslanhane Mosque	جامع أصلان خانه	39.936667	32.865278	Turkey	Ankara	18		1
+Q113675887	Astana Grand Mosque	مسجد أستانا الكبير	51.072500	71.409500	Kazakhstan	Astana	18		1
+Q797526	Bab El-Baradeiyin Mosque	مسجد باب البرادعيين	33.899720	-5.567500	Morocco	Meknes	18		1
+Q3091905	Dongguan Mosque	مسجد دونغوان	36.615420	101.795550	People's Republic of China	Chengdong District	18	3000	1
+Q1261159	Ferhadija Mosque	مسجد فرحات باشا	43.858904	18.427128	Bosnia and Herzegovina	Sarajevo	18		1
+Q2565317	Firuz Ağa Mosque	جامع فيروز آغا	41.007708	28.976290	Turkey	Fatih	18		1
+Q1584879	Hammouda Pacha Mosque	مسجد حمودة باشا	36.798333	10.170833	Tunisia	Tunis	18		1
+Q6127147	Jama Masjid	المسجد الجامع أغرة	27.181944	78.016111	India	Agra	18		1
+Q4022264	Jamia Mosque	جامع مساجد	22.280200	114.152000	Hong Kong	Central and Western District	18	400	1
+Q6382405	Kebir-Jami Mosque, Simferopol	المسجد الكبير الجامع (سيمفروبول)	44.948889	34.106945		Simferopol	18	200	1
+Q1674179	King Fahd Islamic Cultural Center	مركز الملك فهد الثقافي الإسلامي	-34.573333	-58.425278	Argentina	Buenos Aires	18		1
+Q959465	King Fahd Mosque	مسجد الملك فهد	43.839722	18.343333	Bosnia and Herzegovina	Novi Grad, Sarajevo	18		1
+Q4385992	Malé Friday Mosque	مسجد الجمعة ماليه	4.178056	73.512500	Maldives	Malé	18		1
+Q1417648	Masjid Al-Dahab	مسجد الذهب	14.595694	120.985139	Philippines	Manila	18	22000	1
+Q246275	Molla Gürani Mosque	Molla Gürani Mosque	41.016282	28.960304	Turkey	Istanbul	18		1
+Q2503092	Moti Masjid	مسجد موتي	31.588333	74.313889	Pakistan	Lahore	18		1
+Q7050543	Nord Kamal Mosque	مسجد نورد كمال	69.340804	88.200850	Russia	Norilsk	18		1
+Q1587654	Nurulla Mosque	مسجد نور الله	55.782906	49.114555	Russia	Kazan	18		1
+Q15911667	Osman Shah Mosque	مسجد عثمان شاه	39.550100	21.771100	Greece	Trikkaion Municipality	18		1
+Q514130	Perm Mosque	مسجد بيرم	58.014112	56.227530	Russia	Perm	18		2
+Q7461208	Shah-Do Shamshira Mosque	مسجد شاه دو شامشيرا	34.515667	69.171445	Afghanistan	Kabul	18		1
+Q2032778	Sidi Saiyyed Mosque	مسجد سيدي سيد	23.026944	72.581111	India	Ahmedabad	18		1
+Q1072217	Tuba Shahi Mosque	مسجد طوبا شاهي	40.491847	50.140805	Azerbaijan	Khazar	18		1
+Q2786561	White mosque	المسجد الأبيض في الرملة	31.927600	34.866000	Israel	Ramla	18		1
+Q2635269	Abu Haggag Mosque	مسجد أبي الحجاج الأقصري	25.700000	32.639444	Egypt	Luxor	17		1
+Q4115837	Al Saleh Mosque	جامع الصالح	15.325800	44.207700	Yemen	Sanaa	17	45000	1
+Q2041222	Ashaghi Govhar Agha Mosque	مسجد أشاغي غوهار أغا	39.761831	46.753596	Azerbaijan	Shusha District	17		1
+Q5600070	Ben Farès Mosque	مسجد ابن فارس	36.784070	3.059170	Algeria	Casbah	17		1
+Q1016744	Bornay Mosque	مسجد بورناي	55.774722	49.117111	Russia	Kazan	17		1
+Q4281481	Daowai Mosque	مسجد الداواي	45.785349	126.645208	People's Republic of China	Daowai District	17	600	1
+Q3352688	East London Mosque	مسجد شرق لندن	51.517600	-0.065600	United Kingdom	London Borough of Tower Hamlets	17	7000	1
+Q1144643	Edinburgh Central Mosque	مسجد إدنبرة المركزي	55.945000	-3.186111	United Kingdom	City of Edinburgh	17		1
+Q1110101	Fatehpuri Masjid	مسجد فاتحبوري	28.656667	77.222500	India	Delhi	17		1
+Q13040753	Fatih Sultan Mehmet Mosque	مسجد السلطان محمد الفاتح (إشقودرة)	42.046400	19.493100	Albania	Shkodër	17		1
+Q1328033	Finsbury Park Mosque	مسجد فنزبري بارك	51.563600	-0.105700	United Kingdom	London Borough of Islington	17	2000	1
+Q7476510	Great Mosque of Central Java	مسجد جاوة الوسطى الكبير	-6.983889	110.445833	Indonesia	Semarang	17	15000	1
+Q919958	Great Mosque of Sousse	الجامع الكبير بسوسة	35.826900	10.639700	Tunisia	Sousse	17		1
+Q2989371	Great Mosque of Tlemcen	المسجد الكبير	34.883711	-1.310482	Algeria	Tlemcen	17		1
+Q3154	Gyanvapi Mosque	مسجد غيانفابي	25.311250	83.010430	India	Varanasi	17		1
+Q769575	Hacı Bayram Mosque	مسجد حاجي بيرام	39.944444	32.857778	Turkey	Ankara	17		1
+Q12297917	Hamza Bey Mosque	مسجد حمزة باي	40.637458	22.941691	Greece	Thessaloniki Municipality	17		1
+Q1469697	Hassan Pasha Mosque	مسجد حسن الباشا	35.704417	-0.654611	Algeria	Oran	17		1
+Q2478856	Hazratbal Shrine	ضريح حضرة بال	34.129200	74.842200	India	Srinagar district	17		1
+Q3407426	Id Gah Mosque	مسجد عيد غا	34.517800	69.190000	Afghanistan	Kabul	17		1
+Q2031965	Jamia Masjid	مسجد سري نكر الجامع	34.098352	74.809180	India	Srinagar	17	33333	1
+Q3281165	Kapitan Keling Mosque	مسجد كابيتان كيلينغ	5.416667	100.337389	Malaysia	George Town	17		1
+Q3397006	Kota Kinabalu City Mosque	مسجد كوتا كينابالو	5.995858	116.107750	Malaysia	Kota Kinabalu	17	12000	1
+Q6538185	Lezgi Mosque	مسجد عاشور	40.365577	49.836175	Azerbaijan	Sabail raion	17		1
+Q4274143	Magok-i-Attari Mosque	مسجد مغوكي عطاري	39.773186	64.418350	Uzbekistan	Bukhara	17		1
+Q2993402	Masjid e Tooba	مسجد طوبى	24.860000	67.010000	Pakistan	Karachi	17	5000	1
+Q690130	Mosque Maryam	مسجد مريم	41.760800	-87.585100	United States	Illinois	17		1
+Q1324080	Mosque of Cristo de la Luz	مسجد باب المردوم	39.860556	-4.024250	Spain	Toledo	17		1
+Q1815635	Mosque of Sheikh Ibrahim Al-Ibrahim	مسجد الشيخ إبراهيم الإبراهيم	10.501667	-66.895278	Venezuela	Caracas	17		1
+Q6812533	Mosque of the Jinn	مسجد الجن	21.433389	39.828944	Saudi Arabia	The Holy Capital Governorate	17		1
+Q3399936	Sayyidah Ruqayya Mosque	مقام رقية بنت الحسين	33.513333	36.307222	Syria	Damascus	17		1
+Q2035526	Tahtali-Jami Mosque	مسجد تهتالي الجامع	44.748490	33.886620		Bakhchysarai	17		1
+Q31190329	Taksim Mosque	مسجد تقسيم	41.037000	28.984111	Turkey	Beyoğlu	17		1
+Q1548305	The Great Mosque of Taza	المسجد الأعظم بتازة	34.212500	-4.018889	Morocco	Taza	17		1
+Q8080096	İlyas Bey Mosque	مسجد إلياس بك	37.526417	27.277861	Turkey	Didim	17		1
+Q388677	Şehitlik Mosque	مسجد الشهيدليك	52.481389	13.409722	Germany	Neukölln	17	1500	1
+Q1572431	Şemsi Pasha Mosque	جامع شمسي باشا	41.025944	29.011369	Turkey	Istanbul	17		1
+Q6061170	Şişli Mosque	جامع شيشلي	41.061389	28.987778	Turkey	Şişli	17		1
+Q22686625	Abu Delf Mosque	جامع أبو دلف	34.360810	43.801870	Iraq	Samarra	16		1
+Q16415387	Ajdarbey Mosque	مسجد أجدر باي	40.385913	49.837801	Azerbaijan	Nəsimi raion	16		1
+Q2604454	Ar-Rahma Mosque	مسجد الرحمة	50.464732	30.499632	Ukraine	Kyiv	16	3000	1
+Q2483550	Atik Valide Mosque	مسجد الوالدة العتيق	41.018942	29.023644	Turkey	Istanbul	16		1
+Q12838048	Beyler Mosque	مسجد بيلار	40.366126	49.834469	Azerbaijan	Sabail raion	16		1
+Q865731	Birmingham Central Mosque	مسجد برمنغهام المركزي	52.464778	-1.890611	United Kingdom	Highgate	16		1
+Q4090820	Bolo Haouz Mosque	مسجد بالا حوض	39.777778	64.407500	Uzbekistan	Bukhara	16		1
+Q2477246	Chawkbazar Shahi Mosque	مسجد صوق بازار الشاهي	23.715977	90.395689	Bangladesh	Dhaka	16		1
+Q12848542	Chin Mosque	مسجد تشين	40.366000	49.832505	Azerbaijan	Sabail raion	16		1
+Q12192958	Djamaa al-Djedid	المسجد الجديد	36.784900	3.063010	Algeria	Casbah	16		2
+Q2494934	Eşrefoğlu Mosque	مسجد أشرف أوغلي	37.683200	31.719700	Turkey	Beyşehir	16		1
+Q5594813	Grand Mosque	مسجد دبي الكبير	25.264444	55.296667	United Arab Emirates	Dubai	16		1
+Q254925	Grand Mosque of Conakry	مسجد كوناكري الكبير	9.533175	-13.684129	Guinea	Conakry	16	12500	1
+Q4022315	Great Mosque of Nablus	الجامع الصلاحي الكبير	32.218006	35.269345	Palestine	Nablus	16		1
+Q12192954	Great Mosque of Tinmal	المسجد الأعظم بتينمل	30.984851	-8.228336	Morocco	Tinmel	16		1
+Q4886745	Ibn Yusuf Mosque	مسجد ابن يوسف	31.631925	-7.987161	Morocco	Marrakech	16		1
+Q12242846	Imam Muhammad ibn Abd al-Wahhab Mosque	جامع الإمام محمد بن عبد الوهاب	25.317139	51.505055	Qatar	Doha	16	30000	1
+Q1394334	Islamic Center of America	المركز الإسلامي في أمريكا	42.330100	-83.229600	United States	Dearborn	16		1
+Q1140912	Jama Mosque	مسجد خوتان	37.112500	79.936111	People's Republic of China	Hotan	16		1
+Q20410627	Jame 'Asr Hassanil Bolkiah Mosque	جامع حسن البلقيه	4.897944	114.921778	Brunei	Bandar Seri Begawan	16		1
+Q196288	Jameh Mosque of Qazvin	جامع قزوين	36.260833	50.001667	Iran	Qazvin County	16		1
+Q2298717	Jumeirah Mosque	مسجد جميرا	25.233972	55.265503	United Arab Emirates	Dubai	16		1
+Q2565343	Kefeli Mosque	جامع كفوي	41.029444	28.941667	Turkey	Istanbul	16		1
+Q62066751	Linwood Islamic Centre	مركز لينود الإسلامي	-43.532389	172.672500	New Zealand	Christchurch City	16		1
+Q1884952	Mahmood Mosque	جامع سيدنا محمود	32.804990	34.969850	Israel	Kababir	16		1
+Q3237825	Malacca Straits Mosque	مسجد مضائق ملقا	2.178944	102.249028	Malaysia	Malacca City	16		1
+Q676673	Malmö Mosque	مسجد مالمو	55.574722	13.051944	Sweden	Malmö Municipality	16		1
+Q17009591	Masjid al-Qiblatayn	مسجد القبلتين	11.353889	43.473889	Somaliland		16		1
+Q4022388	Menara Kudus Mosque	مسجد منارة قدوس	-6.803890	110.832000	Indonesia	Kota Kudus	16		1
+Q1586277	Mevlana Mosque	مسجد مولانا	51.921194	4.441722	Netherlands	Rotterdam	16		1
+Q2719788	Molla Çelebi Mosque	جامع ملا جلبي	41.032100	28.990600	Turkey	Beyoğlu	16		1
+Q1948977	Mosque Keizerstraat	مسجد كيزيرسترات	5.828556	-55.159861	Suriname	Paramaribo	16		1
+Q2474798	Mosque of Islamic Solidarity	جامع التضامن الإسلامي	2.035830	45.330800	Somalia	Mogadishu	16		1
+Q12904640	Mosque of Mariyam Zamani Begum	مسجد مريم زماني بيكم	31.586944	74.317778	Pakistan	Lahore	16		1
+Q17140201	Orenburg Caravanserai	كاروان سراي (أورينبرغ)	51.771429	55.093404	Russia	Orenburg	16		1
+Q18595959	Songjiang Mosque	مسجد سونغجيانغ	31.007944	121.222583	People's Republic of China	Songjiang	16	200	1
+Q7639954	Suneri Mosque	مسجد سنهري لاهور	31.583083	74.319616	Pakistan	Lahore	16		1
+Q8064464	Zagreb Mosque	مسجد زغرب	45.791224	16.011533	Croatia	Zagreb	16		1
+Q12960739	Čobanija Mosque	مسجد كوبانيا	43.855271	18.420936	Bosnia and Herzegovina	Centar Municipality	16		1
+Q287283	Al-Aqmar Mosque	مسجد الأقمر	30.051529	31.262013	Egypt	Cairo Governorate	15		2
+Q2898907	Al-Bahr Mosque	مسجد البحر	32.055556	34.752778	Israel	Tel Aviv	15		1
+Q47491047	Al-Fattah al-Alim mosque	مسجد الفتاح العليم	30.019645	31.602305	Egypt	The New Capital	15		1
+Q1948938	Al-Mansour Mosque	مسجد المنصور	31.617679	-7.988948	Morocco	Marrakech	15		1
+Q2908313	Al-Muallaq Mosque	المسجد المعلق	32.920849	35.068963	Israel	Acre	15		1
+Q3324925	Andalusian Mosque	جامع الأندلس	34.063200	-4.968140	Morocco	Fez	15		2
+Q3396984	As Syakirin Mosque	مسجد الشاكرين	3.157222	101.716111	Malaysia	Kuala Lumpur	15		1
+Q15121515	Asakusa Mosque	مسجد دار الأرقم	35.721800	139.801000	Japan	Higashi-Asakusa	15		1
+Q20573552	Baba Kuhi Bakuvi mosque	مسجد بابا كوهي باكوفي	40.366099	49.837010	Azerbaijan	Sabail raion	15		1
+Q2477311	Bamako Grand Mosque	مسجد باماكو الكبير	12.646945	-7.993055	Mali	Bamako	15		1
+Q2667428	Binat Bibi Mosque	مسجد بينات بيبي	23.711101	90.418146	Bangladesh	Dhaka	15		1
+Q11243005	Bohoniki Mosque	مسجد بوهونيكي	53.390625	23.591517	Poland	Bohoniki	15		1
+Q17636705	Caramanli mosque	جامع القرمانلي	32.895300	13.179600	Libya	Tripoli	15		1
+Q2667425	Chinguetti Mosque	مسجد شنقيط	20.463333	-12.366667	Mauritania	Chinguetti	15		1
+Q2058733	Defterdar Mosque	جامع دفتردار	41.042000	28.937600	Turkey	Eyüpsultan	15		1
+Q176719	Dongsi Mosque	مسجد دونقساي	39.921944	116.410833	People's Republic of China	Donghuamen Subdistrict	15	500	1
+Q924750	Dublin Mosque	مسجد دبلن	53.331389	-6.282500	Republic of Ireland	Dublin	15	500	1
+Q1280130	Ebu Beker Mosque	مسجد أبي بكر (إشقودرة)	42.067717	19.514042	Albania	Shkodër	15		1
+Q186169	Fakr ad-Din Mosque	مسجد فخر الدين زنكي	2.033465	45.342948	Somalia	Mogadishu	15		1
+Q5437792	Fatih Mosque, Trabzon	مسجد الفاتح	41.004569	39.719538	Turkey	Trabzon	15		1
+Q5507696	Fukuoka Mosque	مسجد فوكوكا	33.620000	130.426945	Japan	Fukuoka	15		1
+Q809777	Gjirokastër Mosque	مسجد البازار (غيروكاستر)	40.073611	20.138056	Albania	Gjirokastër	15		1
+Q683614	Great Mosque of Kano	مسجد كانو الكبير	11.994861	8.517639	Nigeria	Kano	15		1
+Q3397423	Great Mosque of al-Nuri	جامع النوري	34.730900	36.714600	Syria	Homs	15		1
+Q15222349	Guyulug Mosque	مسجد غيولوغ	39.759778	46.755389	Azerbaijan	Shusha District	15		1
+Q12318161	Imam Ali Mosque	مسجد الامام علي	55.700050	12.532000	Denmark	Copenhagen Municipality	15	1500	1
+Q1454812	Jameh Mosque of Borujerd	جامع بروجرد	33.895917	48.763445	Iran	Borujerd County	15		1
+Q4819526	Jameh Mosque of Tabriz	جامع تبريز	38.080992	46.290417	Iran	Tabriz	15		1
+Q3445267	Jameh Mosque of Varamin	جامع ورامين	35.322083	51.641639	Iran	Varamin	15		1
+Q4292343	Kalan Mosque	مسجد كالان	39.775833	64.414167	Uzbekistan	Bukhara	15		1
+Q1572049	Kara Ahmed Pasha Mosque	جامع الغازي أحمد باشا	41.021117	28.929223	Turkey	Istanbul	15		1
+Q328829	Khadija Mosque	مسجد خديجة	52.572500	13.430556	Germany	Pankow	15		1
+Q4119263	Khamis Mosque	مسجد الخميس	26.208200	50.548300	Bahrain		15		1
+Q2667438	Khan Mohammad Mirdha Mosque	مسجد خان محمد مردها	23.720577	90.385252	Bangladesh	Dhaka District	15		1
+Q1991314	Khan's Mosque	مسجد خان	54.933333	41.396945	Russia	Kasimov	15		2
+Q1795940	King Hussain Mosque	مسجد الملك الحسين	31.985653	35.822861	Jordan	Amman	15	5500	2
+Q13047913	King Mosque, Elbasan	مسجد الملك (إيلبصان)	41.114027	20.081204	Albania	Elbasan	15		1
+Q2628988	King Saud Mosque	مسجد الملك سعود	21.521667	39.182500	Saudi Arabia	Mecca Province	15		1
+Q2719794	Küçük Mecidi Mosque	جامع المجيدية الصغير	41.045280	29.017017	Turkey	Istanbul	15		1
+Q1277350	Madrassa of Al-Nasir Muhammad	مسجد ومدرسة السلطان الناصر محمد (المعز)	30.049750	31.261064	Egypt	Cairo Governorate	15		1
+Q183179	Madrid Central Mosque	مسجد مدريد المركزي	40.456806	-3.700833	Spain	Madrid	15		1
+Q2657964	Marwani Mosque	المصلى المرواني	31.776389	35.236944		Jerusalem	15	6000	1
+Q17605947	Meknes Grand Mosque	مسجد مكناس الكبير	33.895278	-5.565833	Morocco	Meknes	15		1
+Q3906629	Mufti-Jami Mosque	مفتی جامع مسجد	45.021906	35.391830		Feodosiia	15		1
+Q279545	Niamey Grand Mosque	مسجد نيامي الكبير	13.522100	2.132900	Niger	Niamey	15		1
+Q4303911	Old Mosque, Moscow	المسجد القديم	55.738889	37.632500	Russia	Zamoskvorechye District	15		1
+Q3407654	Penang State Mosque	مسجد بينانج	5.406667	100.301389	Malaysia	George Town	15		1
+Q7395740	Saatli Mosque	مسجد ساعتلي	39.762780	46.751070	Azerbaijan	Shusha District	15		1
+Q5957569	Shah Mosque	مسجد شاه	35.676250	51.422083	Iran	Tehran County	15		1
+Q12849537	Sheikh Ibrahim Mosque	مسجد الشيخ إبراهيم	40.364678	49.834544	Azerbaijan	Sabail raion	15		1
+Q48813977	Sidi Okba Mosque	مسجد سيدي عقبة	34.749028	5.899638	Algeria	Sidi Okba	15		2
+Q2975910	Sidna Ali Mosque	مسجد سيدنا علي	32.187839	34.805686	Israel	Herzliya	15		1
+Q838360	Sultan Al-Muayyad Mosque	مسجد السلطان المؤيد شيخ	30.043100	31.257500	Egypt	Cairo Governorate	15		1
+Q4634321	Talo Mano Mosque	مسجد 300 سنة	6.484243	101.656179	Thailand	Lubo Sawo	15		1
+Q2719784	Teşviki Mosque	جامع تشويقية	41.049444	28.994167	Turkey	Istanbul	15		1
+Q3237806	Ubudiah Mosque	مسجد العبودية	4.764139	100.950806	Malaysia	Kuala Kangsar	15		1
+Q631946	Xiaotaoyuan Mosque	مسجد حديقة الخوخ	31.220700	121.489650	People's Republic of China	Huangpu District	15	200	1
+Q573563	Yavuz Sultan Selim Mosque	مسجد السلطان سليم الأول	49.493900	8.461390	Germany	Mannheim	15	2500	1
+Q8053361	Yeşil Mosque Iznik	الجامع الأخضر	40.429750	29.726860	Turkey	İznik	15		1
+Q2231343	Zharkent mosque	مسجد جاركنت	44.163094	79.999983	Kazakhstan	Almaty Region	15		1
+Q1999626	Äcem Mosque	مسجد آسيم	55.769167	49.115417	Russia	Kazan	15		1
+Q1634179	İske Taş Mosque	مسجد إسكي تاش	55.769445	49.101667	Russia	Kazan	15		1
+Q4022219	Adana Mosque	الجامع الكبير في أضنة	36.985000	35.330833	Turkey	Adana	14		1
+Q4700038	Ak Mosque	مسجد آق	41.377300	60.361500	Uzbekistan	Khiva	14		1
+Q14921963	Al Jum'ah Mosque	مسجد الجمعة	24.445494	39.615217	Saudi Arabia	Medina	14		1
+Q10951815	Al-Muhdhar Mosque	مسجد المحضار	16.054523	48.998379	Yemen	Tarim	14		1
+Q12204233	AlKhulafa Mosque	جامع الخلفاء	33.339123	44.397691	Iraq	Baghdad	14		1
+Q24912874	Alamgir Mosque	مسجد علمجير	25.315270	83.017740	India	Varanasi district	14		1
+Q25453544	Ali Bitchin Mosque	مسجد علي بتشين	36.787034	3.061911	Algeria	Casbah of Algiers	14		1
+Q15186773	Arba'a Rukun Mosque	مسجد الأربعة ركون	2.035100	45.342500	Somalia	Mogadishu	14		1
+Q4812686	Atala Masjid, Jaunpur	مسجد عطالله بجنبور	25.752500	82.690278	India	Jaunpur	14		1
+Q276166	Atiq Jameh Mosque of Shiraz	جامع عتيق	29.608153	52.544803	Iran	Shiraz County	14		1
+Q4292325	Baland Mosque	مسجد بالاند	39.771817	64.405063	Uzbekistan	Bukhara	14		1
+Q249463	Basharat Mosque	مسجد البشارات	37.965556	-4.461667	Spain	Pedro Abad	14		1
+Q12242709	Bay'ah Mosque	مسجد البيعة	21.424722	39.867500	Saudi Arabia	The Holy Capital Governorate	14		1
+Q6049880	Bebek Mosque	مسجد بيبيك	41.076667	29.043889	Turkey	Beşiktaş	14		1
+Q6684473	Bingkudu Mosque	مسجد بنغكودو	-0.311590	100.473880	Indonesia	Canduang Koto Laweh	14		1
+Q1590626	Burmalı Mosque	مسجد بورمالي	41.014600	28.956300	Turkey	Istanbul	14		1
+Q3409597	Dai Anga Mosque	مسجد داي انكه	31.588470	74.313787	Pakistan	Lahore	14		1
+Q4116323	Derbent Mosque	مسجد الجمعة في دربند	42.055278	48.279722	Russia	Derbent	14		1
+Q25453602	El Barani Mosque	مسجد براني	36.784472	3.055750	Algeria	Casbah of Algiers	14		1
+Q1398072	Fatih Mosque	مسجد الفاتح	41.311102	19.445970	Albania	Durrës District	14		1
+Q2529197	Fittja mosque	مسجد فيتجا	59.251500	17.867900	Sweden	Botkyrka Municipality	14		1
+Q16957737	Grand Mosque of Copenhagen	مسجد كوبنهاغن الكبير	55.708330	12.548790	Denmark	Copenhagen Municipality	14	3000	1
+Q12497335	Grand Mosque of West Sumatra	مسجد غرب سومطرة الكبير	-0.924234	100.362492	Indonesia	Alai Parak Kopi	14	6000	1
+Q12185310	Great Mosque of Hama	الجامع الأموي	35.134167	36.745278	Syria	Hama	14		1
+Q3609224	Great Mosque of Mahdia	الجامع الكبير في المهدية	35.503896	11.072054	Tunisia	Mahdia	14		1
+Q5626500	Gök Medrese	جوك ميدرس (سيواس)	39.744291	37.016727	Turkey	Sivas	14		1
+Q3324861	Hadum Mosque	مسجد هادوم	42.375400	20.420800		Gjakova	14		1
+Q12840111	Hajji Bani mosque	مسجد حاجي باني	40.366944	49.833611	Azerbaijan	Sabail raion	14		1
+Q21012753	Hajji Heybat mosque	مسجد حاجي هيبات	40.367222	49.833333	Azerbaijan	Sabail raion	14		1
+Q4292369	Hazrat-Hyzr Mosque	مسجد حضرة الخضر	39.663453	66.983256	Uzbekistan	Samarkand	14		1
+Q3396952	Ibrahim Pasha Mosque	مسجد إبراهيم باشا	43.525624	26.523525	Bulgaria	Razgrad	14		1
+Q20586818	Imam Ali masjidi, Sheki	مسجد الإمام علي (شاكي)	41.201389	47.193889	Azerbaijan	Shaki	14		1
+Q17006336	Istiqlal Mosque (Sarajevo)	مسجد الاستقلال	43.846350	18.360833	Bosnia and Herzegovina	Sarajevo	14		1
+Q6127153	Jama Masjid, Champaner	مسجد الجامع (شامبانير)	22.485900	73.537100	India	Halol Taluka	14		1
+Q2667449	Jami Ul-Alfar Mosque	مسجد جامع الفار	6.938500	79.851800	Sri Lanka		14		1
+Q4453131	Juma Mosque	مسجد الجمعة	41.687200	44.810200	Georgia	Tbilisi	14		1
+Q3407634	Kampung Laut Mosque	مسجد كامبونغ لاوت	6.027373	102.240625	Malaysia	Kelantan	14		1
+Q13095002	Kauman Great Mosque	مسجد يوجياكرتا الكبير	-7.803946	110.362555	Indonesia	Yogyakarta	14		1
+Q12841258	Keygubad Mosque	مسجد كيجوباد	40.366167	49.833469	Azerbaijan	Sabail raion	14		1
+Q12847654	Khidir Mosque	مسجد خيدير	40.365000	49.833889	Azerbaijan	Sabail raion	14		1
+Q1137520	Kizimkazi Mosque	مسجد قيزيمكازي	-6.433333	39.466667	Tanzania	Zanzibar Islands	14		1
+Q4292348	Küçük Hasan Pasha Mosque	مسجد كوتشوك حسن باشا	35.517365	24.017796	Greece	Chania Municipality	14		1
+Q883660	Lead Mosque	مسجد الرصاص (إشقودرة)	42.046519	19.499422	Albania	Shkodër	14		1
+Q2920688	Mahmoudiya Mosque	مسجد المحمودية	32.054917	34.755480	Israel	Tel Aviv	14		1
+Q1907069	Mashkhur Jusup Mosque	مسجد مشهور جوسوب	52.286472	76.962195	Kazakhstan	Pavlodar	14	1500	1
+Q6783320	Masjid-u-Shajarah	ذا الحليفة	24.413611	39.542778	Saudi Arabia	Medina Province	14		1
+Q1586213	Mirahori Mosque	مسجد ميراهوري	40.615908	20.775386	Albania	Korçë municipality	14		1
+Q12842223	Molla Ahmad Mosque	مسجد ملا أحمد	40.367592	49.835589	Azerbaijan	Sabail raion	14		1
+Q7335734	Mosque Bab ul Islam	مسجد باب الإسلام	-18.019861	-70.256806	Peru	Tacna	14		1
+Q12204304	Mosque of the Prophet Yunus	جامع النبي يونس	36.347953	43.159535	Iraq	Mosul	14		1
+Q12241714	Mosque-Madrassa of Sultan Barquq	مجموعة السلطان الظاهر برقوق	30.050167	31.261250	Egypt	Cairo Governorate	14		1
+Q13668326	Namazgoh Mosque	مسجد بخارى	39.761389	64.411944	Uzbekistan	Bukhara	14		1
+Q2121628	Qingjing Mosque	مسجد الأصحاب	24.905556	118.586944	People's Republic of China	Licheng District	14		1
+Q2669049	Sidi Bashir Mosque	مسجد سيدي بشير	23.027700	72.601200	India	Ahmedabad City Taluka	14		1
+Q3030270	Sidi Mahrez Mosque	جامع سيدي محرز	36.804167	10.168333	Tunisia	Tunis	14		1
+Q7521764	Sinan Pasha Mosque	جامع السنانية	33.507847	36.301667	Syria	Damascus	14		1
+Q7573247	Spanish Mosque	المسجد الأندلسي	17.443811	78.472616	India	Hyderabad	14		1
+Q2993411	Star Mosque	مسجد نجم	23.715630	90.401670	Bangladesh	Dhaka	14		1
+Q2478866	Sultan Abu Bakar Mosque	مسجد السلطان أبو بكر	1.456956	103.751053	Malaysia	Johor Bahru	14	2000	1
+Q2667445	Sultan Ahmad I State Mosque	مسجد السلطان أحمد شاه	3.808000	103.327800	Malaysia	Kuantan	14		1
+Q1506616	The Thousandth Anniversary of Islam Mosque	مسجد ألف عام من الإسلام	55.777410	49.128034	Russia	Kazan	14		1
+Q3349172	Tipu Sultan Mosque	مسجد السلطان تيبو	22.565518	88.352093	India	Ward No. 46, Kolkata Municipal Corporation	14	1000	1
+Q7850640	Tuanku Mizan Zainal Abidin Mosque	مسجد توانكو ميزان زين العابدين	2.919305	101.680917	Malaysia	Putrajaya	14	20000	1
+Q1325641	Umm al-Qura Mosque	جامع أم القرى	33.337711	44.296058	Iraq	Baghdad	14		1
+Q723262	White Mosque	المسجد الأبيض في ألبانيا	40.708417	19.945083	Albania	Berat	14		2
+Q8052263	Yeni Cuma Mosque	مسجد الجمعة الجديد	41.001100	39.722500	Turkey	Ortahisar	14		1
+Q272752	Çelebi Sultan Mehmed Mosque	مسجد جلبي سلطان محمد	41.349104	26.493766	Greece	Didymoteicho Municipality	14		1
+Q3115090	1st November of 1954 Great Mosque	المسجد الكبير 1 نوفمبر 1954	35.545900	6.166870	Algeria	Batna	13		1
+Q3057368	Abdulla Bin Zaid Al Mahmoud Islamic Cultural Center	الفنار، المركز الثقافي الإسلامي القطري	25.288984	51.535628	Qatar	Doha	13		1
+Q4667606	Abidin Mosque	مسجد عابدين	5.334553	103.137875	Malaysia	Kuala Terengganu	13		1
+Q14547483	Adhai Din Ka Jhonpra	أدهاي دين كا جهونبرا	26.455167	74.625033	India	Ajmer district	13		1
+Q12242712	Al Jarina mosque	مسجد الجرينة	32.816637	35.002216		Haifa	13		1
+Q12241647	Al-Ashraf Mosque	مدرسة السلطان الأشرف برسباى	30.047460	31.260060	Egypt		13		1
+Q12242770	Al-Fath Mosque	مسجد الفتح	30.059846	31.246056	Egypt	Cairo	13		1
+Q12242695	Al-Ijabah Mosque	مسجد الإجابة	24.471944	39.618333	Saudi Arabia	Medina	13		1
+Q62030328	Al-Jabbar Mosque	مسجد الجبار الكبير	-6.948100	107.703600	Indonesia	Gedebage	13		1
+Q4702683	Al-Khadra Mosque	جامع الخضراء	32.212356	35.270889	Palestine	Nablus	13		1
+Q2856389	Al-Nabi Mosque	المسجد النبوي	36.268333	49.998889	Iran	Qazvin County	13		1
+Q1677536	Al-Omari Grand Mosque	المسجد العمري الكبير	33.897621	35.505211	Lebanon	Beirut	13		1
+Q287023	Al-Omari Mosque	المسجد العمري	32.521530	36.482750	Syria	Daraa	13		1
+Q311444	Al-Rahma Mosque	مسجد الرحمة	53.394167	-2.961389	United Kingdom	Liverpool	13		1
+Q4703221	Al-Shamah Mosque	مسجد الشمعة	31.501872	34.461990	Palestine	Gaza City	13		1
+Q12242767	Amberiye Mosque	مسجد العنبرية	24.461667	39.601667	Saudi Arabia	Medina Province	13		1
+Q2030638	An-Nasr Mosque	جامع النصر	32.218900	35.261400	Palestine	Nablus	13		1
+Q60853539	Aqmescit Friday mosque	مسجد الجمعة بآق مسجد	44.928600	34.138300		Simferopol	13	3000	1
+Q96372279	Ar-Rahman Mosque	مسجد الرحمن (بيونغيانغ)	39.035964	125.785934	North Korea	Pyongyang	13		1
+Q28465243	Athens Mosque	مسجد فوتانيكوس	37.986389	23.700000	Greece	Athens	13		1
+Q3324894	Ayazma Mosque	جامع أيازما	41.022657	29.008882	Turkey	Istanbul	13		1
+Q803919	Bayrakli Mosque	مسجد بيراكلي (ساموكوف)	42.338611	23.558056	Bulgaria	Samokov	13		1
+Q48945129	Bishkek Central Mosque	مسجد بيشكيك المركزي	42.883566	74.619954	Kyrgyzstan	Bishkek	13		1
+Q5067540	Chaharbagh Madrasa	مدرسة تشهارباغ	32.651667	51.669167	Iran	Isfahan County	13		1
+Q12497288	Dian Al-Mahri Mosque	مسجد ديان المهري	-6.384098	106.772003	Indonesia	Depok	13		1
+Q18209187	Dimaukom Mosque	مسجد ديماوكوم	6.927750	124.415028	Philippines	Datu Saudi Ampatuan	13		1
+Q1269420	Dzhuma Mosque	مسجد الجمعة	41.323653	69.237311	Uzbekistan	Tashkent	13		1
+Q38283846	Emir Zade mosque	مسجد الأمير زاده	38.461341	23.591391	Greece	Chalkideon Municipality	13		1
+Q14339978	Faik Pasha Mosque	مسجد فائق باشا	39.165833	20.972778	Greece	Artaion Municipality	13		1
+Q5437849	Fatima Khatun Mosque	مسجد جنين الكبير	32.462254	35.301456	Palestine	Jenin	13		1
+Q884982	Fazle Omar Mosque	مسجد فضل عمر	53.583611	9.943333	Germany	Eimsbüttel	13		1
+Q268798	Grand Mosque of Évry	مسجد ايفري كوركورون	48.625911	2.421664	France	Courcouronnes	13	5000	1
+Q18888007	Great Mosque in Durrës	المسجد الكبير في دوريس	41.313297	19.445461	Albania	Durrës	13		1
+Q15913853	Great Mosque of Hohhot	جامع خو خا خاوتا	40.808598	111.648392	People's Republic of China	Huimin District	13		1
+Q12497331	Great Mosque of Medan	مسجد ميدان الكبير	3.575111	98.687321	Indonesia	Medan	13	2000	1
+Q3114981	Great Mosque of Monastir	الجامع الكبير بالمنستير	35.775633	10.833599	Tunisia	Monastir	13		1
+Q3814679	Great Mosque of Yaama	مسجد ياما	14.359583	5.499222	Niger	Badaguichiri	13		1
+Q4292332	Gurbanguly Hajji Mosque	مسجد ماري	37.589350	61.852800	Turkmenistan	Mary	13	2500	1
+Q3503439	Hajji Ahmed the Ducat Minter's Mosque	مسجد الحاج أحمد دوكات	43.833333	17.000000	Bosnia and Herzegovina	Livno	13		1
+Q3324858	Hanafi Mosque of Bourguiba	جامع بورقيبة	35.774400	10.830500	Tunisia	Monastir	13		1
+Q657549	Hysen Pasha Mosque	مسجد حسين باشا	40.706164	19.940336	Albania	Berat	13		1
+Q20570921	Imam Hussein Mosque	مسجد الإمام الحسين (باكو)	40.369408	49.826308	Azerbaijan	Yasamal raion	13		1
+Q3396996	Islam-aga's Mosque	مسجد إسلام آغا	43.320456	21.893153	Serbia	Niš	13		1
+Q2758009	Jama Masjid, Ahmedabad	مسجد الجامع (أحمد آباد)	23.023822	72.587222	India	Ahmedabad City Taluka	13		1
+Q3457011	Jamal Abdel Nasser Mosque	مسجد البيرة الكبير	31.903939	35.207522	Palestine	Al-Bireh	13		1
+Q3409647	Jameh Mosque of Zanjan	جامع زنجان	36.667917	48.479445	Iran	Zanjan County	13		1
+Q4022355	Jawatha Mosque	مسجد جواثا	25.469722	49.678611	Saudi Arabia	Al-Ahsa governorate	13		1
+Q12204214	Jennad Mosque	جامع الجند	13.668684	44.166457	Yemen	Ta'izz Governorate	13		1
+Q4022285	Jinan Great Southern Mosque	مسجد جنوب جينان الكبير	36.658483	117.003670	People's Republic of China	Shizhong District	13		1
+Q16415094	Jinn Mosque	مسجد الجن (باكو)	40.365833	49.832500	Azerbaijan	Sabail raion	13		1
+Q2074754	Juma Mosque of Ganja	مسجد الجمعة (كنجه)	40.677511	46.358939	Azerbaijan	Ganja	13		1
+Q1115016	Kampung Hulu Mosque	مسجد كامبونغ هولو	2.199250	102.248000	Malaysia	Malacca	13		1
+Q595176	Kaunas Mosque	مسجد كاوناس	54.894167	23.928056	Lithuania	Kaunas	13		1
+Q6400692	Kharkiv Cathedral Mosque	مسجد كاتدرائية خاركيف	49.985278	36.220278	Ukraine	Kharkiv	13		1
+Q4160568	Khiva Friday Mosque	مسجد الجمعة (خيوة)	41.377587	60.359981	Uzbekistan	Khiva	13		1
+Q1796429	King Mosque, Berat	مسجد الملك	40.705556	19.951945	Albania	Berat	13		1
+Q1136335	Krue Sae Mosque	مسجد كرو سي	6.873000	101.302958	Thailand	Tanyong Lulo	13		1
+Q6660940	Ljubljana Mosque	مسجد ليوبليانا	46.060069	14.502886	Slovenia	Bežigrad	13		1
+Q6702951	Lulua Mosque	مسجد اللؤلؤة	30.019900	31.268200	Egypt	Cairo Governorate	13		1
+Q3906393	Maltepe Mosque	مسجد مالتبة	39.924803	32.847136	Turkey	Ankara	13		1
+Q12841665	Mamay Mosque	مسجد ماماي	39.761889	46.750111	Azerbaijan	Shusha District	13		1
+Q2477287	Masjid Abdul Gaffoor	مسجد عبد الغفور	1.304440	103.854000	Singapore	Little India	13		1
+Q2667415	Masjid Hajjah Fatimah	مسجد الحاجة فاطمة	1.302890	103.863000	Singapore	Kallang	13		1
+Q2993428	Masjid Jamae	مسجد جاماي	1.283195	103.845500	Singapore	Chinatown	13		1
+Q2477275	Masjid Malabar	مسجد مليبار	1.305556	103.859722	Singapore	Rochor	13		1
+Q3850811	Masjid al-Taneem	مسجد التنعيم	21.467572	39.801247	Saudi Arabia	Mecca	13		1
+Q195422	Menüçehr Mosque	مسجد منوشهر	40.505200	43.570100	Turkey	Ani	13		1
+Q10328971	Mesquita Brasil	مسجد البرازيل	-23.558187	-46.618212	Brazil	São Paulo	13		1
+Q3866050	Moschea di Segrate	مسجد سغراتي	45.490556	9.260833	Italy	Segrate	13		1
+Q13668719	Mosque of the Martyrs	مسجد الشهداء (باكو)	40.358605	49.827874	Azerbaijan	Sabail raion	13		1
+Q4179295	Moti Masjid	المسجد اللؤلؤي	27.180340	78.021690	India	Agra	13		1
+Q1813422	Mubarak Mosque	مسجد مبارك (لاهاي)	52.095190	4.312920	Netherlands	The Hague	13	500	1
+Q2920690	Nabi Saeen Mosque	مسجد النبي سعين	32.708611	35.295278	Israel	Nazareth	13		1
+Q657875	Naziresha Mosque	مسجد نظيرشا	41.105215	20.086497	Albania	Elbasan	13		1
+Q3030262	Nur al-Din Mosque	جامع النوري	35.135000	36.752500	Syria	Hama	13		1
+Q121536983	Odina Mosque	مسجد أودينا	38.867688	65.803166	Uzbekistan	Qarshi	13		1
+Q6355471	Old Mosque	المسجد القديم	54.714700	55.949500	Russia	Ufa	13		2
+Q15975928	Orta Cami	مسجد أورطة الجامع	44.749818	33.877182		Bakhchysarai	13		1
+Q4292359	Panbari Mosque	مسجد بانباري	26.155153	90.054756	India	Dhubri district	13	150	1
+Q12844384	Qazaxlar mosque	مسجد قزاقلار	40.669798	46.334596	Azerbaijan	Ganja	13		1
+Q3394882	Sabah State Mosque	مسجد صباح	5.960000	116.067222	Malaysia	Kota Kinabalu	13	5000	1
+Q20949715	Sarayönü Mosque	مسجد سرايونو	35.177600	33.360700	Cyprus	Nicosia	13		1
+Q4119774	Sayed al-Hashim Mosque	مسجد السيد هاشم	31.508056	34.463347	Palestine	Gaza Strip	13		1
+Q11936598	Sulayman Pasha Mosque	مسجد سليمان باشا الخادم	30.031056	31.264375	Egypt	Cairo Governorate	13		1
+Q2364761	Sultan Haji Hassanal Bolkiah Mosque	مسجد السلطان حسن البلقيه	7.201900	124.165600	Philippines	Cotabato City	13	15000	1
+Q9572819	Taichung Mosque	مسجد تاي شانغ	24.136139	120.649500	Taiwan	Daxing Village	13		1
+Q1589488	Tekeli Mehmet Paşa Mosque	مسجد تيكيلي محمد باشا	36.886500	30.705800	Turkey	Antalya	13		1
+Q1399178	The London Mosque	مسجد الفضل	51.451100	-0.207500	United Kingdom	London Borough of Wandsworth	13	150	1
+Q3324931	Three Doors Mosque	مسجد ابن خيرون	35.677000	10.102900	Tunisia	Kairouan	13		1
+Q1948964	Tongxin Great Mosque	مسجد تونغشين الكبير	36.965000	105.911111	People's Republic of China	Tongxin County	13	1000	1
+Q17627648	Yeni Mosque	مسجد يني	39.110417	26.557833	Greece	Mytilene Municipality	13		1
+Q108532501	Abou Bakr Al-Siddiq Mosque	مسجد أبو بكر الصديق	4.674528	-74.067417	Colombia	Bogotá	12		1
+Q5902583	Agha Nur Mosque	مسجد أغا نور	32.673611	51.676944	Iran	Isfahan	12		1
+Q48815822	Ahl Fez Mosque	مسجد أهل فاس	34.007662	-6.834860	Morocco	Rabat	12		1
+Q4700472	Akbarabadi Mosque	مسجد أكبرآبادي	28.649900	77.237900	India	Delhi	12		1
+Q3407645	Al Azim Mosque	المسجد العظيم	2.215156	102.262344	Malaysia	Malacca City	12		1
+Q12192959	Al Husseini Mosque	المسجد الحسيني	31.949722	35.934722	Jordan		12		1
+Q4702150	Al-Adiliyah Mosque	جامع العادلية	36.196900	37.160700	Syria	Aleppo	12		1
+Q13094984	Al-Akbar Mosque	المسجد الأكبر	-7.336543	112.715243	Indonesia	Surabaya	12		1
+Q11692328	Al-Andalus Mosque	مسجد الأندلس	36.719200	-4.438330	Spain	Cruz de Humilladero (District 6)	12		1
+Q12204207	Al-Bakiriyya Mosque	جامع البكيرية	15.353056	44.215000	Yemen	Sanaa	12		1
+Q4702308	Al-Buraq mosque	مسجد البراق	31.776420	35.234520		Jerusalem	12		1
+Q51912	Al-Quds Mosque Hamburg	مسجد القدس في ألمانيا	53.556944	10.019445	Germany	Hamburg	12		1
+Q12204253	Al-Sayeda Nafeesah Mosque	جامع السيدة نفيسة	30.022370	31.252410	Egypt	Cairo Governorate	12		2
+Q12243214	Al-Sayeda Zainab Mosque	مسجد السيدة زينب في القاهرة	30.031722	31.242080	Egypt	Cairo Governorate	12		1
+Q28059080	Altyn Mosque	مسجد التين	38.415833	77.254444	People's Republic of China	Xinjiang	12		1
+Q4705523	Alâeddin Jugra Mosque	مسجد علاء الدين	2.863278	101.439833	Malaysia	Selangor	12		1
+Q15051400	An-Nur Mosque	مسجد النور في ديلي	-8.549793	125.560223	Timor-Leste	Dili	12		1
+Q127634639	Arif Agha Mosque	مسجد عارف آغا (تركيا)	41.680695	26.553538	Turkey	Edirne	12		1
+Q3386650	At-Taqwa Mosque, Cirebon	مسجد التقوى	-6.710060	108.558703	Indonesia	Cirebon	12		1
+Q4837216	Bab Jazira Mosque	جامع باب الجزيرة	36.791970	10.176520	Tunisia	Tunis	12		1
+Q12204208	Bahramiyah Mosque	جامع البهرمية	36.198200	37.154700	Syria	Aleppo	12		1
+Q803998	Baitun Nur Mosque	مسجد بيت النور	51.101700	-113.972000	Canada	Alberta	12		1
+Q835509	Baitus Sami	مسجد بيت السميع	52.429634	9.658125	Germany	Hanover	12	300	1
+Q3324856	Bajrakli Mosque	مسجد بايراكلي	42.653100	20.293800	Kosovo	Peja	12		1
+Q809778	Bazaar Mosque	مسجد البازار	41.509666	19.794523	Albania	Krujë	12		1
+Q23128230	Begumpur Mosque, Dindigul	بيكمبور المسجد الكبير، دينديقل	10.356709	77.965461	India	Dindigul	12		1
+Q131421221	Beylerbeyi mosque	مسجد بيلربي (أدرنة)	41.682733	26.555100	Turkey	Edirne	12		1
+Q4965928	Brick Lane Jamme Masjid	مسجد بريك لين	51.519300	-0.072222	United Kingdom	London Borough of Tower Hamlets	12		1
+Q15209915	Chol Gala Mosque	مسجد تشول غالا	39.764250	46.753778	Azerbaijan	Shusha District	12		1
+Q5226084	Darwish Pasha Mosque	جامع درويش باشا	33.509444	36.300278	Syria	Damascus	12		1
+Q5351455	El Jedid Mosque	الجامع الجديد	36.794754	10.173756	Tunisia	Tunis	12		1
+Q6063292	Emirgan Mosque	مسجد أميرغان	41.104444	29.056111	Turkey	Sarıyer	12		1
+Q5397556	Ese Kapi Mosque	مسجد إبراهيم باشا الخادم (إسطنبول)	41.004820	28.936759	Turkey	Istanbul	12		1
+Q3906405	Fakhredine Mosque	مسجد الأمير فخر الدين	33.698056	35.564444	Lebanon	Mount Lebanon Governorate	12		1
+Q16125443	Fas'h mosque	مسجد الفسح	24.510164	39.612836	Saudi Arabia	Medina	12		1
+Q18908057	Fier Mosque	مسجد فيير في ألبانيا	40.726111	19.557333	Albania	Fier	12		1
+Q15221246	Gaddafi Mosque	مسجد معمر القذافي	-6.172689	35.745721	Tanzania	Dodoma	12	3000	1
+Q105555389	Ghana National Mosque	مسجد غانا الوطني	5.590694	-0.189583	Ghana	Greater Accra Region	12		1
+Q12839813	Gileyli Mosque	مسجد غيليلي	40.364801	49.832868	Azerbaijan	Sabail raion	12		1
+Q19891620	Grand Jamia Mosque, Karachi	مسجد الجامعة الكبير في كراتشي	25.047900	67.323200	Pakistan	Karachi	12		1
+Q16901243	Grand Mosque of Tarsus	الجامع الكبير في طرسوس	36.915600	34.897500	Turkey	Tarsus	12		1
+Q3384157	Great Mosque of Banten	مسجد بنتن الكبير	-6.036210	106.154830	Indonesia	Serang	12		1
+Q3114987	Great Mosque of Touba	مسجد طوبى الكبير	14.863472	-15.874750	Senegal	Touba	12	7000	1
+Q10856947	Hamoudi Mosque	مسجد الحمودي	11.591111	43.145833	Djibouti	Djibouti	12		1
+Q5772358	Hisar Mosque	مسجد حصار	38.421472	27.133583	Turkey	İzmir	12		1
+Q1009860	Ishak Bey Mosque	Ishak Bey Mosque	42.004655	21.439743	North Macedonia	Skopje	12		1
+Q1397314	Ismi Khan Jami Mosque	مسجد اسمي خان الجامع	44.751028	33.867389		Bakhchysarai	12		1
+Q6127151	Jama Masjid, Bijapur	المسجد الجامع بيجابور	16.822000	75.729000	India	Vijaypura District	12		1
+Q6127157	Jama Masjid, Jaunpur	المسجد الجامع جنبور	25.759072	82.685021	India	Jaunpur	12		1
+Q5872208	Jameh Mosque of Kashmar	الجامع الكبير كاشمر	35.232222	58.462222	Iran	Kashmar County	12		1
+Q23043457	Jameh Mosque of Makki	جامع مكي	29.488833	60.854000	Iran	Zahedan County	12		1
+Q6414610	Jome mosque	الجمعة مسجد	38.251610	48.303780	Iran	Ardabil	12		1
+Q5306443	Juma Mosque in Ordubad	مسجد الجمعة في أردوباد	38.909700	46.022800	Azerbaijan	Ordubad	12		1
+Q3408934	Khost Mosque	مسجد خوست	33.339167	69.916944	Afghanistan	Khost	12	2000	1
+Q945281	King Abdelaziz Mosque	مسجد الملك عبد العزيز	36.504325	-4.927622	Spain	Marbella	12		1
+Q8047540	Konak Mosque	مسجد قوناق	38.419078	27.129325	Turkey	Konak	12		1
+Q6480077	Lal Masjid, Delhi	مسجد لال دلهي	28.665186	77.229613	India	Delhi	12		1
+Q116814371	Lalla Abla Mosque	مسجد للا عبلة	35.789460	-5.807000	Morocco	Tangier	12		1
+Q883658	Lead Mosque	مسجد الرصاص (بيرات)	40.704444	19.955278	Albania	Berat	12		1
+Q22083679	Liberation mosque	مسجد التحرير	37.060306	37.375694	Turkey	Şahinbey district	12		1
+Q15243366	Macau Mosque and Cemetery	مسجد ماكاو	22.202778	113.554306	People's Republic of China	Nossa Senhora de Fátima	12	100	1
+Q689858	Mahmood Mosque	مسجد محمود (زيورخ)	47.355139	8.574917	Switzerland	Canton of Zurich	12		1
+Q3561109	Manastır Mosque	مسجد مناستير (إسطنبول)	41.017371	28.928407	Turkey	Istanbul	12		1
+Q21476646	Mariam Al-Batool Mosque	مسجد مريم البتول	35.875897	14.508822	Malta	Paola	12		1
+Q2478845	Masjid Omar Kampong Melaka	مسجد عمر كامبونغ ميلاكا	1.287890	103.844000	Singapore	Singapore Riverside	12	500	1
+Q12497343	Masjid Wustho Mangkunegaran	مسجد الوسطى منقونيغاران	-7.565304	110.821331	Indonesia	Surakarta	12		1
+Q16859858	Mehmet Bey Mosque	مسجد محمد بك	41.091500	23.559500	Greece	Serres Municipality	12		1
+Q6896284	Molla-Mustafa Jami Mosque	مسجد ملا مصطفى	44.751860	33.865410		Bakhchysarai	12		1
+Q2383511	Mopti Grand Mosque	مسجد موبتي الكبير	14.493889	-4.196667	Mali	Mopti	12		1
+Q1575116	Mosque in Navahrudak	مسجد نوفوغرودوك	53.593823	25.826109	Belarus	Navahrudak	12		1
+Q328794	Mosque in Sendling	مسجد في زندلينغ	48.118056	11.551389	Germany	Sendling	12		1
+Q23975608	Mosque of Aslam al-Silahdar	مسجد أصلم السلحدار	30.040560	31.262050	Egypt	Cairo	12		2
+Q27978301	Mosque of Laz	مسجد لاز	36.799467	10.168441	Tunisia	Tunis	12		1
+Q4022684	Mosque of Muderis Ali Efendi	مسجد مدرس علي أفندي	42.208297	20.737899		Prizren	12		1
+Q12630328	Muslihudin Čekrekčija Mosque	مسجد مصلح الدين شيكريكيا	43.859880	18.431917	Bosnia and Herzegovina	Sarajevo	12		1
+Q11414850	Nagoya Mosque	مسجد ناغويا	35.177417	136.871139	Japan	Nagoya	12		1
+Q12062296	Nakhoda Masjid	مسجد ناخودا	22.576389	88.355833	India	Ward No. 43, Kolkata Municipal Corporation	12	10000	1
+Q31724627	Nasrat Gazi Mosque	مسجد نصرت غازي	22.552611	90.439972	Bangladesh	Barishal District	12		1
+Q6987323	Negeri Sembilan Mosque	مسجد نكري سمبيلن	2.722167	101.942500	Malaysia	Negeri Sembilan	12		1
+Q266918	Noor Mosque	مسجد النور (فرانكفورت)	50.085600	8.696390	Germany	Frankfurt	12	125	1
+Q18210628	Noor Uchaly mosque	مسجد أوتشالي	54.312222	59.371944	Russia	Uchaly	12		1
+Q4206428	Nurul Iman Mosque, Padang	مسجد نور الايمان	-0.954788	100.362310	Indonesia	Belakang Tangsi	12		1
+Q12877295	Old Mosque	مسجد إسكي	41.119872	25.402200	Greece	Komotini	12		1
+Q595084	Raižiai Mosque	مسجد رايزياي	54.479870	24.187900	Lithuania	Raižiai	12		1
+Q6684240	Rao Rao Mosque	مسجد راو راو	-0.373690	100.555080	Indonesia	Rao Rao	12		1
+Q258036	Red Mosque	المسجد الأحمر	40.707260	19.945720	Albania	Berat	12		1
+Q1572444	Rum Mehmed Pasha Mosque	مسجد روم محمد باشا	41.024651	29.010859	Turkey	Istanbul	12		1
+Q12204298	Saint George Mosque	جامع النبي جرجيس	36.344531	43.130503	Iraq	Mosul	12		1
+Q16417538	Sayyid Yahya Murtuza Mosque	مسجد السيد يحيى مرتضى	40.364722	49.835278	Azerbaijan	Sabail raion	12		1
+Q1295761	Selim Konya Mosque	مسجد السليمية (قونية)	37.870417	32.504111	Turkey	Karatay	12		1
+Q12204327	Sidi Darghut Mosque	جامع درغوت باشا	32.898806	13.177111	Libya	Tripoli	12		1
+Q2843735	Sidi Yahya Mosque	مسجد سيدي يحيى	16.772333	-3.007167	Mali	Timbuktu	12		1
+Q6696726	Sidna Omar mosque	مسجد سيدنا عمر	31.775056	35.231083		Jerusalem	12		1
+Q4022203	Soltani Mosque	المسجد السلطاني	33.894833	48.758778	Iran	Borujerd County	12		1
+Q16242214	Stanley Mosque	مسجد ستانلي	22.215000	114.219000	People's Republic of China	Hong Kong	12		1
+Q2381974	Suleymaniye Mosque	مسجد سليمان	51.535200	-0.076800	United Kingdom	London Borough of Hackney	12		1
+Q3396974	Sultan Abdul Samad Mosque	مسجد السلطان عبد الصمد	2.730556	101.717720	Malaysia	Selangor	12		1
+Q7636672	Sultan Idris Shah Mosque	مسجد السلطان إدريس شاه	4.596167	101.075833	Malaysia	Perak	12		1
+Q7636682	Sultan Ismail Petra Mosque	مسجد جوبلي بيراك السلطان إسماعيل بيترا	6.015333	101.982722	Malaysia	Rantau Panjang	12		1
+Q12242839	Sultan Qaytbay Complex	مجموعة السلطان الأشرف قايتباي	30.044020	31.274990	Egypt	Cairo Governorate	12		1
+Q3409860	Sultan Sulaiman Mosque	مسجد السلطان سليمان	3.034722	101.450278	Malaysia	Klang	12		1
+Q3393529	Sultan Suriansyah Mosque	مسجد السلطان سوريان شاه	-3.294300	114.576000	Indonesia	Banjarmasin	12		1
+Q15714728	Suraya Mosque	مسجد ثريا (المكسيك)	25.558333	-103.440833	Mexico	Torreón	12		1
+Q3410151	Tengku Tengah Zaharah Mosque	مسجد السلطانة زهرة	5.283838	103.170626	Malaysia	Kuala Terengganu	12		1
+Q12192955	The Great Mosque of Chefchaouen	المسجد الأعظم بشفشاون	35.168431	-5.262333	Morocco	Chefchaouen	12		1
+Q7682971	The Great Mosque of Tangier	المسجد الأعظم بطنجة	35.766200	-5.823650	Morocco	Tangier	12		1
+Q7833451	Tranquerah Mosque	مسجد ترانغيره	2.204080	102.232000	Malaysia	Malacca City	12		1
+Q14917386	Tuo Kayu Jao Mosque	مسجد كايو جاو	-1.004180	100.628840	Indonesia	Batang Barus	12		1
+Q111781602	Turgut Reis Mosque	مسجد تورغوت رئيس (بالتشيك)	43.405417	28.168611	Bulgaria	Balchik	12		1
+Q12846988	Ulu mosque, İlisu	مسجد أولو	41.467768	47.053824	Azerbaijan	Qakh District	12		1
+Q2031802	Uppsala Mosque	مسجد أوبسالا	59.874000	17.638200	Sweden	Uppsala Municipality	12		1
+Q15982252	Uwais al-Qarni Mosque	مسجد أويس القرني	35.942173	39.029859	Syria	Raqqa	12		1
+Q16676209	Zaynulla Rasulev mosque	مسجد زين الله رسولوف	54.331404	59.377492	Russia	Uchaly	12		1
+Q6993506	Şeyh Muhtar Mosque	مسجد الشيخ مطر	37.910778	40.237611	Turkey	Sur	12	500	1
+Q20425154	Abdelhamid Ben Badis Mosque	مسجد عبد الحميد بن باديس	35.697673	-0.606081	Algeria	Oran	11	25000	1
+Q105477513	Abdülhamid II Mosque	مسجد عبد الحميد الثاني	11.593269	43.141897	Djibouti	Djibouti	11	6000	1
+Q113378189	Ahmed III Mosque	مسجد أحمد الثالث	37.891429	22.872309	Greece	Corinth Municipality	11		1
+Q4702183	Al-Amaniah Mosque	مسجد الأمنية	3.236333	101.674500	Malaysia	Selayang	11		1
+Q7384807	Al-Azhar Great Mosque	مسجد الأزهر	-6.234720	106.799170	Indonesia	South Jakarta	11		1
+Q85757201	Al-Diwan Mosque	مسجد الديوان	34.065583	-4.973945	Morocco	Fez	11		1
+Q4702618	Al-Jawali Mosque	مسجد الجوالي	31.525000	35.110889	Palestine	Hebron	11		1
+Q7304738	Al-Kauthar Mosque	مسجد الكوثر	4.243314	117.894175	Malaysia	Tawau	11	17000	1
+Q20410450	Al-Maqam Mosque	جامع المقام	30.521700	47.837300	Iraq	Basra	11		1
+Q4022362	Al-Nilin Mosque	مسجد النيلين	15.617639	32.487694	Sudan	Omdurman	11		1
+Q60572928	Al-Quds Mosque	مسجد القدس	33.599389	-7.583389	Morocco	Casablanca	11		1
+Q4703121	Al-Rahman Mosque	جامع الرحمن	33.311700	44.349500	Iraq	Baghdad	11		1
+Q4022208	Al-Rashid Mosque	مسجد الرشيد	53.500000	-113.567000	Canada	Alberta	11		1
+Q3462642	Al-Sahlah Mosque	مسجد السهلة	32.039000	44.379700	Iraq	Kufa	11		1
+Q3324857	Al-Shorafaa Mosque	مسجد الشرفاء	31.629600	-7.989490	Morocco	Marrakech	11		1
+Q4703250	Al-Shuaibiyah Mosque	جامع الشعيبية	36.198750	37.152200	Syria	Aleppo	11		1
+Q15845487	Al-Wad School Mosque	مسجد مدرسة الواد	34.062667	-4.969361	Morocco	Fez	11		1
+Q18018276	Ali Pasha Mosque	مسجد علي باشا (أوهريد)	41.115522	20.800528	North Macedonia	Ohrid	11		1
+Q446102	Altun-Alem Mosque	مسجد التون العالم	43.130556	20.516667	Serbia	Novi Pazar	11		1
+Q6051512	Altunizade Mosque	مسجد التوني زاده	41.020278	29.045555	Turkey	Altunizade	11		1
+Q24949420	Alwi Mosque	مسجد علوي (ماليزيا)	6.440861	100.197889	Malaysia	Kangar	11		1
+Q6055249	Alâeddin Sinop Mosque	مسجد علاء الدين (سينوب)	42.026389	35.148333	Turkey	Sinop	11		1
+Q4265576	Ampel Mosque	مسجد امبل	-7.230310	112.743000	Indonesia	Surabaya	11	3000	1
+Q4749686	An-Nur Jamek Mosque, Labuan	مسجد النور	5.283394	115.247546	Malaysia	Labuan	11		1
+Q3022918	As-Salam Mosque	مسجد السلام	-33.450700	-70.598500	Chile	Ñuñoa	11		1
+Q131421548	Atik Ali Pasha mosque	مسجد عتيق علي باشا	41.679422	26.561227	Turkey	Edirne	11		1
+Q6401414	Atiq Mosque	المسجد العتيق	32.121550	20.061540	Libya	Benghazi	11		1
+Q4026797	Auwal Mosque	المسجد الأول	-33.922278	18.414917	South Africa	City of Cape Town	11		1
+Q4832751	Aziziye Mosque	جامع العزيزية	37.869944	32.500778	Turkey	Karatay	11		1
+Q793894	Aziziye Mosque	مسجد العزيزية	51.555300	-0.075000	United Kingdom	London Borough of Hackney	11		1
+Q48852373	Bab Al-Kissa Mosque	مسجد باب الكيسة	34.068472	-4.975833	Morocco	Fez	11		1
+Q65034641	Bab Doukkala Grand Mosque	مسجد باب دكالة الكبير	31.631698	-7.995917	Morocco	Marrakech	11		1
+Q12497282	Baiturrahim Mosque	مسجد بيت الرحيم	5.555789	95.284188	Indonesia	Ulee Lheue	11	1500	1
+Q128256	Bayezid I Mosque	جامع بايزيد الأول	40.187500	29.082500	Turkey	Bursa	11		1
+Q4875350	Başdurak Mosque	جامع باش دراق	38.418472	27.133472	Turkey	Konak	11		1
+Q3398837	Bhong Mosque	مسجد بهونك	28.423056	69.911389	Pakistan	Bhong	11		1
+Q16414761	Boyuk Bazar Mosque	مسجد بويوك بازار (لنكران)	38.751528	48.847056	Azerbaijan	Lankaran	11		1
+Q13424935	Chaqchan Mosque	مسجد تشاكتشان	35.156062	76.330582	Pakistan	Khaplu	11		1
+Q657522	Clock Mosque	مسجد الساعة	41.045954	19.750472	Albania	Peqin	11		1
+Q4022393	Cut Mutiah Mosque	مسجد كت موتيه	-6.187285	106.833358	Indonesia	Central Jakarta	11		1
+Q2477297	Dakar Grand Mosque	مسجد داكار الكبير	14.678222	-17.442195	Senegal	Dakar	11		1
+Q5225804	Darunaman Mosque	مسجد دار الأمان	19.907847	99.829261	Thailand	Wiang	11		1
+Q127642818	Defterdar Mustafa Pasha Mosque	مسجد دفتردار مصطفى باشا	41.672646	26.561563	Turkey	Edirne	11		1
+Q107120932	Egypt's Islamic Cultural Center	مركز مصر الثقافي الإسلامي	30.000897	31.753973	Egypt	The New Capital	11		1
+Q6856865	El Mechouar Mosque	مسجد المشور	34.880548	-1.309441	Algeria	Tlemcen	11		2
+Q12885321	Elassona Mosque	مسجد ألاصونية	39.894077	22.185796	Greece	Elassona Municipality	11		1
+Q1137517	Ertuğrul Tekke Mosque	جامع وتكيّة ارطغرل	41.045556	29.008611	Turkey	Istanbul	11		1
+Q5445951	Fethiye Mosque	مسجد فتحية	39.670678	20.863069	Greece	Ioannina	11		1
+Q12242798	Gamal Eddin Youssef Istadar Mosque	مسجد جمال الدين يوسف الاستادار	30.050700	31.263180	Egypt	Cairo	11		2
+Q3324863	Gazi Hajdar Kadi Mosque	جامع الغازي حيدر قاضي	41.034992	21.338475	North Macedonia	Bitola Municipality	11		1
+Q5529123	Gazi Mehmet Pasha's Mosque	مسجد غازي محمد باشا	42.206300	20.730900	Kosovo	Prizren	11		1
+Q678043	Geneva Mosque	المركز الإسلامي الثقافي في جنيف	46.200000	6.150000	Switzerland	Geneva	11		2
+Q3493426	Glasgow Central Mosque	مسجد غلاسكو المركزي	55.852500	-4.250830	United Kingdom	Glasgow City	11	2500	1
+Q20406162	Great Mosque	الجامع الكبير	36.482200	42.420100	Iraq	Duhok	11		1
+Q2791989	Great Mosque of Cirebon	مسجد سيربون الكبير	-6.725556	108.570000	Indonesia	Cirebon	11		1
+Q2035513	Great Mosque of Kilwa	المسجد الكبير	-8.959100	39.498200	Tanzania	Kilwa Masoko	11		1
+Q18347138	Great Mosque of Malang	مسجد ملانغ الكبير	-7.982385	112.629646	Indonesia	Malang	11		1
+Q3386665	Great Mosque of Surakarta	مسجد سوراكارتا الكبير	-7.574477	110.826611	Indonesia	Surakarta	11		1
+Q3114985	Great Mosque of Testour	الجامع الكبير بتستور	36.553900	9.446820	Tunisia	Testour	11	1000	1
+Q70634492	Gunja Mosque	مسجد غونجا	44.889861	18.819833	Croatia	Gunja	11		1
+Q16417010	Haji Javad mosque	مسجد حاجي جواد	40.369167	49.825833	Azerbaijan	Yasamal raion	11		1
+Q15222538	Haji Yusifli Mosque	مسجد الحاج يوسفلي	39.762306	46.755195	Azerbaijan	Shusha District	11		1
+Q58627086	Halil Bey mosque	مسجد هليل باي	40.932530	24.415230	Greece	Kavala	11		1
+Q1054368	Hamburg Central Mosque	مسجد هامبورغ المركزي	53.554167	10.016667	Germany	Hamburg-Mitte	11		1
+Q5686078	Hayat Bakshi Mosque	مسجد حياة بخشي	17.395000	78.396111	India	Hyderabad	11		1
+Q130283198	Hil mosque	مسجد هيل	41.466365	48.342902	Azerbaijan	Qusar District	11		1
+Q6097353	Hirka-i Serif Mosque	مسجد الخرقة الشريفة	41.021819	28.941778	Turkey	Fatih	11		1
+Q12840471	Husseiniya Mosque, Ganja	مسجد الحسينية	40.681040	46.357380	Azerbaijan	Ganja	11		1
+Q15958582	Ibn Salah Mosque	مسجد ابن صلاح	31.629600	-7.982590	Morocco	Marrakech	11		1
+Q10534645	Imam Ali Mosque	مسجد الامام علي	59.413472	17.825167	Sweden	Järfälla Municipality	11		1
+Q3324872	Ishak Çelebi Mosque	جامع إسحاق جلبي	41.031944	21.333889	North Macedonia	Bitola Municipality	11		1
+Q19960324	Jalil Khayat Mosque	جامع جليل الخياط	36.201065	44.018547	Iraq	Erbil Governorate	11		1
+Q4816983	Jameh Mosque of Amol	جامع أمل	36.472222	52.354055	Iran	Amol County	11		1
+Q3399887	Jameh Mosque of Ferdows	جامع فردوس	34.007778	58.158611	Iran	Ferdows County	11		1
+Q2429946	Jameh Mosque of Nain	جامع نائين	32.869000	53.088000	Iran	Nain County	11		1
+Q4022347	Jameh Mosque of Saveh	جامع ساوة	35.010278	50.363056	Iran	Saveh	11		1
+Q1254341	Jashar Pasha Mosque	مسجد يشار باشا	42.666025	21.166358	Kosovo	Pristina	11		1
+Q3408536	Kampung Kling Mosque	مسجد كامبونج كلينج	2.196667	102.247500	Malaysia	Malacca City	11		1
+Q38381402	Kara Musa Pasha Mosque	مسجد قره موسى باشا	35.366580	24.478910	Greece	Rethymno Municipality	11		1
+Q3324927	Kasbah Mosque	جامع القصبة	36.796667	10.167778	Tunisia	Tunis	11		1
+Q657589	Kavajë Mosque	مسجد كوبيلي	41.183987	19.562080	Albania	Kavajë	11		1
+Q12847518	Khanlar Mosque	مسجد خانلار	40.368120	49.835590	Azerbaijan	Sabail raion	11		1
+Q104764538	Kirka Sharif	خرقة شريفة	31.619600	65.708000	Afghanistan	Kandahar	11		1
+Q6426679	Kokkoz Jami Mosque	مسجد كوكوز الجامع	44.549940	33.959640		Sokolyne	11		1
+Q13047909	Kokonozi Mosque	مسجد كوكونوزي	41.330100	19.825000	Albania	Tirana	11		1
+Q65298666	Kokshetau's Tatar Mosque	مسجد زاكيا كازي	53.283200	69.378700	Kazakhstan	Kokshetau	11		1
+Q3324864	Ksar Mosque	جامع القصر	36.795278	10.169722	Tunisia	Tunis	11		1
+Q60775650	Kulsum Begum Masjid	مسجد كلثوم بيجوم	17.375204	78.443318	India	Hyderabad	11		1
+Q20497625	Kurşun Mosque	مسجد كورسوم	40.520445	21.265333	Greece	Kastoria	11		1
+Q13057540	Kusumba Mosque	مسجد كسمبا	24.753752	88.681248	Bangladesh	Naogaon District	11		1
+Q24242	Lakemba Mosque	مسجد لاكيمبا	-33.912589	151.074074	Australia	New South Wales	11		1
+Q4022674	Longgang Mosque	مسجد لونغانغ	24.929767	121.253764	Taiwan	Zhongli District	11	150	1
+Q5891054	Malek Mosque	مسجد ملك	30.287778	57.081667	Iran	Kerman Province	11		2
+Q3595830	Malik Dinar Mosque	مسجد مالك بن دينار	12.484900	74.989000	India	Kasaragod district	11	2000	1
+Q16964197	Malindi Mosque	مسجد ماليندي	-6.159380	39.191940	Tanzania	Mjini Magharibi Region	11		1
+Q6783326	Masjid Ahmad	مسجد أحمد يحيى	1.280865	103.790081	Singapore	Queenstown	11	1000	1
+Q2477258	Masjid Al-Ansar	مسجد الأنصار	1.326900	103.926400	Singapore	Kembangan	11	4500	1
+Q115485959	Mehmet Agha Mosque	مسجد محمد آغا	36.443611	28.226111	Greece	Rhodes	11		1
+Q83944615	Minsk Cathedral Mosque	مسجد كاتدرائية مينسك	53.917230	27.526280	Belarus	Minsk	11		1
+Q19798499	Mirza Ahmed Mosque	مسجد ميرزا أحمد	40.367400	49.835800	Azerbaijan	Sabail raion	11		1
+Q117188267	Mohammadi Mosque	المسجد المحمدي	33.576306	-7.606056	Morocco	Casablanca	11		1
+Q19894140	Moorish Mosque, Kapurthala	المسجد المغربي	31.369000	75.381000	India	Kapurthala	11		1
+Q2619460	Mosque Nur ul-Ihsan	مسجد نور الإحسان	11.630497	104.903670	Cambodia	Phnom Penh	11		1
+Q1009877	Mosque Sulejmanija (Travnik)	Mosque Sulejmanija (Travnik)	44.225833	17.666389	Bosnia and Herzegovina	Travnik	11		1
+Q12204184	Mosque of Ahmadiyah	جامع الأحمدية	33.343611	44.385833	Iraq	Baghdad	11		1
+Q12242742	Mosque of Al-Saqiya	مسجد السقيا	24.461258	39.600569	Saudi Arabia	Medina	11		1
+Q441410	Mosque of Amir al-Maridani	مسجد الطنبغا المارداني	30.039700	31.259200	Egypt	Cairo Governorate	11		1
+Q4837213	Mosque of Bab Bhar	جامع باب بحر	36.799975	10.175846	Tunisia	Tunis	11		1
+Q28027809	Mosque of Khelloua of Sidi Mahrez	مسجد خلوية سيدي محرز	36.792406	10.171379	Tunisia	Tunis	11		1
+Q28398847	Mosque of Sidi Ameur	مسجد سيدي عامر	36.797425	10.173472	Tunisia	Tunis	11		1
+Q12242780	Mosque of al-Mahmudiya	مسجد المحمودية	30.031600	31.257400	Egypt	Cairo	11		1
+Q1535255	Mosque of al-Zahir Baybars	جامع الظاهر بيبرس	30.062278	31.263417	Egypt	Cairo Governorate	11		1
+Q3324915	Mosquée de Tsingoni	مسجد تسينغوني	-12.789800	45.106500	France	Tsingoni	11		1
+Q12204296	Mosul Grand Mosque	جامع الموصل الكبير	36.357500	43.141667	Iraq	Mosul	11		1
+Q12497285	Muhammad Cheng Hoo Mosque	مسجد شينغ هو	-3.024451	104.777883	Indonesia	Palembang	11		1
+Q6937205	Murad Pasha Mosque	جامع مراد باشا	33.503598	36.301412	Syria	Syria	11		1
+Q1953480	Muradie Mosque	مسجد مرادي (فلوره)	40.469036	19.490925	Albania	Vlorë	11		1
+Q60785191	Murat Pasha Mosque	مسجد مراد باشا (أكساراي)	41.010266	28.949001	Turkey	Aksaray	11		1
+Q3409639	Murat Paşa Mosque	مسجد مراد باشا	36.891500	30.702500	Turkey	Muratpaşa	11		1
+Q6944533	Muğdat Mosque	جامع حضرة المقداد	36.782531	34.601335	Turkey	Mersin	11	5500	1
+Q2319182	Nabi Yahya Mosque	جامع النبي يحيى	32.276715	35.196000	Palestine	Nablus Governorate	11		1
+Q6984578	Nebi Akasha Mosque	مسجد النبي عكاشة	31.785417	35.218167		Jerusalem	11		1
+Q16413883	Nizameddin Mosque	مسجد نظام الدين	40.419998	49.986813	Azerbaijan	Surakhany raion	11		1
+Q835514	Noor ud Din Mosque	مسجد نور الدين	49.885300	8.620830	Germany	Darmstadt	11	550	1
+Q3386658	Nurul Islam Great Mosque	مسجد سواهلونتو الكبير	-0.686050	100.777750	Indonesia	Sawahlunto	11		1
+Q19384094	Nusrat Jahan Mosque	مسجد نصرت جهان	55.650980	12.478960	Denmark	Hvidovre Municipality	11	100	1
+Q13365115	Omar Efendi mosque	مسجد عمر أفندي (شاكي)	41.200452	47.187641	Azerbaijan	Shaki	11		1
+Q2198956	Omar Ibn Al-Khatab Mosque	مسجد عمر بن الخطاب	-25.520556	-54.578611	Brazil	Foz do Iguaçu	11		1
+Q20896012	Omeriye Mosque	مسجد عمرية	35.171919	33.365578	Cyprus	Omerie	11		1
+Q7128085	Palm Tree Mosque	مسجد شجرة النخيل	-33.924770	18.416793	South Africa	City of Cape Town	11		1
+Q24911545	Pathar Masjid	مسجد الحجر	34.091944	74.805833	India	Srinagar	11		1
+Q2089630	Phoenix Mosque	مسجد العنقاء	30.247778	120.165555	People's Republic of China	Shangcheng District	11	300	1
+Q7199786	Piyale Pasha Mosque	جامع بياله باشا	41.044600	28.966000	Turkey	Beyoğlu	11		1
+Q5946627	Rukn al-Molk Mosque	مسجد ركن الملك	32.629083	51.684750	Iran	District 6	11		1
+Q7395716	Saat Masjid	مسجد السبعة قبة	23.757736	90.358956	Bangladesh	Dhaka District	11		1
+Q610318	Saheb-ol-Amr Mosque	مسجد صاحب ‌الأمر	38.083889	46.295555	Iran	Tabriz	11		1
+Q40376648	Salman Al-Farsi Mosque	مرقد سلمان الفارسي	33.098333	44.581111	Iraq	Al-Mada'in District	11		1
+Q3324895	Saparmurat Hajji Mosque	مسجد الحاج صفرمراد	38.161900	57.967300	Turkmenistan	Gökdepe	11		1
+Q56425688	Sayyid Jamaluddin Mosque	مسجد السيد جمال الدين	22.960417	88.369797	India	Chinsurah-Mogra community development block	11		1
+Q7453091	Seremban Jamek Mosque	مسجد سرمبان	2.730806	101.938306	Malaysia	Seremban District	11		1
+Q14420367	Seyidli Mosque	مسجد السيدلي	39.757639	46.756333	Azerbaijan	Shusha District	11		1
+Q1549077	Shah Jahan Mosque	مسجد شاه جهان	51.321800	-0.547500	United Kingdom	Woking	11		1
+Q25541465	Shah Sultan Hussein Mosque	مسجد شاه سلطان حسين	40.527454	49.775246	Azerbaijan	Absheron District	11		1
+Q3406259	Shrine of the Cloak	خرقة النبي محمد	31.619600	65.708000	Afghanistan	Kandahar	11		1
+Q3324878	Sidi Boumediene Mosque	مسجد سيدي بومدين	34.877778	-1.289583	Algeria	Tlemcen	11		1
+Q25453836	Sidi Ramdan Mosque	مسجد سيدي رمضان	36.785280	3.064170	Algeria	Bab El Oued District	11		1
+Q20436561	Sinan Pasha Mosque	مسجد سنان باشا	42.227721	21.257448		Kaçanik	11		1
+Q6071846	Sokollu Mehmed Pasha II Mosque	جامع صقللي محمد باشا	41.025000	28.967778	Turkey	Beyoğlu	11		1
+Q38174028	Sokollu Mehmed Pasha Mosque, Lüleburgaz	جامع صقللي محمد باشا	41.407500	27.351389	Turkey	Lüleburgaz district	11		1
+Q3407631	Sultan Ibrahim Jamek Mosque	مسجد السلطان إبراهيم	2.046167	102.558306	Malaysia	Muar	11		1
+Q16900897	Sunehri Masjid	مسجد سنهري	28.656000	77.231900	India	Delhi	11		1
+Q7813639	Toklu Dede Mosque	مسجد توكلو ديدي	41.039528	28.942472	Turkey	Fatih	11		1
+Q56397584	Veli Pasha Mosque	مسجد ولي باشا	39.664446	20.855387	Greece	Ioannina Municipality	11		1
+Q16903049	Welayat Mosque	مسجد كاتب الولاية	31.503900	34.462400	Palestine	Gaza City	11		1
+Q2187049	Westermoskee	مسجد آيا صوفيا في أمستردام	52.366111	4.860556	Netherlands	Amsterdam	11		1
+Q3906407	Yağ Camii	مسجد ياغ	36.983611	35.326944	Turkey	Adana	11		1
+Q3324887	Youssef Dey Mosque	جامع يوسف داي	36.797000	10.169500	Tunisia	Tunis	11		1
+Q6043606	Zagan Pasha Mosque	مسجد زاغان باشا	39.648611	27.879722	Turkey	Balıkesir	11		1
+Q107159719	Čemaluša mosque	مسجد تشيمالوشا	43.858617	18.421847	Bosnia and Herzegovina	Sarajevo	11		1
+Q3409865	Šerefudin's White Mosque	المسجد الأبيض لشرف الدين	43.985250	18.180225	Bosnia and Herzegovina	Visoko	11		1
+Q48733039	Abbasi Mosque	المسجد العباسي (باكستان)	28.767500	71.336944	Pakistan	Yazman Tehsil	10		1
+Q4664714	Abdeen Mosque	مسجد عابدين	31.789193	35.237795		Jerusalem	10		1
+Q4670083	Abu Bakar Royal Mosque	مسجد أبو بكر الملكي	1.462739	103.750078	Malaysia	Pahang	10		1
+Q54860576	Afyonkarahisar Grand Mosque	المسجد الكبير (أفيون قره حصار)	38.755000	30.529444	Turkey	Afyonkarahisar	10		1
+Q66361514	Akho mosque	مسجد أخو	41.654100	42.057300	Georgia		10		1
+Q17622351	Al Ahmad Mosque	مسجد الأحمد	-34.627800	-58.400300	Argentina	Buenos Aires	10		1
+Q4703464	Al Akram Mosque	مسجد الأكرم	3.166667	101.729500	Malaysia	Kuala Lumpur	10		1
+Q3324859	Al Haoua Mosque	جامع الهواء	36.792778	10.165278	Tunisia	Tunis	10		1
+Q4704555	Al Noor Mosque	جامع النور	25.334999	55.387208	United Arab Emirates	Emirate of Sharjah	10		1
+Q8050516	Al-Bukhary Mosque	مسجد مؤسسة البخاري	3.139722	101.704806	Malaysia	Kuala Lumpur	10		1
+Q12242723	Al-Hannanah Mosque	مسجد الحنانة	32.005000	44.334445	Iraq	Najaf	10		1
+Q13668725	Al-Mahdi Mosque	جامع قبة المهدي	15.353000	44.209200	Yemen	Sanaa	10		1
+Q12242788	Al-Nour Mosque	مسجد النور	30.075360	31.282960	Egypt	Abbassia	10		1
+Q4022195	Al-Nuqtah Mosque	مسجد النقطة	36.195278	37.132778	Syria	Aleppo	10		1
+Q12497269	Al-Osmani Mosque	المسجد العثماني ميدان	3.732239	98.676205	Indonesia	Medan	10		1
+Q12204282	Al-Qarawiyyin Mosque	جامع القرويين	34.065000	-4.973611	Morocco	Fez	10		1
+Q27962665	Al-Rahman Kuala Lumpur Mosque	جامع الرحمن	3.118583	101.662722	Malaysia	Kuala Lumpur	10		1
+Q3397019	Al-Salih Tala'i Mosque	مسجد الصالح طلائع	30.042200	31.257800	Egypt	Cairo Governorate	10		2
+Q12204245	Al-Sarai Mosque	جامع السراي	33.341700	44.386700	Iraq	Baghdad	10		1
+Q55603498	Ala Mosque	مسجد علاء (قادرلي)	37.373052	36.102804	Turkey	Kadirli	10		1
+Q12241633	Alasifia school	مدرسة الآصفية	33.377539	44.370641	Iraq	Baghdad	10		1
+Q85740372	Alhamra Mosque	مسجد الحمراء	34.055306	-4.989972	Morocco	Fez	10		1
+Q16858226	Alâeddin Niğde Mosque	مسجد علاء الدين (نيغده)	37.966393	34.678709	Turkey	Niğde	10		1
+Q14762423	Amburiq Mosque	مسجد أمبورك (شيغر)	35.413500	75.738200	Pakistan	Shigar District	10		1
+Q15043712	Ammar Mosque and Osman Ramju Sadick Islamic Centre	مسجد عمار	22.277424	114.178832	People's Republic of China	Wan Chai District	10	700	1
+Q107272126	An-Noor Mosque	مسجد النور (غوام)	13.445100	144.808000	United States	Mangilao	10		2
+Q12497253	An-Nur Great Mosque Pekanbaru	مسجد النور الكبير	0.526667	101.450833	Indonesia	Pekanbaru	10	45000	1
+Q12497322	Andalas Grand Mosque	مسجد الأندلس	-0.940470	100.382000	Indonesia	Andalas	10		1
+Q20536106	Andijan Jame Mosque Complex	مجمع جامع أنديجان	40.788400	72.344400	Uzbekistan	Andijan	10		1
+Q617561	Apanayıf Mosque	Apanayıf Mosque	55.777917	49.119361	Russia	Kazan	10		1
+Q392562	Aqsa Mosque	المسجد الأقصى (ربوة)	31.751667	72.910556	Pakistan	Rabwah	10	18500	1
+Q4117572	Aqsab Mosque	جامع الأقصاب	33.515500	36.310900	Syria	Damascus	10		1
+Q14324943	At-Taqwa Mosque	مسجد التقوى	25.067211	121.180358	Taiwan	Dayuan District	10		1
+Q22910833	Atia Mosque	مسجد عطية	24.184021	89.911415	Bangladesh	Delduar Upazila	10		1
+Q12204272	Attarine Mosque	مسجد العطارين	31.191902	29.900004	Egypt	Alexandria	10		1
+Q14917383	Azizi Mosque	مسجد عزيز	3.891450	98.423920	Indonesia	Tanjung Pura	10	2000	1
+Q1713447	Bachelors' Mosque	مسجد العزاب (بيرات)	40.704722	19.950000	Albania	Berat District	10		2
+Q2656778	Bagha Mosque	مسجد باغا	24.196164	88.839290	Bangladesh	Bagha Upazila	10		1
+Q17480560	Baitul Awwal Mosque	مسجد بيت الأول	41.344837	19.764265	Albania	Tirana	10		1
+Q4022414	Ban Ho Mosque	مسجد بان هاو	18.786686	99.001247	Thailand	Chang Khlan	10		1
+Q12497325	Bayur Grand Mosque	مسجد بايور الكبير	-0.274873	100.221439	Indonesia	Bayua	10	1000	1
+Q3675542	Behram Pasha Mosque	جامع بهرام باشا	37.909400	40.234200	Turkey	Diyarbakır	10		1
+Q4673737	Blackpool Central Mosque	مسجد بلاكبول المركزي	53.808300	-3.044900	United Kingdom	Blackpool	10	500	1
+Q85748417	Bou Jeloud Mosque	مسجد بوجلود	34.061056	-4.984583	Morocco	Fez	10		1
+Q30156702	Busan Al-Fatah Mosque	مسجد بوسان	35.260000	129.092222	South Korea	Busan	10		1
+Q16830778	Cambridge Mosque	مسجد كامبريدج	52.197310	0.152400	United Kingdom	Cambridge	10	1000	1
+Q15043716	Chai Wan Mosque	مسجد شاي وان	22.259445	114.233056	People's Republic of China	Eastern District	10		1
+Q7560724	Choto Sona Mosque	مسجد صوتو سونا	24.813700	88.143200	Bangladesh	Chapai Nawabganj	10		1
+Q15210123	Chukhur Mahalla Mosque	مسجد تشوخور محلة	39.761139	46.757667	Azerbaijan	Shusha District	10		1
+Q10858444	Dar ul-Ihsan Mosque	مسجد دار الإحسان	35.319444	46.995000	Iran	Sanandaj County	10		1
+Q6017074	Darülhadis Mosque	جامع دار الحديث	41.671116	26.548334	Turkey	Edirne	10		1
+Q5889730	Dashti Mosque	مسجد دشتي	32.527389	51.790917	Iran	Isfahan County	10		1
+Q27921283	El Kobba Mosque	مسجد القبة	36.794831	10.172465	Tunisia	Tunis	10		1
+Q20170649	Emir Assaf Mosque	جامع الأمير منصور عساف	33.897500	35.505910	Lebanon		10		1
+Q3141014	Ershad Hussainiya	حسينية إرشاد	35.756766	51.448209	Iran	District 3	10		1
+Q24915590	Evliya Kasim Pasha Mosque	مسجد أولياء قاسم باشا	41.664380	26.560340	Turkey	Edirne	10		1
+Q5437791	Fatih Mosque, Bursa	مسجد الفاتح في تيريلي	40.393100	28.796900	Turkey	Tirilye	10		1
+Q19840123	Fuyou Road Mosque	مسجد فويو	31.227800	121.489000	People's Republic of China	Huangpu District	10	100	1
+Q40377967	Gamal Abdel Nasser Mosque	مسجد جمال عبد الناصر	30.083415	31.294406	Egypt	Cairo	10		1
+Q3409262	Ganting Grand Mosque	مسجد جانتينغ الكبير	-0.954500	100.369450	Indonesia	Ganting Parak Gadang	10		1
+Q127643080	Gazi Mihal Bey Mosque	مسجد غازي ميهال بك	41.675830	26.540388	Turkey	Edirne	10		1
+Q9466	Grande mosquée de Lyon	مسجد ليون الكبير	45.736788	4.890241	France	Lyon	10		1
+Q97328004	Great Mosque of Constantine	مسجد الجامع الكبير	36.365833	6.612778	Algeria	Constantine	10		1
+Q14917382	Great Mosque of Palembang	مسجد فلمبان الكبير	-2.987480	104.759970	Indonesia	Palembang	10		1
+Q5637427	Hacı Özbek Mosque	مسجد حاجي أوزبك	40.181111	29.080833	Turkey	İznik	10		1
+Q12204223	Haydar-Khana Mosque	جامع الحيدرخانة	33.342545	44.389423	Iraq	Baghdad	10		1
+Q2856392	Heydariyeh Mosque	مسجد حيدرية	36.265167	50.005722	Iran	Qazvin County	10		1
+Q1639036	Husein-paša's Mosque	مسجد حسين باشا	43.356667	19.358333	Montenegro	Pljevlja	10		1
+Q12242708	Imam Ali Mosque	جامع خطوة الإمام علي	30.399660	47.733860	Iraq	Basra	10		1
+Q25909964	Imam Hassan Mosque	Imam Hassan Mosque	36.321028	59.558611	Iran	District 1	10		1
+Q3906657	Imam Hussein Mosque	مسجد الإمام الحسين	29.369722	47.978333	Kuwait	Kuwait City	10	6000	1
+Q55614335	Imam Turki bin Abdullah Mosque	جامع الإمام تركي بن عبد الله	24.630556	46.710556	Saudi Arabia	Riyadh	10	17000	1
+Q12242703	Imam el-Houari Mosque	مسجد الباي محمد عثمان الكبير	35.704394	-0.654418	Algeria	Oran	10		2
+Q18343039	Indrapuri Old Mosque	مسجد اندرابوري	5.415400	95.446600	Indonesia	Indrapuri	10	500	1
+Q48724457	Jakarta Islamic Centre	مركز جاكرتا الإسلامي	-6.122601	106.917278	Indonesia	North Jakarta	10		1
+Q12060839	Jama Masjid Gulbarga	مسجد الجامع (كلبركة)	17.340500	76.831111	India	Kalaburgi district	10	2000	1
+Q6535747	Jameh Mosque of Ahar	جامع أهر	38.472169	47.068482	Iran	Ahar	10		1
+Q5949160	Jameh Mosque of Kashan	جامع كاشان	33.983611	51.443444	Iran	Kashan County	10		1
+Q5795322	Jameh Mosque of Kerman	جامع كرمان	30.292778	57.084722	Iran	Kerman Province	10		1
+Q12641567	Jameh Mosque of Natanz	جامع نطنز	33.520194	51.913028	Iran	Natanz County	10		1
+Q14917384	Jami Mosque of Pontianak	مسجد بونتياناك الكبير	-0.026738	109.347678	Indonesia	Pontianak	10	1500	1
+Q12497304	Jami Mosque of Sintang	مسجد جميك سلطان ناتا	0.082496	111.489674	Indonesia	Sintang	10		1
+Q12497306	Jami Mosque of Taluak	مسجد جميك تالواك	-0.327800	100.388180	Indonesia	Taluak Ampek Suku	10		1
+Q2656568	Jarchi Mosque	مسجد جارتشي	32.663305	51.677361	Iran	District 3	10		1
+Q19642597	Juma Mosque in Shaki	مسجد الجمعة في شكي	41.202500	47.181222	Azerbaijan	Shaki	10		1
+Q4022325	Juyushi Mosque	مسجد زاوية الجيوشى	30.022000	31.268500	Egypt	Cairo Governorate	10		1
+Q13714228	Järvenpää Mosque	مسجد يارفنبا	60.472651	25.101078	Finland	Järvenpää	10		1
+Q4292330	Kargabazar Mosque	مسجد غرقه بازار (فضولي)	39.538966	47.157177	Azerbaijan	Fuzuli District	10		1
+Q6374536	Kasım Ağa Mosque, Istanbul	مسجد قاسم آغا	41.029000	28.939000	Turkey	Istanbul	10		1
+Q3409633	Kazdağlı Mosque	مسجد كازداغلي	41.245536	32.692773	Turkey	Safranbolu	10		1
+Q5364087	Khan's Mosque	مسجد الخان	41.202528	47.191722	Azerbaijan	Shaki	10		1
+Q12840945	Kichik Bazar Mosque	مسجد كوشيك بازار (لنكران)	38.765083	48.852361	Azerbaijan	Lankaran	10		1
+Q21190741	Kota Iskandar Mosque	مسجد كوتا إسكندر	1.424000	103.648667	Malaysia	Kota Iskandar	10		1
+Q44033995	Kubang Putih Grand Mosque	المسجد الكبير (كوبانغ بوتيه)	-0.333320	100.401100	Indonesia	Kubang Putiah	10		1
+Q16931688	Kursum Mosque	مسجد كورشوم	42.642222	24.807778	Bulgaria	Karlovo	10		1
+Q127787058	Lari Mosque	مسجد لاري	41.673679	26.554287	Turkey	Edirne	10		1
+Q2029851	Lashkar Gah Mosque	مسجد لشكر كاه	31.590475	64.370156	Afghanistan	Lashkar Gah	10		1
+Q2058725	Maarifi Mosque	جامع محمد معارفي	40.888312	29.190587	Turkey	Istanbul	10		1
+Q19854061	Madian Mosque	مسجد ما ديان	39.968105	116.372556	People's Republic of China	Huayuanlu Subdistrict	10	200	1
+Q24882966	Madina Mosque, Shillong	مسجد المدينة شيلونغ	25.567083	91.877917	India	Meghalaya	10	8000	1
+Q12061433	Madrasa of Sarghatmish	مسجد ومدرسة صرغتمش الناصري	30.030385	31.251284	Egypt	Cairo	10		1
+Q13668328	Magok-i-Kurpa Mosque	مسجد مغوك كوربا	39.773611	64.416667	Uzbekistan	Bukhara	10		1
+Q43033418	Mahmud al-Kurdi Mosque	مسجد جمال الدين محمود الاستادار	30.041111	31.257500	Egypt	Cairo	10		1
+Q21006020	Malacca Chinese Mosque	مسجد ملقا الصيني	2.295936	102.230244	Malaysia	Krubong	10	2000	1
+Q12497260	Manonjaya Grand Mosque	مسجد مانونجايا	-7.351110	108.306940	Indonesia	Tasikmalaya	10		1
+Q1087696	Masjid Ahmad Ibrahim	مسجد أحمد إبراهيم	1.406600	103.820400	Singapore	Yishun	10		1
+Q712057	Masjid Al-Istiqamah	مسجد الاستقامة	1.369220	103.876000	Singapore	Serangoon Garden	10		1
+Q1088320	Masjid Al-Mawaddah	مسجد المودة	1.384060	103.891000	Singapore	Compassvale	10	4000	1
+Q4262113	Masjid Darul Ghufran	مسجد دار الغفران	1.355400	103.939800	Singapore	Tampines West	10	5500	1
+Q12242853	Masjid Namirah	مسجد نمرة	21.352778	39.966111	Saudi Arabia	Mecca Province	10		2
+Q86670502	Massalikoul Djinane Mosque	مسجد مسالك الجنان	14.700944	-17.449361	Senegal	Dakar	10		1
+Q12243219	Mausoleum of Sayyida Ruqayya	مشهد رقية بنت علي	30.025622	31.251886	Egypt	Cairo	10		1
+Q23835464	Mehmed Pasha Kukavica Mosque	مسجد محمد باشا كوكافيتسا	43.505056	18.774972	Bosnia and Herzegovina	Foča	10		1
+Q46999764	Melike Hatun Mosque	مسجد مليكة خاتون	39.936389	32.855556	Turkey	Ankara	10	7000	1
+Q3659006	Memorial Mosque	Memorial Mosque	55.725278	37.496945	Russia	Moscow	10		1
+Q56907	Mesih Mehmed Pasha Mosque	جامع مسيح محمد باشا	41.021948	28.943427	Turkey	Fatih	10		1
+Q3109589	Mezquita de Almonaster	مسجد المنستير لا ريال	37.870570	-6.787297	Spain	Almonaster la Real	10		1
+Q112191098	Monemvasia Mosque	مسجد مونيمفاسيا	36.687200	23.055400	Greece	Monemvasia Municipality	10		1
+Q6916427	Mosque No. 7	مسجد مالكوم شباز	40.801900	-73.950300	United States	New York	10		1
+Q12780117	Mosque and Khanqah of Shaykhu	مجموعة الأمير شيخو العمري الناصري	30.030567	31.252960	Egypt	Cairo	10		1
+Q25462694	Mosque of 17 Ramadan	جامع 17 رمضان	33.314868	44.422109	Iraq	Baghdad	10		1
+Q28466817	Mosque of Melmli	مسجد ملي ملي	36.803230	10.166557	Tunisia	Tunis	10		1
+Q11936596	Mosque of Taghribirdi	مسجد ومدرسة ابن تغري بردي	30.030808	31.251472	Egypt	Cairo	10		1
+Q3325149	Mother Mosque of America	مسجد الأم	41.986303	-91.683944	United States	Cedar Rapids	10		1
+Q92071098	Moulay Slimane Mosque	مسجد مولاي سليمان	34.023484	-6.837322	Morocco	Rabat	10		1
+Q48853688	Mufti-Jami Mosque	مسجد المفتي	36.788333	34.615833	Turkey	Akdeniz	10		1
+Q6916436	Muhammad Bek Abu El Dahab Complex	مجموعة محمد بك أبو الذهب	30.045933	31.261841	Egypt	Cairo	10		1
+Q6934611	Multicoloured Mosque	المسجد الملون	35.589100	103.196800	People's Republic of China	Linxia City	10		1
+Q115735894	Murat Reis Mosque	مسجد مراد رايس	36.452355	28.224128	Greece	Rodos Municipality	10		1
+Q12842315	Murtuza Mukhtarov mosque	مسجد مورتوزى موختاروف	40.421998	49.985341	Azerbaijan	Surakhany raion	10		1
+Q4022400	Mustafa Qazdal Mosque	مسجد مصطفى كازدال	41.416670	48.250000	Azerbaijan		10		1
+Q6958835	Nagina Masjid	مسجد ناجينا في قلعة أغرا	27.179380	78.022580	India	Uttar Pradesh	10		1
+Q15547365	Najiaying Mosque	مسجد ناجياينغ	24.181220	102.734321	People's Republic of China	Tonghai County	10		1
+Q3349262	Nayabad Mosque	مسجد ناياباد	25.781836	88.658411	Bangladesh	Dinajpur District	10		2
+Q38381409	Neradje Mosque	مسجد نيرادجي	35.369185	24.474534	Greece	Rethymno Municipality	10		1
+Q1118814	Parruca Mosque	مسجد باروسي	42.065450	19.508731	Albania	Shkodër	10		1
+Q15410528	Pasha's Mosque	مسجد الباشا	41.925861	19.203694	Montenegro	Ulcinj	10		1
+Q24943918	Penang Floating Mosque	مسجد بينانغ العائم	5.468667	100.278306	Malaysia	George Town	10		1
+Q18209673	Pertev Paşa Mosque	مسجد برتاو باشا	40.762800	29.931000	Turkey	İzmit	10		1
+Q7178639	Petra Jaya State Mosque	مسجد بترا جايا	1.581472	110.343139	Malaysia	Kuching	10		1
+Q1408792	Pipeline Mosque	مسجد خط الأنابيب	13.457733	-16.684938	The Gambia	Greater Banjul Area	10		1
+Q96419195	Powers Street Mosque	مسجد شارع باورز	40.711945	-73.946667	United States	Brooklyn	10		1
+Q75043630	Pride of Muslims	مسجد فخر المسلمين	43.156974	45.904494	Russia	Shali	10		1
+Q12204250	Queen Arwa Mosque	مسجد الملكة أروى بنت أحمد الصليحي	13.922100	44.145900	Yemen	Jibla	10		1
+Q12242806	Rabaa Al-Adawiya Mosque	مسجد رابعة العدوية	30.066800	31.325800	Egypt	Nasr City	10		1
+Q5953606	Rahim Khan Mosque	مسجد رحيم خان	32.659167	51.662778	Iran	District 1	10		1
+Q12497334	Raya Syekh Burhanuddin Mosque	مسجد الشيخ برهان الدين الكبير	-0.690146	100.202030	Indonesia	Ulakan	10	1000	1
+Q19728970	Red Mosque of Panjunan	المسجد الأحمر في بانجونان	-6.717479	108.566065	Indonesia	Cirebon	10		1
+Q13668721	Rostov-on-Don Mosque	كاتدرائية - جامع روستوف-نا-دونو	47.272563	39.724083	Russia	Rostov-on-Don	10		1
+Q55699180	Rustov mosque	مسجد روستوف	41.252269	48.576970	Azerbaijan	Guba District	10		1
+Q3407638	Saidina Abu Bakar As Siddiq Mosque	مسجد سيدنا أبو بكر الصديق	3.129583	101.671805	Malaysia	Kuala Lumpur	10		1
+Q18347028	Saka Tunggal Mosque	مسجد ساكا تونغال	-7.473870	109.056000	Indonesia	Banyumas	10		1
+Q3324876	Salah Bey Mosque	مسجد صالح باي	36.898953	7.762254	Algeria	Annaba	10		1
+Q26258414	Salman Mosque	مسجد سلمان (جيبوتي)	11.569111	43.153222	Djibouti	Djibouti	10	1500	1
+Q4406383	Samara Mosque	مسجد سامارا	53.229681	50.207355	Russia	Samara	10		1
+Q7385032	Sandakan District Mosque	مسجد سانداكان	5.846250	118.129103	Malaysia	Sandakan	10		1
+Q12204252	Sayeda Aisha Mosque	مسجد السيدة عائشة	30.024730	31.256720	Egypt	Cairo	10		1
+Q16825097	Selim Üsküdar Mosque	مسجد السليمية (أوسكودار)	41.009700	29.016600	Turkey	Üsküdar	10		1
+Q5945207	Sepahsalar Mosque	مسجد سبهسالار	35.688778	51.433056	Iran	District 12	10		1
+Q7461551	Shaheed Ganj Mosque	مسجد الشهيد غنج	31.578500	74.332100	Pakistan	Lahore	10		1
+Q16900896	Shahi Sunehri Masjid	مسجد سنهري القلعة الحمراء	28.650500	77.239500	India	North Delhi district	10		1
+Q12186500	Sheikh Abdul Qader al-Jilani Mosque	الحضرة القادرية	33.336450	44.407990	Iraq	Baghdad	10		1
+Q7494637	Sher Shah Suri Masjid	مسجد شير شاه صوري	25.611000	85.144000	India	Bihar	10		1
+Q7508673	Sidi Bou Abid Mosque	مسجد سيدي بو عبيد	35.784170	-5.813837	Morocco	Tangier	10		1
+Q107319831	Sidi El Haloui Mosque	مسجد سيدي الحلوي	34.888056	-1.307945	Algeria	Tlemcen	10		1
+Q6051015	Sivas Mosque	مسجد سيواس الكبير	39.747139	37.017583	Turkey	Sivas	10		1
+Q31188753	Sivrihisar Grand Mosque	المسجد الكبير (سيوري حصار)	39.450833	31.537222	Turkey	Sivrihisar district	10		1
+Q22079829	Sultan Iskandar Mosque	مسجد السلطان إسكندر	1.560583	103.737139	Malaysia	Bandar Dato' Onn	10	4600	1
+Q3407620	Sultan Ismail Jamek Mosque	مسجد السلطان إسماعيل	1.855148	102.946684	Malaysia	Batu Pahat	10		1
+Q12497340	Sultan of Ternate Mosque	مسجد سلطان تيرناتي	0.798466	127.385331	Indonesia	Ternate	10		1
+Q94462710	Sunnah Mosque	مسجد السنة	33.561739	-7.609353	Morocco	Casablanca	10		1
+Q15958578	Suzi Çelebi Mosque	مسجد سوزي جلبي	42.209600	20.733900		Prizren	10		1
+Q14319036	Taipei Cultural Mosque	مسجد تايبيه الثقافي	25.019389	121.527950	Taiwan	Zhongzheng District	10		1
+Q1291116	Tanners' Mosque	مسجد الدباغين (ألبانيا)	41.326667	19.828056	Albania	Tirana	10		1
+Q3324880	Tatar Sinan Bey Mosque, Kumanovo	مسجد كومانوفو القديم	42.137222	21.714445	North Macedonia	Kumanovo	10		1
+Q16417996	Taza Mahalla Mosque	مسجد تازه محله	39.756667	46.753333	Azerbaijan	Shusha District	10		1
+Q11018766	Teluk Bayur Grand Mosque	مسجد تيلوك بيور الكبير	-0.995672	100.369707	Indonesia	Teluk Bayur	10		1
+Q91923851	The Great Mosque of Oujda	المسجد الأعظم بوجدة	34.679167	-1.913056	Morocco	Oujda	10		1
+Q12192912	The Seven Mosques	المساجد السبعة	24.476747	39.595808	Saudi Arabia	Medina	10		1
+Q3535254	Thousand Lights Mosque	مسجد ألف نور	13.055000	80.255000	India	Chennai	10		1
+Q12497342	Tuo Koto Nan Ampek Mosque	مسجد كوتو نان امبيك	-0.233117	100.622558	Indonesia	Padangtongah Balainanduo	10		1
+Q13082000	Vekil-Harač Mosque	مسجد وكيل الخراج	43.858522	18.434725	Bosnia and Herzegovina	Sarajevo	10		1
+Q3351553	Wali Khan Mosque	مسجد والي خان	22.358500	91.837367	Bangladesh	Chittagong	10		1
+Q12497346	Wapauwe Old Mosque	مسجد وباوي	-3.585226	128.084243	Indonesia	Kaitetu	10		1
+Q15944460	Xianxian Mosque	مسجد شين شيان	23.148220	113.255480	People's Republic of China	Yuexiu District	10	3000	1
+Q85816766	Yokohama Mosque	مسجد يوكوهاما	35.544194	139.601278	Japan	Yokohama	10		1
+Q20499834	Zincirli Mosque	مسجد زنجيرلي	41.088056	23.553722	Greece	Serres Municipality	10		1
+Q22689849	Zumurrud Khatun Mosque	جامع زمرد خاتون	33.331626	44.372893	Iraq	Baghdad	10		1
+Q8082507	Şeyh Süleyman Mosque	مسجد شيخ سليمان (إسطنبول)	41.019200	28.955400	Turkey	Istanbul	10		1
+Q13081290	Šarena džamija	مسجد عتيق بهرام بك	44.539950	18.673570	Bosnia and Herzegovina	Tuzla	10		1
+Q29025558	201 Dome Mosque	مسجد المئتي قبة وقبة	24.598400	89.874700	Bangladesh	Tangail District	9	15000	1
+Q17560898	Aali Mosque	المسجد العالي	34.104900	74.794200	India	Jammu and Kashmir	9		1
+Q3866047	Abbey Mills Mosque	مسجد آبي ميلز	51.529000	0.002000	United Kingdom	Stratford	9	2500	1
+Q4665631	Abdul Rahman Auf Mosque	مسجد عبد الرحمن بن عوف	3.079370	101.666000	Malaysia	Kuala Lumpur	9		1
+Q20111124	Abdullah ibn Umar Mosque	مسجد عبد الله بن عمر	34.484210	46.010986	Iran	Dalahu County	9		1
+Q334706	Abu Darweesh Mosque	مسجد أبو درويش	31.941433	35.937572	Jordan		9		1
+Q130161	Abu'l-Fida Mosque	جامع أبي الفداء	35.139528	36.749053	Syria	Hama	9		1
+Q109934845	Aga Pasha Mosque	مسجد آغا باشا	37.565560	22.796336	Greece	Nafplio Municipality	9		1
+Q4117456	Ahmad Al-Badawi Mosque	مسجد أحمد البدوي	30.783611	30.998889	Egypt	Gharbia Governorate	9		1
+Q20949018	Akkavuk Masjid	مسجد أكافوك	35.179722	33.364444	Cyprus	Nicosia	9		1
+Q42377955	Akşehir Mosque	المسجد الكبير (أكشهير)	38.356278	31.411472	Turkey	Akşehir	9		1
+Q4115363	Al Badiyah Mosque	مسجد البدية	25.438974	56.353591	United Arab Emirates	Emirate of Fujairah	9		1
+Q4703956	Al Haliq Mosque	جامع الحلق	36.791730	10.170030	Tunisia	Tunis	9		1
+Q6756164	Al Khalani Mosque	جامع الخلاني	33.333500	44.405200	Iraq	Baghdad	9		1
+Q4704867	Al Taqwa Mosque	مسجد التقوى	3.146111	101.629722	Malaysia	Kuala Lumpur	9		1
+Q96371644	Al-Bayda Mosque	مسجد البيضاء	34.055972	-4.990250	Morocco	Fez	9		1
+Q12242706	Al-Burdayni Mosque	مسجد البرديني	30.025975	31.253789	Egypt	Cairo Governorate	9		1
+Q16125341	Al-Disi Mosque	مسجد الديسي	31.773600	35.230600		Jerusalem	9		1
+Q4022382	Al-Ittihad Mosque Jatibarang	مسجد الاتحاد	-6.964444	109.054444	Indonesia	Brebes	9		1
+Q311438	Al-Mahdi Mosque	مسجد المهدي	53.801100	-1.744440	United Kingdom		9	2000	1
+Q12904635	Al-Muktafi Billah Shah Mosque	مسجد المكتفي بالله شاه	5.327861	103.147694	Malaysia	Terengganu	9		1
+Q12204299	Al-Naqah Mosque	جامع الناقة	32.895400	13.178700	Libya	Tripoli	9		1
+Q125679117	Al-Omari Mosque, Dura	جامع العمري	31.507111	35.028056	Palestine	Dura, Hebron	9		1
+Q4703042	Al-Otrush Mosque	جامع الأطروش	36.196055	37.163444	Syria	Aleppo	9		1
+Q4703158	Al-Saffahiyah Mosque	جامع السفاحية	36.196944	37.160694	Syria	Aleppo	9		1
+Q3324935	Al-Serkal	مسجد السركال	11.579325	104.913920	Cambodia	Phnom Penh	9		1
+Q48816742	Al-Sharabliyyin Mosque	مسجد الشرابليين	34.064861	-4.977806	Morocco	Fez	9		1
+Q22686775	Al-Wazeer Mosque	جامع الوزير	33.339200	44.388500	Iraq	Baghdad	9	500	1
+Q657601	Allajbegi's Mosque	مسجد علاء بك (ماكيلار)	41.578190	20.465818	Albania	Dibër District	9		1
+Q12241680	Amir Khayrbak Funerary Complex	مسجد ومدرسة الأمير خاير بك	30.035500	31.260400	Egypt	Cairo Governorate	9		1
+Q1948948	Amr Ibn al-Aas Mosque (Damietta)	جامع عمرو بن العاص	31.422900	31.818000	Egypt	Damietta	9		2
+Q4749689	An-Nur Kotaraya Mosque	مسجد النور كوتاراي	1.459528	103.763055	Malaysia	Johor Bahru	9		1
+Q115807219	Arap Mosque	مسجد العرب	41.152139	24.146722	Greece	Drama Municipality	9		1
+Q29830347	Ash-Shaliheen Mosque	مسجد الصالحين	4.918485	114.935908	Brunei	Bandar Seri Begawan	9		1
+Q12204185	Azbak Mosque	جامع الأزبك	33.346300	44.383300	Iraq	Baghdad	9		1
+Q4848745	Baitul Falah	مسجد جمعية الفلاح	22.350100	91.823000	Bangladesh	Chittagong	9	5000	1
+Q803985	Baitul Huda Mosque	مسجد بيت الهدى	50.332800	8.519440	Germany	Usingen	9	333	1
+Q803991	Baitus Salam, Sarajevo	مسجد بيت السلام	43.853694	18.363695	Bosnia and Herzegovina	Novi Grad, Sarajevo	9		1
+Q4849720	Balaban Aga Mosque	مسجد بلابان آغا	41.011000	28.958300	Turkey	Istanbul	9		1
+Q65314982	Balec Mosque	مسجد باليتش	42.465667	21.464556	Kosovo	Gjilan	9		1
+Q11914956	Bara Gumbad	بارا غومباد	28.593090	77.220341	India	New Delhi district	9		1
+Q12497286	Bayan Beleq Mosque	مسجد البيان البليغ	-8.266620	116.427160	Indonesia	North Lombok	9		1
+Q272635	Bazaar Mosque in Pristina	مسجد الشارشي	42.665508	21.165453	Kosovo	Pristina	9		1
+Q28060810	Ben Hmida Mosque	مسجد بن حميدة	36.805760	10.162427	Tunisia	Tunis	9		1
+Q4952188	Boyacı Mosque	مسجد بوياجي	37.061944	37.388333	Turkey	Şahinbey district	9		1
+Q15410523	Bregu Mosque	مسجد بريغو	41.930778	19.211583	Montenegro	Ulcinj	9		1
+Q4968939	Bristol Jamia Mosque	المسجد الجامع (بريستول)	51.442100	-2.581950	United Kingdom	Bristol	9	840	1
+Q3490652	Brno Mosque	Brno Mosque	49.181874	16.594243	Czech Republic	Štýřice	9		1
+Q11963360	Central Jamaat-e Ahl-e Sunnat	مركز جماعة أهل السنة	59.914800	10.764300	Norway	Oslo	9		1
+Q5950464	Chahar Padshahan	مسجد الملوك الأربعة	37.203461	49.998906	Iran	Lahijan County	9		1
+Q124428661	Chalabilar mosque	مسجد شالابيلار	39.388520	46.827120	Azerbaijan	Jabrayil District	9		1
+Q11060364	Changzhou Mosque	مسجد تشانغتشو	31.775400	119.956000	People's Republic of China	Tianning District	9	800	1
+Q83296163	Defterdar Kos Mosque	مسجد الدفتردار	36.893331	27.288889	Greece	Kos Municipality	9		1
+Q4022379	Didsbury Mosque	مسجد دزبري	53.422800	-2.246940	United Kingdom	Manchester	9		1
+Q5299057	Dorut Tilavat	دار التلاوة	39.049716	66.827524	Uzbekistan	Shahrisabz	9		1
+Q19840070	Dunhuang Mosque	مسجد دونهوانغ	40.138100	94.667000	People's Republic of China	Dunhuang	9	100	1
+Q3906382	El-Tabia Mosque	مسجد الطابية	24.089000	32.899800	Egypt	Aswan	9		1
+Q17510476	Fethiye Mosque	مسجد فتحية	38.392500	21.829900	Greece	Nafpaktia Municipality	9		1
+Q12885765	Feyzoul Mosque	مسجد فيض الله	39.162896	20.982050	Greece	Artaion Municipality	9		1
+Q657513	Fort Mosque	مسجد القلعة (ليجه)	41.783900	19.650000	Albania	Lezhë	9		1
+Q977764	Fuengirola Mosque	مسجد فوينخيرولا في إسبانيا	36.531111	-4.626944	Spain	Fuengirola	9		1
+Q31310734	Gabala Juma Mosque	مسجد الجمعة	40.979444	47.850000	Azerbaijan	Qabala	9		1
+Q127643078	Gazi Hodja Mosque	مسجد غازي هودجا	41.678650	26.549009	Turkey	Edirne	9		1
+Q85763476	Gifu Mosque	مسجد غيفو	35.458556	136.741639	Japan	Gifu	9		1
+Q5306451	Gilahli Mosque in Shaki	مسجد جيله لي في شكي	41.203322	47.204026	Azerbaijan	Shaki	9		1
+Q5575202	Goaldi Mosque	مسجد غوالدي	23.656499	90.591211	Bangladesh	Narayanganj	9		1
+Q6012246	Granada Mosque	مسجد غرناطة	37.181417	-3.592000	Spain	Province of Granada	9		1
+Q13094993	Grand Mosque of Bandung	مسجد باندونغ الكبير	-6.921734	107.606259	Indonesia	Bandung	9		1
+Q2690065	Grand Mosque of Riau Sultan	مسجد سلطان رياو الكبير	0.929445	104.420389	Indonesia	Tanjungpinang	9		1
+Q10977168	Great Mosque of Garut	مسجد غاروت الكبير	-7.216139	107.900889	Indonesia	Garut Kota	9		1
+Q5599594	Great Mosque of Maarrat al-Numan	جامع معرة النعمان الكبير	35.649900	36.678000	Syria	Ma'arrat Nu'man	9		1
+Q94238736	Great Mosque of Porto-Novo	المسجد الكبير في بورتو نوفو	6.470333	2.626611	Benin	Porto-Novo	9		1
+Q1280775	Great Mosque of Ramla	الجامع الكبير في الرملة	31.925019	34.875063	Israel	Ramla	9		1
+Q12185322	Great Mosque of Sfax	الجامع الكبير	34.736000	10.760800	Tunisia	Sfax	9		1
+Q3386677	Great Mosque of Sumenep	مسجد سومينيب الكبير	-7.007985	113.858763	Indonesia	Sumenep	9	2000	1
+Q130284066	Gunduzgala mosque	مسجد غوندوزقلا	41.530050	48.429536	Azerbaijan	Qusar District	9		1
+Q19605502	Gök Medrese	مدرسة جوك (توكات)	40.318602	36.551514	Turkey	Tokat district	9		1
+Q6064113	Habib'i Neccar Mosque	مسجد حبيب النجار	36.201676	36.165637	Turkey	Antakya	9		1
+Q5637873	Hadim Ibrahim Pasha Mosque	جامع إبراهيم باشا الخادم	41.006000	28.923000	Turkey	Istanbul	9		1
+Q19853031	Haidian Mosque	مسجد خاي ديان	39.977570	116.299740	People's Republic of China	Haidian Subdistrict	9	200	1
+Q31299025	Haji Shahla Mosque	مسجد حاجي شهلا	40.463816	49.920325	Azerbaijan	Sabunçu raion	9		1
+Q5377828	Hakim Mosque	مسجد الحكيم	32.663222	51.674639	Iran	District 3	9		1
+Q19895254	Halit Efendi Mosque	مسجد خالد أفندي	42.175028	21.626917	North Macedonia	Lipkovo Municipality	9		1
+Q19567188	Hamzibeys mosque	Hamzibeys mosque	44.763803	16.664819	Bosnia and Herzegovina	Sanski Most	9		1
+Q5646962	Hanbali Mosque, Nablus	المسجد الحنبلي	32.219583	35.261750	Palestine	Nablus Governorate	9		1
+Q27965795	Harmel Mosque	جامع حرمل	36.792140	10.176544	Tunisia	Tunis	9		1
+Q48771285	Hassanal Bolkiah Mosque	مسجد حسن البلقية في منتيري	4.966806	115.029944	Brunei	Brunei-Muara District	9		1
+Q5688442	Hazreti Süleyman Mosque	جامع حضرت سليمان	37.914882	40.242031	Turkey	Sur	9		1
+Q10917975	Houjie Mosque	جامع هواجيويه	34.583990	105.714900	People's Republic of China	Qinzhou District	9		1
+Q71896757	Hualien Al-Falah Mosque	مسجد الفلاح	23.993355	121.606066	Taiwan	Hualien City	9		1
+Q15227537	Hüdavendigar Mosque	جامع خداوندكار	40.202416	29.021145	Turkey	Bursa	9		1
+Q5984273	Ibn Uthman Mosque	جامع ابن عثمان	31.499889	34.469375	Palestine	Gaza City	9		1
+Q16846334	Ibrahim Mosque	مسجد إبراهيم	22.309400	114.165000	People's Republic of China	Hong Kong	9	350	1
+Q5871104	Ilchi Mosque	مسجد إيلجي	32.661500	51.691139	Iran	District 3	9		1
+Q17005328	Imam Al Ghazali Mosque	مسجد الامام الغزالي	3.196389	101.628139	Malaysia	Kuala Lumpur	9		1
+Q20987838	Iranian Mosque, Bur Dubai	المسجد الشيعي الإيراني، بر دبي	25.263722	55.294111	United Arab Emirates	Dubai	9		1
+Q1509599	Isa Bey Mosque	Isa Bey Mosque	42.003056	21.441667	North Macedonia	Skopje	9		1
+Q26869641	Iskender Bey Mosque	مسجد إسكندر باي	40.783611	22.410556	Greece	Pella Municipality	9		1
+Q1674095	Islamic Cultural Center of New York	المركز الثقافي الإسلامي (نيويورك)	40.785300	-73.948600	United States	Manhattan	9		1
+Q6109621	Jaame Masjid	المسجد الجامع	53.746000	-2.465000	United Kingdom	Blackburn	9		1
+Q4159791	Jama Masjid, Mumbai	مسجد الجمعة مومباي	18.949100	72.832200	India	Mumbai	9		1
+Q5953479	Jameh Mosque of Ardestan	جامع أردستان	33.374444	52.365556	Iran	Ardestan	9		1
+Q4022184	Jameh Mosque of Ashtarjan	مسجد أشترجان	32.476028	51.479167	Iran	Falavarjan County	9		1
+Q5893519	Jameh Mosque of Babol	جامع بابل	36.543056	52.679722	Iran	Babol County	9		1
+Q5877167	Jameh Mosque of Bersian	المئذنة والجامع برسيان	32.521945	52.033889	Iran	Isfahan County	9		1
+Q5875332	Jameh Mosque of Haftshuyeh	مسجد هفشوية	32.703556	51.787389	Iran	Isfahan County	9		1
+Q5888840	Jameh Mosque of Kaj	جامع كاج	32.539722	51.839028	Iran	Isfahan County	9		1
+Q3115099	Jameh Mosque of Nishapur	الجامع الكبير نيسابور	36.202001	58.796117	Iran	Nishapur County	9		1
+Q5713902	Jameh Mosque of Shafei	جامع شافعي	34.316917	47.067472	Iran	District 2	9		1
+Q65197167	Jameh Mosque of Tehran	جامع طهران	35.675194	51.424333	Iran	District 12	9		1
+Q5670122	Jameh Mosque of Urmia	جامع أرومية	37.550833	45.075833	Iran	Urmia	9		1
+Q6146372	Jami Mosque	المسجد الجامع في تورنتو	43.653200	-79.454500	Canada	Toronto	9		1
+Q6146435	Jamia Mosque	مسجد الجامع (خداباد)	26.586111	67.720556	Pakistan	Khudabad	9		1
+Q12497303	Jamik Sungai Jambu Mosque	مسجد سونغاي جامبو	-0.439308	100.514802	Indonesia	Sungai Jambu	9		1
+Q20984155	Jiangwan Mosque	مسجد جيانغ وان	31.311360	121.511200	People's Republic of China	Yangpu District	9		1
+Q55698960	Juma Mosque (Balaken)	مسجد الجمعة	41.724389	46.405778	Azerbaijan	Balakan District	9		1
+Q11273377	Juma Mosque of Nakhchivan	مسجد الجمعة	39.206085	45.406849	Azerbaijan		9		1
+Q17006923	Jumma Masjid of Kilakarai	مسجد الجمعة كيلاكاراي	9.231400	78.784400	India	Tamil Nadu	9		1
+Q19895557	Jusuf Efendi Mosque	جامع يوسف أفندي	42.156944	21.585000	North Macedonia	Lipkovo	9		1
+Q24938481	Kabuli Bagh Mosque with enclosure wall	مسجد كابولي باغ	29.396033	76.989366	India	Panipat district	9		1
+Q127786851	Kadı Bedreddin Mosque	مسجد القاضي بدر الدين	41.670147	26.565338	Turkey	Edirne	9		1
+Q3349179	Kakrail Mosque	مسجد كاكريل	23.736900	90.403500	Bangladesh	Dhaka	9		1
+Q3410156	Katabon Mosque	مسجد كاتابون	23.738389	90.391278	Bangladesh	Dhaka	9		1
+Q6381119	Kazimar Big Mosque	مسجد قاضي مار الكبير	9.912750	78.114200	India	Madurai	9	1200	1
+Q96678573	Kerch Mosque	Kerch Mosque	45.352500	36.446389		Kerch	9		1
+Q6395079	Kesik Minare	مئذنة كيسيك	36.882580	30.706060	Turkey	Muratpaşa	9		1
+Q19459653	Khanqah-e-Mu'alla	Khanqah-e-Mu'alla	34.091200	74.807800	India	Srinagar	9		1
+Q6401780	Khirki Masjid	مسجد خيركي	28.531347	77.219711	India	South Delhi district	9		1
+Q4066908	Khoja Gaukushan Ensemble	فرقة خوجة غاوكوشان	39.772562	64.416215	Uzbekistan	Bukhara	9		1
+Q15237892	Khoja Marjanli Mosque	مسجد خوجا مرجانلي	39.760000	46.751389	Azerbaijan	Shusha District	9		1
+Q19895635	Kodza Mehmet Beg Mosque	جامع خوجة محمد بك	42.223600	21.700300	North Macedonia	Tabanovce	9		1
+Q20536410	Kokand city mosque	مسجد كوكاند الجامع	40.532642	70.949230	Uzbekistan	Qoʻqon	9		1
+Q12865750	Kvirike mosque	مسجد كفيريكي (جورجيا)	41.766072	41.838367	Georgia		9		1
+Q3906386	Laal Pasha Mosque	مسجد لال باشا	36.644444	33.436111	Turkey	Mersin	9		1
+Q60775381	Lagos Central Mosque	المسجد المركزي (لاغوس)	6.457400	3.388200	Nigeria	Lagos	9		1
+Q12497328	Lima Kaum Mosque	مسجد ليما كاوم الكبير	-0.465606	100.568022	Indonesia	Limo Kaum	9		1
+Q4022506	Log pod Mangartom Mosque	مسجد لوغ بود مانغارتوم	46.404911	13.597914	Slovenia		9		1
+Q1971895	Lonban Mosque	مسجد لنبان	32.651161	51.652170	Iran	District 1	9		1
+Q21526534	Mahmut Bey Mosque	مسجد محمود بك	41.480531	33.688017	Turkey	Kastamonu	9		1
+Q6070291	Mahmut Pasha Mosque	مسجد محمود باشا (إمينونو)	41.011119	28.971331	Turkey	Eminönü	9		1
+Q12547115	Manjali Mosque	مسجد مانجالي	47.105836	51.900570	Kazakhstan	Atyrau	9	600	1
+Q3906652	Mansouri Great Mosque	المسجد المنصوري الكبير	34.434500	35.842500	Lebanon	Tripoli	9		1
+Q13094978	Masjid Agung Al-Falah	مسجد الفلاح الكبير	-1.594194	103.608500	Indonesia	Jambi	9		1
+Q4022275	Masjid Al-Abrar	مسجد الأبرار	1.280280	103.847000	Singapore	Outram	9		2
+Q12497267	Masjid Al-Firdaus	مسجد الفردوس	1.374856	103.716408	Singapore	Western Water Catchment	9		1
+Q6783328	Masjid Al-Huda	مسجد الهدى	1.323189	103.794711	Singapore	Bukit Timah	9		1
+Q6783331	Masjid Al-Iman	مسجد الإيمان	1.378116	103.772774	Singapore	Bukit Panjang	9	5000	1
+Q6783333	Masjid Bencoolen	مسجد الجنيد	1.299431	103.849790	Singapore	Rochor	9	1100	1
+Q4022366	Masjid Darul Makmur	مسجد دار المكمور	1.436815	103.834350	Singapore	Yishun	9		1
+Q1981796	Masjid Tanah	مسجد تانه	2.350000	102.116667	Malaysia	Malacca	9		1
+Q19595579	Masjid Yusof Ishak	مسجد يوسف إسحاق	1.426500	103.796300	Singapore	Woodlands	9	4500	1
+Q57083767	Masjid-i-Ala	المسجد العالي	10.422000	76.689000	India	Mandya district	9		2
+Q19337235	Medrese Mosque	جامع المدرسة	40.518496	22.200785	Greece	Veria Municipality	9		1
+Q5881580	Menareh Mosque	مسجد المنارة	37.551083	45.070444	Iran	Urmia	9		1
+Q14089145	Merzifonlu Kara Mustafa Paşa Mosque, Merzifon	مسجد قرة مصطفى باشا	40.872695	35.463889	Turkey	Amasya	9		1
+Q4119622	Mezquita de las Tornerías	مسجد المسلمين	39.858500	-4.022800	Spain	Toledo	9		1
+Q7385354	Mohamed Noah Foundation Mosque	مسجد مؤسسة محمد نوح	3.402164	101.780186	Malaysia	Bentong	9		1
+Q4287956	Mohammed Rahim Khan madrasa	مدرسة محمد رحيم خان	41.378481	60.359326	Uzbekistan	Khiva	9		1
+Q116763716	Mohammed V Mosque	مسجد محمد الخامس	35.781000	-5.819700	Morocco	Tangier	9		1
+Q16953559	Mosque Katip Sinan Qelebi	مسجد كاتب سنان جلبي	42.213861	20.741611	Kosovo	Prizren Municipality	9		1
+Q56284343	Mosque and Khanqah of Farag ibn Barquq	مجموعة السلطان الناصر فرج بن برقوق	30.049036	31.278881	Egypt	Cairo Governorate	9		1
+Q11776592	Mosque in Wilanów	مسجد فيلانوف	52.174400	21.078100	Poland	Warsaw	9		1
+Q12242769	Mosque of Al-Ghamama	مسجد الغمامة	24.465833	39.606945	Saudi Arabia	Medina Province	9		1
+Q16125703	Mosque of Atban Bin Malik	مسجد عتبان بن مالك	24.446267	39.615492	Saudi Arabia	Medina	9		1
+Q16125601	Mosque of Bani Haram	مسجد بني حرام	24.473139	39.597278	Saudi Arabia	Medina	9		1
+Q28045686	Mosque of El Bradia	مسجد البرادعية	36.805519	10.167643	Tunisia	Tunis	9		1
+Q28032585	Mosque of El Charbati	مسجد الشرباتي	36.791069	10.171280	Tunisia	Tunis	9		1
+Q28074196	Mosque of El Hafsia	مسجد الحفصية	36.798200	10.172000	Tunisia	Tunis	9		1
+Q28033672	Mosque of Petit Pacha	مسجد حمودة باشا الحسيني	36.797897	10.169368	Tunisia	Tunis	9		1
+Q31076325	Mosque of Qanibay al-Muhammadi	مسجد قاني باي المحمدي	30.030713	31.254090	Egypt	Cairo	9		1
+Q28055190	Mosque of Sidi El Ansari	مسجد سيدي الأنصاري	36.805466	10.162980	Tunisia	Tunis	9		1
+Q28083309	Mosque of Sidi Mansour	جامع سيدي منصور	36.790086	10.176666	Tunisia	Tunis	9		1
+Q550314	Mosque of the Turks	جامع الترك	33.878167	10.859222	Tunisia	Houmt Souk	9		1
+Q3324921	Mosquée de la Divinité	مسجد اللاهوت	14.715694	-17.490500	Senegal	Dakar	9		1
+Q85786488	Moulay Abdullah Mosque	مسجد مولاي عبد الله	34.056917	-4.994055	Morocco	Fez	9		1
+Q6931751	Mudhaffar Mosque	جامع المظفر	13.571672	44.010582	Yemen	Ta'izz	9		1
+Q12497310	Muhammadan Mosque	مسجد محمدان	-0.961486	100.364176	Indonesia	Pasa Gadang	9		1
+Q98293324	Nakore Mosque	مسجد ناكوري	10.060323	-2.510053	Ghana	Wa	9		1
+Q19840469	Nanning Mosque	مسجد نانينغ	22.817790	108.314180	People's Republic of China	Xingning District	9	100	1
+Q99429595	Nauan Hazrat Mosque	مسجد نوان حضرة	53.294100	69.383200	Kazakhstan	Kokshetau	9		1
+Q85846777	New Memon Masjid	مسجد ميمون الجديد	24.851378	67.000104	Pakistan	Karachi	9		1
+Q43634803	Old Mosque, Tarsus	مسجد طرسوس القديم	36.917778	34.897778	Turkey	Tarsus	9		1
+Q12242834	Omar ibn AlKhatab Mosque	مسجد عمر بن الخطاب	29.812027	39.867625	Saudi Arabia	Al-Jowf Province	9		1
+Q117012077	Ould Al Hamra Mosque	مسجد ولد الحمراء	33.601500	-7.618340	Morocco	Casablanca	9		1
+Q16414311	Ozan mosque, Ganja	مسجد أوزان	40.671667	46.348889	Azerbaijan	Ganja	9		1
+Q3595886	Palayam Juma Masjid	مسجد جھان نما	8.503592	76.950547	India	Kerala	9	2000	1
+Q13095009	Palopo Old Mosque	مسجد بالوبو القديم	-2.994113	120.195301	Indonesia	Palopo	9		1
+Q20536369	Pansod Mosque	مسجد بانصود	40.714100	72.058100	Uzbekistan	Shakhrihon District	9		1
+Q7142150	Pasir Gudang Jamek Mosque	مسجد باسير غودانغ	1.475420	103.903000	Malaysia	Pasir Gudang	9		1
+Q7144710	Pathar ki Masjid	مسجد باثار كي	25.611000	85.144000	India	Patna	9		1
+Q12497341	Patimburak Old Mosque	مسجد باتيمبورك القديم	-2.722880	132.427490	Indonesia	West Papua	9		1
+Q20984187	Pudong Mosque	مسجد بودونج	31.237860	121.528800	People's Republic of China	Pudong New Area	9	850	1
+Q3482143	Reykjavík Mosque	مسجد ريكيافيك	64.134167	-21.875000	Iceland	Reykjavík	9		1
+Q29052432	Safa Masjid	مسجد الصفا (غوا)	15.406316	74.000120	India	South Goa District	9		1
+Q21526905	Sancaklar mosque	مسجد سنجقلار	41.089000	28.601580	Turkey	Büyükçekmece	9		1
+Q15958576	Saraç Mosque	مسجد سراج	42.209500	20.747600	Kosovo	Prizren	9		1
+Q5663106	Sardar Mosque	مسجد سردار	37.549805	45.071722	Iran	Urmia	9		1
+Q15697211	Sarkhej Roza	سارخيج روزا	22.992136	72.504573	India	Ahmedabad district	9		1
+Q16331062	Sekbanbaşı Mosque	مسجد سكبانباشي (اسطنبول)	41.016528	28.955806	Turkey	Fatih	9		1
+Q5721611	Seyyed Mosque	مسجد السيد	32.664903	51.663744	Iran	District 1	9		1
+Q7461658	Shahi jamia masjid	مسجد شاهي جاميا	15.625556	77.272222	India	Andhra Pradesh	9		1
+Q17018618	Shahre Mubarak Grand Masjid	مسجد الشعر المبارك الكبير	11.235000	75.805000	India	Kerala	9		1
+Q7492898	Sheikh Ali al-Bakka Mosque	مسجد الشيخ علي البكاء	31.528420	35.103740	Palestine	Hebron	9		1
+Q24835507	Shenzhen Mosque	جامع شنزن	22.570620	114.064980	People's Republic of China	Futian District	9		1
+Q48791511	Shitta-Bey Mosque	مسجد شيتا بك	6.457639	3.386346	Nigeria	Lagos	9	200	2
+Q12069050	Sidi Arif Mosque	مسجد العارف بالله	26.548333	31.701389	Egypt	Sohag	9	1500	1
+Q6049801	Sokollu Mehmed Pasha III Mosque	جامع صقللي محمد باشا	41.022222	28.576111	Turkey	Büyükçekmece	9		1
+Q3115094	Strasbourg Mosque	مسجد ستراسبورغ	48.573100	7.737170	France	Strasbourg	9		1
+Q3408450	Sultan Abdul Aziz Shah Jamek Mosque	مسجد السلطان عبد العزيز شاه	3.090778	101.650444	Malaysia	Selangor	9		1
+Q3444514	Sultan Ibrahim Mosque	مسجد السلطان ابراهيم	3.328500	101.257750	Malaysia	Selangor	9		1
+Q90432220	Sunnah Mosque	مسجد السنة	34.013360	-6.833051	Morocco	Rabat	9		1
+Q21855663	Tallinn Mosque	المركز الإسلامي الإستوني	59.420191	24.799983	Estonia	Tallinn	9		1
+Q7680366	Taluksangay Mosque	مسجد تالوكسنغاي	6.950750	122.181430	Philippines	Taluksangay	9		1
+Q26258392	Tashkyopryu Mosque	مسجد تاشكوپريو	42.149690	24.741684	Bulgaria	Plovdiv	9		1
+Q3906401	Taynal Mosque	مسجد طينال	34.430900	35.837600	Lebanon	Tripoli	9		1
+Q1385950	Telfs Mosque	مسجد تلفس	47.305972	11.079722	Austria	Telfs	9		1
+Q7701411	Teqe Mosque	مسجد تيكي (جيروكاستر)	40.073889	20.138472	Albania	Gjirokastër District	9		1
+Q105229424	The Great Mosque of Asilah	المسجد الأعظم بأصيلة	35.465496	-6.036499	Morocco	Asilah	9		1
+Q92070974	The Great Mosque of Rabat	المسجد الأعظم بالرباط	34.025762	-6.833598	Morocco	Rabat	9		1
+Q12204316	Tirbana Mosque	مسجد تربانة	31.200820	29.887230	Egypt	Alexandria	9		1
+Q24914491	Turunçlu Mosque	مسجد تورونتشلو	35.175917	33.361028		North Nicosia	9		1
+Q7881659	Umm al-Naser Mosque	مسجد أم النصر	31.541528	34.536151	Palestine	Beit Hanoun	9		1
+Q7902722	Uthman Mosque	مسجد عثمان	45.779044	4.889257	France	Villeurbanne	9		1
+Q6048068	Uşak Grand Mosque	مسجد عشاق الكبير	38.679722	29.404722	Turkey	Uşak	9		1
+Q6022200	Vasat Atik Ali Pasha Mosque	مسجد واساط عتيق علي باشا	41.024969	28.941674	Turkey	Karagümrük	9		1
+Q17606819	Vientiane Jamia Mosque	مسجد فينتيان الجامع	17.964606	102.608822	Laos	Vientiane	9		1
+Q48085989	Xiaodongying Mosque	مسجد شياو دونغ ين	23.129489	113.269983	People's Republic of China	Yuexiu District	9		1
+Q3077032	Yahya Pasha Mosque	Yahya Pasha Mosque	42.007500	21.442100	North Macedonia	Skopje	9		1
+Q50607455	Yeni Mosque, Edessa	مسجد يني	40.798282	22.045795	Greece	Edessa Municipality	9		1
+Q15629847	Yeni Mosque, Komotini	مسجد يني (كوموتيني)	41.118892	25.404869	Greece	Komotini	9		1
+Q18515442	Çinili Mosque	مسجد تشينيلي	41.019900	29.029200	Turkey	Üsküdar	9		1
+Q8080194	İskender Pasha Mosque, Trabzon	مسجد إسكندر باشا	41.005001	39.732399	Turkey	Ortahisar	9		1
+Q12242830	Abdullah Ibn Abbas Mosque, Ta'if	مسجد عبد الله بن عباس بالطائف	21.270365	40.408467	Saudi Arabia	Mecca Province	8		1
+Q85739519	Abu Al-Hassan Al-Marini Mosque	مسجد أبو الحسن المريني	34.062000	-4.982278	Morocco	Fez	8		1
+Q4670433	Abu al-'Ila Mosque	مسجد السلطان أبو العلا	30.039400	31.229700	Egypt	Cairo Governorate	8		1
+Q112316942	Afzal Gunj Masjid	مسجد أفضل جنج	17.443811	78.472616	India	Telangana	8		1
+Q6856762	Agadir Mosque	مسجد أغادير	34.889330	-1.299900	Algeria	Tlemcen	8		1
+Q16207731	Aidrus Mosque	جامع العيدروس	12.772400	45.036400	Yemen	Aden Governorate	8		1
+Q91895465	Ain Al Khail Mosque	مسجد عين الخيل	34.065583	-4.976389	Morocco	Fez	8		1
+Q104862860	Akhund Mulla Shah's Mosque	مسجد آخوند ملا شاه	34.103587	74.817359	India	Srinagar district	8		1
+Q111633614	Al Aga Mosque	مسجد الآغا	42.028444	20.645611	Kosovo	Dragash	8		1
+Q3324850	Al Bey Mosque	مسجد الباي	35.676210	10.100450	Tunisia	Kairouan	8		1
+Q111795904	Al Hasan Mosque	جامع محمد بن يوسف الحسن	26.276200	50.599100	Bahrain		8		1
+Q12204288	Al Mardiyah Mosque	جامع المرادية	33.345451	44.384827	Iraq	Baghdad	8		1
+Q48816370	Al Raseef Mosque	مسجد الرصيف	34.062542	-4.973306	Morocco	Fez	8		1
+Q12204201	Al-Asha'ir Mosque	جامع الأشاعر	14.195192	43.316681	Yemen	Zabid	8		1
+Q12204203	Al-Ashrafiya Madrasa	المدرسة الأشرفية	13.569373	44.010899	Yemen	Ta'izz Governorate	8		1
+Q4702401	Al-Firdaws Madrasa	مدرسة الفردوس	36.186667	37.155417	Syria	Aleppo	8		1
+Q20410540	Al-Hadi Mosque	جامع الهادي	16.938892	43.765019	Yemen	Saada	8		1
+Q4702453	Al-Hamadiyya Mosque	مسجد الحمادية	31.697222	35.163333	Palestine	al-Khader	8		1
+Q3883744	Al-Manar Centre	مركز المنار في ويلز	51.487900	-3.175560	United Kingdom	Cardiff	8		1
+Q3386529	Al-Markaz Al-Islami Mosque	مسجد مركز الإسلام	-5.129989	119.426323	Indonesia	Makassar	8	50000	1
+Q28221700	Al-Morabito Mosque	مسجد المرابطين	37.889924	-4.778120	Spain	Córdoba	8		1
+Q29514035	Al-Nukhailah Mosque	مسجد النخيلة	32.226791	44.367054	Iraq	Babylon Governorate	8		1
+Q12204281	Al-Qaiqan Mosque	جامع القيقان	36.201020	37.152500	Syria	Aleppo	8		1
+Q117075309	Al-Qita Mosque	مسجد القطة	31.627861	-7.989694	Morocco	Marrakech	8		1
+Q12242734	Al-Rahmah Mosque	مسجد الرحمة	21.648611	39.100833	Saudi Arabia	Jeddah	8		1
+Q25463100	Al-Rahman Al-Rahim Mosque	مسجد الرحمن الرحيم	30.061144	31.283806	Egypt	Cairo	8		1
+Q309657	Al-Sadiq Mosque	مسجد الصادق	41.813200	-87.624800	United States	Illinois	8		1
+Q4703363	Al-Zahra Mosque	مسجد الزهراء	-33.932700	151.149000	Australia	New South Wales	8		1
+Q4735764	Alsancak Hocazade Mosque	مسجد السنجاك هوجازاده	38.434051	27.144615	Turkey	Konak	8		1
+Q12204213	Altun Bogha Mosque	جامع التونبوغا	36.196545	37.166666	Syria	Aleppo	8		1
+Q122887183	Amir Muzaffarkhan Mosque	مسجد أمير مظفر خان	39.801458	64.537087	Uzbekistan	Kagan District	8		1
+Q47543052	An-Nur Tongkang Mosque	مسجد النور تونغكانغ	22.461389	120.446611	Taiwan	Donggang Township	8	120	1
+Q2679555	Ar-Rahman Mosque	جامع الرحمن	36.216389	37.138333	Syria	Aleppo	8		1
+Q16125362	As-Sajadah Mosque	مسجد السجدة	24.478350	39.612369	Saudi Arabia	Medina	8		1
+Q22948960	Asrafia Jame Masjid	مسجد الأشرفية (بنغلاديش)	23.622300	90.503500	Bangladesh		8		1
+Q15193023	Atiq Mosque, Awjila	المسجد العتيق، أوجلة	29.127464	21.291016	Libya	Awjila	8		1
+Q106644599	Ats-Tsauroh Great Mosque of Serang	المسجد الكبير أتس ثوروه	-6.116800	106.157000	Indonesia	Serang	8		1
+Q4818120	Attaqwa Mosque	مسجد التقوى	18.792033	99.007045	Thailand	Chiang Mai	8		1
+Q127634774	Ayşekadın Mosque	مسجد عائشة الدين	41.671318	26.563597	Turkey	Edirne Province	8		1
+Q12242689	Azam Mosque of Qom	مسجد الأعظم	34.641944	50.878056	Iran	Qom County	8		1
+Q18542086	Azizyie Mosque	مسجد العزيزية	45.181508	28.806684	Romania	Tulcea	8		1
+Q549747	Baitul Huda Mosque	مسجد بيت الهدى	-33.725800	150.843000	Australia	New South Wales	8		1
+Q12497256	Baitul Makmur Meulaboh Grand Mosque	مسجد بيت المكمور الكبير	4.158785	96.124813	Indonesia	Aceh	8	7000	1
+Q15057386	Baitun Nasr Mosque	مسجد بيت النصر	59.939645	10.898533	Norway	Oslo Municipality	8	2250	1
+Q110104797	Baku mosque	مسجد باكو	46.341600	48.043300	Russia	Astrakhan	8		1
+Q18435045	Balai Gadang Mungo Grand Mosque	مسجد بالاي غادانغ مونغو	-0.233489	100.699214	Indonesia	Mungo	8		1
+Q6127920	Bandar Baru UDA Jamek Mosque	مسجد بندر بارو اودا	1.498810	103.717000	Malaysia	Johor Bahru	8		1
+Q127634814	Baruthane Mosque	مسجد إسماعيل آغا	41.683819	26.558815	Turkey	Edirne	8		1
+Q16170412	Bawan Tua Mosque	مسجد باوان تاو	-0.201080	100.017493	Indonesia	Bawan	8		1
+Q60486034	Bayrakli Mosque, Larissa	مسجد بيركلي (لاريسا)	39.640111	22.416889	Greece	Larissa	8		1
+Q814645	Beida Mosque	مسجد بيدا	35.095039	112.936489	People's Republic of China	Qinyang	8		1
+Q6845681	Beylerbeyi Mosque	جامع بكلربك	41.045169	29.045733	Turkey	Istanbul	8		1
+Q112892399	Bhodesar Mosque	مسجد بوديسار	24.399100	70.730900	Pakistan	Nagarparkar Tehsil	8		1
+Q4142281	Blue Mosque, Qazan	Blue Mosque, Qazan	55.777250	49.112694	Russia	Tatarstan	8		1
+Q105708736	Bobo Dioulasso Grand Mosque	المسجد الكبير في بوبو ديولاسو	11.177800	-4.295900	Burkina Faso	Bobo-Dioulasso	8		1
+Q3658918	Bolğar Mosque, Qazan	مسجد البلغار	55.835042	49.119778	Russia	Kazan	8		1
+Q12274010	Bulgar Mosque	مسجد بولغار	56.112000	47.244300	Russia	Cheboksary	8		1
+Q92061407	Buraima Mosque	مسجد بريمة	31.616417	-7.982694	Morocco	Marrakech	8		1
+Q20576490	Buzovna Juma Mosque	جامع بوزوفنا	40.517200	50.113400	Azerbaijan	Khazar	8		1
+Q14628838	Central Mahallu Jama'ath	مركز جماعة محل	9.989722	76.583333	India	Ernakulam district	8		1
+Q21501418	Central Mosque of Melilla	مسجد مليلية	35.295867	-2.945003	Spain	Melilla	8		1
+Q5090642	Chempittapally Mosque	مسجد شمبتابالي	9.948900	76.259500	India	Ernakulam district	8		1
+Q130350127	Chobankol mosque	مسجد تشوبانكول	41.538058	46.700855	Azerbaijan	Zaqatala District	8		1
+Q776883	Crane Mosque	مسجد كرين	32.391887	119.428098	People's Republic of China	Guangling District	8		1
+Q782627	DITIB-Merkez-Moschee	مسجد دويسبورغ	51.509400	6.753890	Germany	Marxloh	8	1200	1
+Q3537713	Dalian Mosque	مسجد داليان	38.916139	121.612833	People's Republic of China	Dalian	8		1
+Q5222105	Darasbari Mosque	مسجد درسباري	24.832300	88.136400	Bangladesh	Chapai Nawabganj	8		1
+Q727250	Darul Barakaat Mosque	مسجد دار البركات	52.476700	-1.865140	United Kingdom	Birmingham	8		1
+Q5225772	Darul Ehsan Mosque	مسجد دار الإحسان	3.080278	101.587219	Malaysia	Selangor	8		1
+Q6532129	Dash Aghlian Mosque	مسجد داش آغليان	38.555042	44.964322	Iran	Khoy County	8		1
+Q86074254	Daşoguz Mosque	مسجد داشوغوز	41.840278	59.910833	Turkmenistan	Daşoguz	8		1
+Q66022902	Didachara mosque	مسجد ديداشارا	41.687500	42.388056	Georgia		8		1
+Q5891079	Do Menareh Mosque	مسجد دومناره	36.236750	46.269472	Iran	Saqqez County	8		1
+Q42432905	Dondoli Mosque	مسجد دوندولي	10.068993	-2.495800	Ghana	Upper West Region	8		1
+Q28087455	El Ichbili Mosque	مسجد الإشبيلي	36.796444	10.173000	Tunisia	Tunis	8		1
+Q27664174	El Rahman Mosque	مسجد الرحمان	36.607500	2.187778	Algeria	Cherchell	8		2
+Q97947288	Ermenek Great Mosque	الجامع الكبير (إرمينيك)	36.641361	32.890278	Turkey	Ermenek	8		1
+Q6104508	Erzurum Mosque	المسجد الكبير (أرضروم)	39.906000	41.277600	Turkey	Erzurum	8		1
+Q1368513	Essalam Mosque	مسجد السلام	51.898611	4.513611	Netherlands	Rotterdam	8		1
+Q5961462	Farahabad Mosque	مسجد فرح أباد	36.791694	53.109667	Iran	Sari County	8		1
+Q11143640	Fayuan Mosque	مسجد فا يوان	39.952000	116.380222	People's Republic of China	Xicheng District	8	300	1
+Q106677212	Floating Mosque of Palu	المسجد العائم في بالو	-0.884028	119.853861	Indonesia	Palu	8		1
+Q5511006	Fuzhou Mosque	مسجد فوزهو	26.082590	119.295773	People's Republic of China	Gulou District	8	100	1
+Q6025368	Galip Paşa Mosque	مسجد غالب باشا	40.965972	29.069583	Turkey	Kadıköy	8		1
+Q25576557	Gazi Ali Beg Mosque	مسجد غازي علي بك	42.820858	20.963886		Vushtrri Municipality	8		1
+Q83691712	Gazi Hassan Pasha Mosque	مسجد حسن باشا جزايرلي (لوجيا)	36.894583	27.290889	Greece	Kos Municipality	8		1
+Q19583363	Glasgow Al-Furqan Mosque	مسجد الفرقان	55.871460	-4.271890	United Kingdom	Glasgow City	8	500	1
+Q7737392	Gothenburg Mosque	مسجد غوتنبرغ	57.714817	11.944150	Sweden	Gothenburg Municipality	8		1
+Q48843322	Grand Mosque of Marash	مسجد مرعش الكبير	37.584722	36.926667	Turkey	Kahramanmaraş	8		1
+Q6565175	Grand Musalla of Tehran	مصلى طهران الكبير	35.734861	51.425389	Iran	District 7	8		1
+Q4318635	Great Mosque (Nizhny Novgorod)	مسجد نيجني نوفقورود	56.323250	44.037667	Russia	Nizhny Novgorod	8		1
+Q20410224	Great Mosque of Amadiya	جامع العمادية الكبير	37.093889	43.488333	Iraq	Duhok Governorate	8		1
+Q66019966	Great Mosque of Béjaïa	الجامع الأعظم	36.751111	5.064167	Algeria	Béjaïa	8		1
+Q98091595	Great Mosque of Malatya	مسجد ملاطية الكبير	38.420500	38.366800	Turkey	Battalgazi district	8		1
+Q3114982	Great Mosque of Nedroma	المسجد الكبير لمدينة ندرومة	35.008100	-1.746910	Algeria	Nedroma	8		1
+Q3115100	Great Mosque of Niono	مسجد نيونو الكبير	14.250722	-5.999917	Mali	Niono	8		1
+Q24936264	Great Mosque, Budaun	المسجد الجامع (شمسي)	28.038700	79.121900	India	Budaun	8	23500	1
+Q20425164	Great mosque Ajlun	مسجد عجلون الكبير	32.332202	35.751142	Jordan	Ajloun	8		1
+Q5878248	Haj Agha Ali Mosque	مسجد الحاج أغا علي	30.292750	57.078472	Iran	Kerman	8		1
+Q130265232	Haji Badal Mosque	مسجد حاجي بادال	40.755608	48.390439	Azerbaijan	Ismayilli District	8		1
+Q5842064	Hajj Safar Ali Mosque	مسجد الحاج صفر علي	38.083361	46.294336	Iran	Tabriz	8		1
+Q3397455	Handan Agha Mosque	مسجد هاندان آغا	41.038216	28.951102	Turkey	Istanbul	8		1
+Q48936695	Hangzhou Mosque	جامع خانجو الجديد	30.277417	120.217806	People's Republic of China	Hangzhou	8		1
+Q108570135	Hanifa Mosque	مسجد حنيفة	-17.856417	177.360500	Fiji	Nadroga-Navosa	8		1
+Q16676207	Hasanmurod Qushbegi mosque	Hasanmurod Qushbegi mosque	41.378889	60.359167	Uzbekistan	Khiva	8		1
+Q110128473	Hassan Bey Mosque	مسجد الباي	36.367230	6.611760	Algeria	Constantine	8		1
+Q48769540	Hassanal Bolkiah Mosque	مسجد حسن البلقية	4.806444	114.662111	Brunei	Mukim Pekan Tutong	8		1
+Q20422554	Hulhumalé Mosque	مسجد هولهوماليه	4.218056	73.543889	Maldives	Malé	8		1
+Q18540382	Hunkiar mosque in Constanța	مسجد خنكار	44.175603	28.655026	Romania	Constanța County	8		1
+Q20984149	Huxi Mosque	مسجد خوشي	31.242694	121.434639	People's Republic of China	Putuo District	8	100	1
+Q6916426	Ibn Abbas Mosque	مسجد ابن عباس (موريتانيا)	18.084167	-15.978889	Mauritania	Nouakchott	8		1
+Q5984228	Ibn Marwan Mosque	مسجد علي بن مروان	31.504164	34.469014	Palestine	Tuffah	8		1
+Q5989794	Ibrahim Pasha Baban	جامع السليمانية الكبير	35.558000	45.440500	Iraq	Sulaymaniyah	8		1
+Q104353386	Ierapetra mosque	مسجد إيرابترا	35.005563	25.735771	Greece	Ierapetra Municipality	8		1
+Q13094992	Ikhsaniyyah Mosque	مسجد الإحسانية	-1.585247	103.602402	Indonesia	Jambi	8		1
+Q6401337	Imad al-Dawla Mosque	مسجد عماد الدولة	34.317472	47.070056	Iran	District 2	8		1
+Q76625117	Imam Abu Hanifa Grand Mosque	Imam Abu Hanifa Grand Mosque	38.595667	68.763083	Tajikistan	Dushanbe	8		1
+Q28714053	Imam Hasan al-Askari Mosque	مسجد الإمام الحسن العسكري	34.645427	50.883480	Iran	Qom	8		1
+Q24906728	Jama Masjid, Bhilai	مسجد جامع ، بهيلاي	21.201417	81.350056	India	Chhattisgarh	8		1
+Q5895795	Jameh Mosque of Aradan	جامع آرادان	35.251528	52.495889	Iran	Aradan County	8		1
+Q5878602	Jameh Mosque of Ardakan	جامع أردكان	32.319167	54.019444	Iran	Yazd Province	8		1
+Q5943118	Jameh Mosque of Arsanjan	جامع أرسنجان	29.914167	53.307083	Iran	Fars Province	8		1
+Q6127882	Jameh Mosque of Damavand	جامع دماوند	35.716944	52.069722	Iran	Damavand County	8		1
+Q5703913	Jameh Mosque of Damghan	جامع دامغان	36.166667	54.351111	Iran	Damghan County	8		1
+Q28054257	Jameh Mosque of Fahraj	جامع فهرج	31.764167	54.581528	Iran	Yazd County	8		1
+Q5943761	Jameh Mosque of Farumad	جامع فرومد	36.513056	56.750278	Iran	Meyami County	8		1
+Q5682723	Jameh Mosque of Germi	جامع غرمي	39.023722	48.078194	Iran	Germi	8		1
+Q5671592	Jameh Mosque of Gorgan	جامع جرجان	36.842222	54.430556	Iran	Gorgan County	8		1
+Q5891874	Jameh Mosque of Jahrom	جامع جهرم	28.503333	53.552778	Iran	Jahrom County	8		1
+Q5694640	Jameh Mosque of Marand	جامع مرند	38.431167	45.775528	Iran	Marand	8		1
+Q5880651	Jameh Mosque of Meymeh	جامع ميمة	33.443820	51.166295	Iran	Meymeh	8		1
+Q22001264	Jameh Mosque of Qom	جامع قم	34.643028	50.894528	Iran	Qom County	8		1
+Q5712327	Jameh Mosque of Shushtar	جامع تستر	32.041572	48.847250	Iran	Khuzestan Province	8		1
+Q38069209	Jami Kampung Baru Inpak Mosque	مسجد جامع كامبونغ بارو إنباك	-6.136573	106.802767	Indonesia	Jakarta	8		1
+Q16162803	Jami Mosque of Datu Abulung	مسجد الشيخ عبد الحميد أبولونغ	-3.411600	114.845200	Indonesia	South Kalimantan	8		2
+Q24949958	Jami Mosque, Khambhat	مسجد الجامع (خمبهات)	22.310281	72.618017	India	Khambhat Taluka	8		1
+Q10895704	Jinjue Mosque	مسجد جينغجيوه	32.026240	118.777520	People's Republic of China	Qinhuai District	8		1
+Q15229840	Julfalar Mosque	مسجد جولفالار	39.758372	46.754264	Azerbaijan	Shusha	8		1
+Q16415181	Juma Mosque	مسجد الجمة	41.363206	48.512145	Azerbaijan	Guba	8		1
+Q56397589	Kaloutsiani Mosque	مسجد كالوتسياني	39.660735	20.854588	Greece	Ioannina Municipality	8		1
+Q6373493	Kartalab Khan Mosque	مسجد كارطلب خان	23.717140	90.398580	Bangladesh	Dhaka	8		1
+Q22680377	Khair-ul-Manzil	خير المنازل	28.607500	77.239444	India	New Delhi district	8		1
+Q125522857	Khanegah Mosque (Quba)	مسجد خانقاه	41.219722	48.546389	Azerbaijan	Guba District	8		1
+Q5940088	Khanum Mosque	مسجد خانم	36.669028	48.478056	Iran	Zanjan Province	8		1
+Q6402212	Khonakhan Mosque	مسجد خوناخان	40.477000	71.725528	Uzbekistan	Margilan	8		1
+Q6419683	Klang Royal Town Mosque	مسجد كلاغ الملكي	3.047750	101.445778	Malaysia	Klang	8	4000	1
+Q15238733	Kocharli Mosque	مسجد كوشارلي	39.765029	46.747351	Azerbaijan	Shusha District	8		1
+Q28822665	Kok Gumbaz mosque in Shahrisabz	مسجد القبة الزرقاء	39.049831	66.827314	Uzbekistan	Shahrisabz	8		1
+Q16869231	Kolam Ayer Mosque	مسجد نونغ شيك	1.468611	103.736361	Malaysia	Johor Bahru	8		1
+Q12497326	Koto Baru Grand Mosque	مسجد كوتو بارو الكبير	-1.481221	101.059652	Indonesia	Koto Baru	8		1
+Q15410524	Kryepazari Mosque	مسجد كرييبازاري	41.930528	19.209167	Montenegro	Ulcinj	8		1
+Q12075058	Kyiv Islamic Cultural Center	المركز الثقافي الإسلامي في كييف	50.460556	30.455556	Ukraine	Kyiv	8		1
+Q6480041	Lal Darwaza Masjid, Jaunpur	مسجد لال دروازه	25.752500	82.690278	India	Jaunpur district	8		1
+Q105734918	Lalla Al-Shahba Mosque	مسجد لالة الشهباء	34.037011	-6.821815	Morocco	Salé	8		1
+Q96386830	Lalla Jemaa El-Zehar Mosque	مسجد لالة جامع الزهر	34.055194	-4.991417	Morocco	Fez	8		1
+Q6481857	Lamido Grand Mosque	مسجد لاميدو الكبير	7.320933	13.585453	Cameroon	Ngaoundéré	8		1
+Q12825796	Langarota Mosque	مسجد لانغاروتا	38.681677	66.758113	Uzbekistan	Kamashi District	8		1
+Q19840328	Laohua Mosque	مسجد لاوهوا	35.592080	103.202740	People's Republic of China	Linxia City	8		1
+Q6511449	Lebuh Aceh Mosque	مسجد ليبوه اتشيه	5.414472	100.336194	Malaysia	George Town	8		1
+Q27159529	Lembet Mosque	مسجد ليمبيت	40.660556	22.935833	Greece	Pavlos Melas Municipality	8		1
+Q13094999	Luar Batang Mosque	مسجد لوار بنتانغ	-6.123800	106.806460	Indonesia	Jakarta	8		1
+Q6699875	Luhansk Cathedral Mosque	مسجد كاتدرائية لوهانسك	48.076111	39.521667	Ukraine	Luhansk	8	500	1
+Q16894470	Mahkamah Mosque	مسجد المحكمة في غزة	31.501900	34.469700	Palestine	Gaza City	8		1
+Q26256844	Mahmood Mosque	مسجد محمود (مالمو)	55.566333	13.082306	Sweden	Malmö Municipality	8		1
+Q6745968	Mampuram Mosque	مسجد مامبورام	11.041667	76.079444	India	Malappuram district	8		1
+Q12242783	Mansourah Mosque	مسجد المنصورة	34.870920	-1.338900	Algeria	Mansourah	8		1
+Q6772804	Marree Mosque	مسجد ماري	-29.651346	138.063082	Australia	South Australia	8		1
+Q46850596	Mary, Mother of Jesus Mosque	مسجد مريم أم عيسى	24.449917	54.385806	United Arab Emirates	Abu Dhabi	8		1
+Q4262083	Masjid Al-Abdul Razak	مسجد العبد الرزاق	1.323344	103.907296	Singapore	Kembangan	8		1
+Q3719915	Masjid Al-Amin	مسجد الأمين	1.275500	103.819200	Singapore	Maritime Square (subzone)	8		1
+Q4262158	Masjid Al-Istighfar	مسجد الاستغفار	1.371130	103.964000	Singapore	Pasir Ris	8	3800	1
+Q4261602	Masjid An-Nahdhah	مسجد النهضة	1.353510	103.851000	Singapore	Bishan East	8	4000	1
+Q6783344	Masjid En-Naeem	مسجد النعيم	1.361060	103.892000	Singapore	Hougang	8		1
+Q6783349	Masjid Jalan Paloh, Ipoh	مسجد شارع بالوه	4.589945	101.077028	Malaysia	Ipoh	8		1
+Q12904639	Masjid Jamek Larkin	مسجد تون حسين أون	1.503917	103.740833	Malaysia	Larkin	8		1
+Q3720047	Masjid Taha	مسجد طه (سنغافورة)	1.313700	103.898000	Singapore	Geylang	8		1
+Q6783343	Masjid Temenggong Daeng Ibrahim	مسجد ديراجا تيلوك بلانغه	1.266352	103.824298	Singapore	Maritime Square (subzone)	8	1500	1
+Q28716432	Mausoleum of Umar Suhrawardi	جامع الشيخ عمر السهروردي	33.350555	44.401944	Iraq	Baghdad	8		1
+Q5870877	Mesri Mosque	مسجد مصرية	32.673889	51.691528	Iran	District 3	8		1
+Q127787113	Mezit Bey Mosque	مسجد مزيت بك	41.664070	26.563171	Turkey	Edirne	8		1
+Q6875570	Mishkal Mosque	مسجد مشكال	11.247692	75.786778	India	Kerala	8		1
+Q85786042	Mohammed Al Ameen Mosque	جامع محمد الأمين عمان	23.578532	58.414223	Oman	Bawshar	8		1
+Q6916425	Mosque Marocaine	مسجد المغرب	18.077222	-15.981389	Mauritania	Nouakchott	8		1
+Q28056478	Mosque of Abi Mohamed El Morjani	جامع أبي محمد المرجاني	36.805816	10.167804	Tunisia	Tunis	8		1
+Q18020493	Mosque of Al-Fadeekh	مسجد الفضيخ	24.445989	39.637667	Saudi Arabia	Medina	8		1
+Q28038986	Mosque of El Ahmadi	الجامع الأحمدي	36.809523	10.172284	Tunisia	Tunis	8		1
+Q28008616	Mosque of El Borj	جامع البرج	36.812318	10.167040	Tunisia	Tunis	8		1
+Q28000308	Mosque of El Habibi	المسجد الحبيبي	36.798889	10.173056	Tunisia	Tunis	8		1
+Q5640055	Mosque of El Hajjamine	جامع الحجامين	36.791121	10.172299	Tunisia	Tunis	8		1
+Q28090888	Mosque of El Hentati	جامع الهنتاتي	36.796454	10.169884	Tunisia	Tunis	8		1
+Q28371920	Mosque of El Kayal	مسجد الكيال	36.805637	10.172127	Tunisia	Tunis	8		1
+Q28097304	Mosque of El Mehras	جامع المهراس	36.799352	10.174988	Tunisia	Tunis	8		1
+Q27987882	Mosque of Etarraz	مسجد الطراز	36.798876	10.169847	Tunisia	Tunis	8		1
+Q28017310	Mosque of Hammam El Rmimi	مسجد حمام الرميمي	36.807729	10.170231	Tunisia	Tunis	8		1
+Q12204368	Mosque of Morgan	جامع مرجان	33.339000	44.393500	Iraq	Baghdad	8		1
+Q26256577	Mosque of Rijeka	مسجد رييكا	45.345880	14.397430	Croatia	Rijeka	8		1
+Q27965817	Mosque of Sabkha	جامع السبخة	36.791057	10.179399	Tunisia	Tunis	8		1
+Q28035880	Mosque of Saïda Adjoula	مسجد السيدة عجولة	36.799269	10.169953	Tunisia	Tunis	8		1
+Q28537569	Mosque of Sidi Bellagh	مسجد سيدي البلاغ	36.807535	10.167221	Tunisia	Tunis	8		1
+Q28105375	Mosque of Sidi Bou Hadid	مسجد سيدي بوحديد	36.798990	10.166628	Tunisia	Tunis	8		1
+Q28033680	Mosque of Sidi El Baghdadi	مسجد سيدي البغدادي	36.794207	10.167643	Tunisia	Tunis	8		1
+Q28472754	Mosque of Sidi Gouicem	مسجد سيدي قويسم	36.809486	10.170876	Tunisia	Tunis	8		1
+Q108554947	Mosque of Sultan Ibrahim Han, Rethymno	مسجد إبراهيم خان	35.372355	24.471193	Greece	Rethymno Municipality	8		1
+Q7672979	Mosque of Tabbanine	جامع التبانين	36.806278	10.163250	Tunisia	Tunis	8		1
+Q25454207	Mosque of Ulmas al-Hajib	مسجد ألماس الحاجب	30.035278	31.254722	Egypt	Cairo	8		1
+Q6916453	Mosque of the Hair of the Prophet	مسجد شعر النبي	31.613600	65.710300	Afghanistan	Kandahar	8		1
+Q12204301	Mosque of the Prophet Shith	جامع النبي شيت	36.334680	43.135398	Iraq	Mosul	8		1
+Q12242812	Mosque-Sabil of Sulayman Agha al-Silahdar	مسجد وسبيل سليمان أغا السلحدار	30.052445	31.261878	Egypt	Cairo	8		1
+Q1425550	Mubarak Mosque	مسجد مبارك	31.818303	75.377011	India	Qadian	8		1
+Q105085585	Muhammad Bin Abdullah Mosque	مسجد محمد بن عبد الله	26.762000	82.002000	India		8		1
+Q14917385	Muhammad Cheng Hoo Mosque	مسجد شينغ هو	-7.251944	112.746667	Indonesia	Surabaya	8		1
+Q5870936	Muhammad Jafar Abadei Mosque	مسجد الحاج محمد جعفر أباد أي	32.666111	51.675833	Iran	Isfahan	8		1
+Q6933101	Muhyuddin Andavar Mosque	مسجد سيد محي الدين	11.087033	79.449888	India	Thanjavur district	8	500	1
+Q17011687	Muradiye Mosque	مسجد مرادية	38.609861	27.429000	Turkey	Şehzadeler district	8		1
+Q3324875	Murat Pasha Mosque	مسجد مراد باشا (سكوبيه)	42.000806	21.437389	North Macedonia	Čair Municipality	8		1
+Q13059380	Musa Khan Mosque	مسجد موسى خان	23.726800	90.400700	Bangladesh	Dhaka	8		1
+Q105227371	N'Djamena Grand Mosque	مسجد إنجامينا الكبير	12.110417	15.050833	Chad	N'Djamena	8		1
+Q6958836	Nagina Masjid, Champaner	مسجد ناجينا	22.485900	73.537100	India	Halol Taluka	8		1
+Q3595346	Nagore Dargah	ناجور دارجا	10.818000	79.858000	India	Nagapattinam district	8		1
+Q19852020	Nandouya Mosque	مسجد ناندويا	39.926752	116.426089	People's Republic of China	Dongsi Subdistrict	8	200	1
+Q10594637	Nasir Mosque	مسجد ناصر	57.676600	11.914200	Sweden	Gothenburg Municipality	8		1
+Q15261077	Nasrullah Mosque	جامع نصر الله	41.377222	33.775278	Turkey	Kastamonu	8		1
+Q28221851	Neevin Mosque	مسجد نيفين	31.577394	74.315014	Pakistan	Lahore	8		1
+Q3324873	Noor-e-Islam Mosque	مسجد نور الإسلام (فرنسا)	-20.879200	55.452500	France	Saint-Denis	8		1
+Q12497315	Nurul Huda Mosque	مسجد نور الهدى	-0.668504	100.762293	Indonesia	Durian I	8		1
+Q19746209	Nurul Iman Mosque of Koto Gadang	مسجد نور الإيمان كوتو جادانج	-0.318243	100.357367	Indonesia	Koto Gadang	8		1
+Q7070309	Nurul Islam Mosque	مسجد نور الإسلام	-33.921974	18.413306	South Africa	City of Cape Town	8		2
+Q7084560	Old Mosque, Mersin	مسجد مرسين القديم	36.798377	34.630218	Turkey	Mersin	8		1
+Q108714626	Omar bin Al-Khattab Mosque	مسجد عمر بن الخطاب (كوراساو)	12.115500	-68.949056	Curaçao	Willemstad	8		1
+Q6038154	Orhan Gazi Mosque	مسجد أورهان غازي	40.183889	29.064167	Turkey	Bursa	8		1
+Q19336222	Orta Mosque, Veroia	مسجد أورتا	40.521260	22.200965	Greece	Veria Municipality	8		1
+Q26258395	Osmaniye Mosque	مسجد عثمانية	38.372827	26.136119	Greece	Chios Municipality	8		1
+Q104830297	Pancha Kashmiri Takiya Masjid	مسجد بانشا كشميري تكية	27.708700	85.315000	Nepal	Kathmandu	8		1
+Q111632444	Parthenon mosque	مسجد البارثينون	37.971510	23.726630	Greece	Athens Municipality	8		1
+Q12204202	Pasha Mosque, Mosul	جامع الباشا	36.343278	43.136056	Iraq	Mosul	8		1
+Q7385137	Perlis State Mosque	مسجد برليس الحكومي	6.430030	100.270000	Malaysia	Arau	8		1
+Q7170875	Perth Mosque	مسجد بيرث	-31.943654	115.862578	Australia	City of Vincent	8		1
+Q24916011	Piri Mehmed Pasha Mosque	مسجد بيري محمد باشا	41.073450	28.245650	Turkey	Silivri	8		1
+Q27868695	Pirinaz Mosque	مسجد بيريناز	42.665726	21.172904	Kosovo	Pristina	8		1
+Q12241698	Qanibay Al Ramah Mosque	مسجد قاني باي الرماح	30.032200	31.257900	Egypt	Cairo Governorate	8		1
+Q22949263	Qasim Ali Khan Mosque	مسجد قاسم علي خان	34.009381	71.571180	Pakistan	Peshawar	8		1
+Q19895556	Qila-i-Kuhna Mosque	مسجد قلعة كهنه	28.610000	77.245000	India	Central Delhi district	8		1
+Q19840614	Qufu Mosque	مسجد تشيوفو	35.596200	116.983000	People's Republic of China	Qufu	8		1
+Q19895569	Qutub-e-Alam's Mosque	مسجد قطب العالم	22.956600	72.613600	India	Ahmedabad district	8		1
+Q31298740	Qızıl Hacılı mosque	مسجد غيزيلهاجيلي	40.666320	46.327566	Azerbaijan	Ganja	8		1
+Q7285384	Raja Alang Mosque	مسجد راجا الانغ	2.874049	101.870560	Malaysia	Selangor	8		1
+Q18399907	Red Mosque	المسجد الأحمر	56.478611	84.945278	Russia	Tomsk	8		1
+Q7396100	Sabilal Muhtadin Grand Mosque	مسجد سبيل المهتدين الكبير	-3.319010	114.591250	Indonesia	Antasan Besar	8	15000	1
+Q12242808	Sadat Quraish Mosque	مسجد سادات قريش	30.418394	31.563450	Egypt	Belbis	8		1
+Q25453737	Safir Mosque	مسجد سفير	36.783382	3.058031	Algeria	Casbah of Algiers	8		1
+Q3324882	Saheb Ettabaâ Mosque	جامع صاحب الطابع	36.807778	10.166667	Tunisia	Tunis	8		1
+Q7399970	Saidina Uthman Bin Affan Mosque	مسجد سيدنا عثمان بن عفان	3.091111	101.718055	Malaysia	Kuala Lumpur	8		1
+Q108864020	Saigon Central Mosque	المسجد المركزي في سايغون	10.776222	106.704278	Vietnam	Ho Chi Minh City	8		1
+Q50844233	Sakhi Shrine	ضريح سخي	34.520000	69.146667	Afghanistan	Kabul	8		1
+Q12846199	Sakina khanim Mosque	مسجد سكينة خانم	41.361111	48.511667	Azerbaijan	Guba	8		1
+Q12497292	Samarinda Islamic Center Mosque	مسجد مركز الاسلام	-0.502528	117.119944	Indonesia	Samarinda	8		1
+Q5865349	Sarutaqi Mosque	مسجد سارو تقي	32.653028	51.680056	Iran	District 3	8		1
+Q6916429	Saudi Mosque	جامع المدينة المنورة	18.090417	-15.978217	Mauritania	Nouakchott	8		1
+Q16735659	Selvili Mosque Komotini	مسجد سلفيلي	41.121700	25.399500	Greece	Komotini	8		1
+Q16886939	Senai Airport Mosque	مسجد مطار سيناي	1.635611	103.661611	Malaysia	Senai	8		1
+Q60673825	Shah Abbas Mosque (Keshla)	مسجد شاه عباس (كيشلا)	40.397500	49.894722	Azerbaijan	Nizami raion	8		1
+Q16414477	Shahbulag Mosque	مسجد شاهبولاغ	40.069556	46.905056	Azerbaijan	Aghdam	8		1
+Q30595011	Shahi Eid Gah Mosque	مسجد العيد شاه عيد غاه	30.210794	71.478939	Pakistan	Multan	8		1
+Q20424991	Sheikh Khalifa Bin Zayed Al Nahyan Mosque	مسجد الشيخ خليفة بن زايد آل نهيان	24.226000	55.747000	United Arab Emirates	Al Ain	8		1
+Q130265470	Sheikh Mohammad mosque	مسجد الشيخ محمد	40.756124	48.389893	Azerbaijan	Basqal	8		1
+Q55888134	Sheikh Zayed Mosque, Fujairah	مسجد الشيخ زايد في الفجيرة	25.126082	56.326882	United Arab Emirates	Emirate of Fujairah	8		1
+Q7508203	Siddiqa Fatima Zahra Mosque	مسجد فاطمة الزهراء	29.231694	47.896472	Kuwait	Kuwait	8		1
+Q12204338	Sidi Shibl al-Aswad Mosque	مسجد سيدي شبل الأسود	30.594542	30.900741	Egypt	Monufia Governorate	8		1
+Q31185949	Sinan Beg Boljanić Mosque	Sinan Beg Boljanić Mosque	43.556945	19.073333	Bosnia and Herzegovina	Čajniče	8		1
+Q12204334	Sinan Pasha Mosque	جامع سنان باشا	30.062160	31.229448	Egypt	Cairo Governorate	8		1
+Q5701433	Soltani Mosque	مسجد الإمام	35.566389	53.400833	Iran	Semnan County	8		1
+Q7630742	Subang Airport Mosque	مسجد مطار سوبانغ	3.119889	101.564417	Malaysia	Selangor	8		1
+Q6743467	Sultan Al-Ghuri Complex	مجموعة السلطان الأشرف الغوري	30.046000	31.259900	Egypt	Cairo Governorate	8		1
+Q6055477	Sultan Bayezid II Complex	مجمع السلطان بايزيد الثاني الصحي	41.685861	26.544106	Turkey	Edirne Province	8		1
+Q65087759	Sultan Bello Mosque	مسجد السلطان بيلو في كادونا	10.550800	7.445800	Nigeria		8		1
+Q25450071	Sultan Wais Mosque	جامع السلطان ويس	36.345521	43.123439	Iraq	Mosul	8		1
+Q7641539	Sunshine Mosque	مسجد صنشاين	-37.771800	144.801000	Australia	Victoria	8		1
+Q123418226	Susay mosque	مسجد سوساي	41.309167	48.291667	Azerbaijan	Guba District	8		1
+Q2388280	Tahir Mosque	مسجد طاهر	50.375300	7.592080	Germany	Koblenz	8	600	1
+Q9576361	Tainan Mosque	مسجد تاينان	22.978445	120.228445	Taiwan	Eastern District	8		1
+Q13668727	Talha Mosque	قبة طلحة	15.353889	44.212500	Yemen	Old Sana'a	8		1
+Q7814255	Toli Masjid	مسجد تولي	17.374610	78.438970	India	Hyderabad	8		1
+Q13018915	Ton Son Mosque	مسجد تون صون	13.740044	100.488677	Thailand	Wat Arun	8		1
+Q109934857	Trianon Mosque	مسجد تريانو	37.565790	22.797403	Greece	Nafplio Municipality	8		1
+Q10704897	Trollhättan Shia Mosque	مسجد ترولهتان	58.258611	12.285000	Sweden	Trollhättan Municipality	8		1
+Q7852754	Tun Abdul Aziz Mosque	مسجد تون عبد العزيز	3.112222	101.635498	Malaysia	Selangor	8		1
+Q2460195	Tuogu Mosque	مسجد توغو	27.175176	103.604432	People's Republic of China	Taoyuan Hui Ethnic Township	8		1
+Q16874356	Ungku Tun Aminah Mosque	مسجد اونغكو تون امينة	1.495417	103.702056	Malaysia	Johor	8		1
+Q21848538	Veled-i Yaniç Mosque	جامع ولدي يانيتش	40.185000	29.056417	Turkey	Bursa	8		1
+Q18121489	White Mosque	المسجد الأبيض	46.342778	48.030555	Russia	Astrakhan	8		1
+Q28667373	White Mosque	المسجد الأبيض (بلغار)	54.966178	49.061215	Russia	Bolgar	8		1
+Q11085980	Wuxi Mosque	مسجد ووشي	31.569300	120.296000	People's Republic of China	Liangxi District	8		1
+Q19841057	Xiguan Mosque	مسجد شيغوان	36.059600	103.812000	People's Republic of China	Lanzhou	8		1
+Q127788305	Yahya Bey Mosque	مسجد يحيى بك	41.676262	26.563461	Turkey	Edirne	8		1
+Q8047315	Yalbugha Mosque	جامع يلبغا	33.513400	36.298100	Syria	Damascus	8		1
+Q11091995	Yuehu Mosque	مسجد يو ويهو	29.868900	121.540000	People's Republic of China	Haishu District	8		1
+Q16331057	Yunus Bey Mosque	مسجد يونس باي	41.124533	25.392981	Greece	Komotini	8		1
+Q3906388	Ziarat Shareef	مسجد زيارات شريف	27.921400	79.194200	India	Budaun district	8		1
+Q31077481	al-Hamra Mosque	مسجد الحمراء	32.040000	44.405200	Iraq	Kufa	8		1
+Q16256444	Çapanoğlu Mosque	مسجد جابان أوغلي	39.821806	34.805639	Turkey	Yozgat	8		1
+Q4132323	Ğälief Mosque	Ğälief Mosque	55.781389	49.111472	Russia	Kazan	8		1
+Q6045782	İskender Pasha Mosque	جامع إسكندر باشا	41.016670	28.947880	Turkey	Fatih	8		1
+Q6104328	İskender Pasha Mosque, Kanlıca	جامع إسكندر باشا	41.100020	29.065870	Turkey	Kanlıca	8		1
+Q6071980	Şehzade Cihangir Mosque	Şehzade Cihangir Mosque	41.030139	28.987083	Turkey	Istanbul	8		1
+Q127788165	Şeyh Çelebi Mosque	مسجد شيخي جلبي	41.672550	26.568363	Turkey	Edirne	8		1
+Q8082547	Şirvani Mosque	مسجد شرواني	37.065833	37.381667	Turkey	Şahinbey district	8		1
+Q120436097	Al Noor Mosque	مسجد النور	33.436470	-5.221728	Morocco	Azrou	7	5000	1
+Q124150652	Ali Jimale Mosque	مسجد علي جمعالي	2.035833	45.330833	Somalia	Mogadishu	7	5000	1
+Q28135601	Aqsa Mosque	مسجد أقصى (البنجاب)	31.818889	75.376389	India	Qadian	7	15000	1
+Q113458530	Darussalam Grand Mosque, Palangka Raya	المسجد الكبير دار السلام (بالانغكا رايا)	-2.230956	113.890124	Indonesia	Palangka Raya	7	20000	1
+Q6003058	Imam Baqir Mosque	مسجد الإمام باقر	29.369722	47.978333	Kuwait	Surra	7	8000	1
+Q63745654	King Faisal Mosque, Sharjah	مسجد الملك فيصل	25.349445	55.387500	United Arab Emirates	Emirate of Sharjah	7	16670	1
+Q30642449	Shahi Mosque	مسجد شاهي شيترال	35.855555	71.789445	Pakistan	Chitral District	7	20000	1
+Q7285215	Raiwind Markaz	مركز رايويند	31.152400	74.132000	Pakistan	Lahore	6	150000	1
+Q106777871	Salman bin Abdulaziz Mosque	جامع الملك سلمان في إسلام أباد	33.662955	73.009685	Pakistan	Islamabad	6	6000	1
+Q113523687	Al-Istiqlal Great Mosque, Murung Raya	المسجد الكبير الاستقلال (مورونغ رايا)	-0.651197	114.578922	Indonesia	Murung Raya	5	8000	1
+Q1548296	Khartoum Grand Mosque	المسجد الكبير	15.603111	32.526111	Sudan	Khartoum	4	10000	1
+Q129652137	Masjid Al Mustafa	Masjid Al Mustafa	23.799850	90.447963	Bangladesh	Dhaka Division	2	11000	1
+Q140591039	Masjid Al-Noor	Masjid Al-Noor	9.403423	-0.842416	Ghana	Northern Region	1	6000	1
+Q20409687	Mohammed Ibn Uthaymeen Mosque	جامع ابن عثيمين	26.092466	43.972078	Saudi Arabia	Al-Qassim	1	8000	1
+Q116982515	Tamale Central Mosque	The first mosque in tamale	9.401800	-0.841100	Ghana	Tamale Central	1	5000	1
+Q124695172	An-Nur Piladang Mosque	An-Nur Piladang Mosque	-0.262905	100.588609	Indonesia	Koto Tangah Batu Ampa	0	5000	1
+Q137176170	Eid prayer ground - Al-Baraha	مصلى العيد - البراحة	25.277861	55.316206	United Arab Emirates	Emirate of Dubai	0	32000	1
+Q137154250	MUSALA AL EID	مصلى العيد - المنخول	25.243945	55.292417	United Arab Emirates	Emirate of Dubai	0	95000	1
+Q137191896	MUSALA AL EID Al Lisaili	مصلى العيد - الليسيلي	24.932698	55.469799	United Arab Emirates	Emirate of Dubai	0	13500	1
+Q137176197	مصلى العيد - ندالحمر	مصلى العيد - ندالحمر	25.211000	55.396861	United Arab Emirates	Dubai	0	41000	1

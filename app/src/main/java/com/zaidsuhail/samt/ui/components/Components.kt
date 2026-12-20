@@ -21,6 +21,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -35,6 +36,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -228,9 +230,97 @@ fun Notice(color: Color, text: String, action: String? = null, onAction: (() -> 
 
 enum class Tab(val label: String, val arabic: String, val icon: String) {
     QIBLA("Qibla", "القبلة", "qibla"),
+    EARTH("Earth", "الأرض", "atlas"),
+    PRAYER("Prayer", "الصلاة", "mosque"),
     SUN("Sun", "الشمس", "sun"),
     ROOM("Room", "الغرفة", "room"),
-    ATLAS("Atlas", "الأطلس", "atlas"),
+}
+
+/** A choice in a row of choices. */
+@Composable
+fun Chip(text: String, selected: Boolean, onClick: () -> Unit, modifier: Modifier = Modifier) {
+    Box(
+        modifier
+            .heightIn(min = 40.dp)
+            .background(if (selected) Palette.Gold.copy(alpha = 0.22f) else Color.Transparent)
+            .border(1.dp, if (selected) Palette.Gold else Palette.Gold.copy(alpha = 0.35f))
+            .clickable(role = Role.RadioButton, onClick = onClick)
+            .semantics { stateDescription = if (selected) "Selected" else "Not selected" }
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        contentAlignment = Alignment.Center,
+    ) {
+        Text(text, style = Type.bodySmall.copy(color = if (selected) Palette.GoldPale else Palette.Text2))
+    }
+}
+
+@Composable
+fun GoldSwitch(on: Boolean, description: String, onChange: (Boolean) -> Unit) {
+    val shape = RoundedCornerShape(15.dp)
+    Box(
+        Modifier
+            .size(width = 54.dp, height = 30.dp)
+            .background(if (on) Palette.Gold.copy(alpha = 0.32f) else Palette.Panel, shape)
+            .border(1.dp, if (on) Palette.Gold else Palette.Gold.copy(alpha = 0.4f), shape)
+            .clickable(role = Role.Switch) { onChange(!on) }
+            .semantics {
+                contentDescription = description
+                stateDescription = if (on) "On" else "Off"
+            }
+            .padding(3.dp),
+        contentAlignment = if (on) Alignment.CenterEnd else Alignment.CenterStart,
+    ) {
+        Box(Modifier.size(24.dp).background(if (on) Palette.GoldPale else Palette.Text3, CircleShape))
+    }
+}
+
+@Composable
+fun CheckRow(text: String, checked: Boolean, modifier: Modifier = Modifier, onChange: (Boolean) -> Unit) {
+    Row(
+        modifier
+            .heightIn(min = 44.dp)
+            .clickable(role = Role.Checkbox) { onChange(!checked) }
+            .semantics { stateDescription = if (checked) "On" else "Off" },
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(
+            Modifier
+                .size(22.dp)
+                .background(if (checked) Palette.Gold.copy(alpha = 0.25f) else Color.Transparent)
+                .border(1.dp, Palette.Gold.copy(alpha = 0.75f)),
+            contentAlignment = Alignment.Center,
+        ) { if (checked) LineIcon("check", Palette.GoldPale, 18.dp, 2.2f) }
+        Spacer(Modifier.width(10.dp))
+        Text(text, style = Type.bodySmall.copy(color = Palette.Text))
+    }
+}
+
+/** One of several options, marked with a gold diamond. */
+@Composable
+fun RadioRow(text: String, selected: Boolean, sub: String? = null, onClick: () -> Unit) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 44.dp)
+            .clickable(role = Role.RadioButton, onClick = onClick)
+            .semantics { stateDescription = if (selected) "Selected" else "Not selected" }
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(22.dp), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier
+                    .size(12.dp)
+                    .rotate(45f)
+                    .background(if (selected) Palette.Gold else Color.Transparent)
+                    .border(1.dp, Palette.Gold.copy(alpha = 0.8f)),
+            )
+        }
+        Spacer(Modifier.width(10.dp))
+        Column(Modifier.weight(1f)) {
+            Text(text, style = Type.bodySmall.copy(color = if (selected) Palette.GoldPale else Palette.Text))
+            if (sub != null) Text(sub, style = Type.caption)
+        }
+    }
 }
 
 @Composable

@@ -175,6 +175,10 @@ class CoreMathTest {
         val bytes = javaClass.getResourceAsStream("/atlas_fixture.bin")!!.readBytes()
         val atlas = AtlasFile(ByteBuffer.wrap(bytes))
         assertEquals(17, atlas.count)
+        assertEquals("Europe/London", atlas.search("slough").first().timeZone)
+        assertEquals("Asia/Riyadh", atlas.search("mecca").first().timeZone)
+        assertEquals("London", atlas.biggest(5_000_000).let { list -> list.first { it.countryCode == "GB" }.name })
+        assertTrue(atlas.countryCentres().any { it.first == "Saudi Arabia" && it.second.first in 21.0..25.0 })
         val (near, km) = atlas.nearest(51.5105, -0.5950)!!
         assertEquals("Slough", near.name)
         assertEquals("Slough, England, United Kingdom", near.fullName)
@@ -227,5 +231,31 @@ class CoreMathTest {
         val (bn, sn) = Rhumb.inverse(0.0, 0.0, 1.0, 0.0)
         assertEquals(0.0, bn, 1e-9)
         assertEquals(110_574.4, sn, 0.5)
+    }
+
+    @Test
+    fun globeShowsTheKaabaAtTheQiblaBearing() {
+        val o = Globe.Ortho(51.5105, -0.5950)
+        val v = DoubleArray(3)
+        o.project(Kaaba.LAT, Kaaba.LON, v)
+        assertTrue(v[2] > 0)
+        val bearing = Angles.norm360(Math.toDegrees(Math.atan2(v[0], v[1])))
+        assertEquals(118.357, bearing, 0.3)
+        // Distance from the centre on the picture is the sine of the angle along the Earth: 4,823 km is 43.4 degrees.
+        val r = Math.hypot(v[0], v[1])
+        assertEquals(Math.sin(4823.0 / 6371.0), r, 0.01)
+        // The centre itself.
+        o.project(51.5105, -0.5950, v)
+        assertEquals(0.0, v[0], 1e-12)
+        assertEquals(1.0, v[2], 1e-12)
+    }
+
+    @Test
+    fun sunIsOverheadAtLocalNoon() {
+        // Slough's sun crossed the meridian at 11:59:57 UTC on 20 December 2026.
+        val t = java.time.ZonedDateTime.of(2026, 12, 20, 11, 59, 57, 0, java.time.ZoneOffset.UTC).toInstant().toEpochMilli()
+        val (lat, lon) = Globe.subsolar(t)
+        assertEquals(-0.595, lon, 0.05)
+        assertEquals(-23.43, lat, 0.05)
     }
 }

@@ -125,6 +125,8 @@ object Icons {
         "close" to "M6 6l12 12M18 6L6 18",
         "check" to "M5 12.5l4.5 4.5L19 7.5",
         "trash" to "M5 7h14M9 7V5h6v2M7 7l1 13h8l1-13",
+        "mosque" to "M3 20.5h18 M6 20.5v-7.2a6 6 0 0 1 12 0v7.2 M12 7.3V3.8 M10.4 20.5v-3.3a1.6 1.6 0 0 1 3.2 0v3.3 M20 20.5V9.5 M19 9.5h2",
+        "bell" to "M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z M10 20.5a2 2 0 0 0 4 0",
         "seal" to star8,
         "eight" to eight,
     )

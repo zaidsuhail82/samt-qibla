@@ -32,7 +32,9 @@ jobs:
           key: geonames-${{ steps.month.outputs.month }}
 
       - name: Build the offline atlas from GeoNames
-        run: python3 tools/build_atlas.py --download --cache .geonames --out app/src/main/assets/atlas/places.bin
+        run: >-
+          python3 tools/build_atlas.py --download --cache .geonames --out app/src/main/assets/atlas/places.bin
+          --mosques tools/data/mosques.tsv --mosques-out app/src/main/assets/atlas/mosques.tsv
 
       - name: Load the upload key (only if the secrets are set)
         env:

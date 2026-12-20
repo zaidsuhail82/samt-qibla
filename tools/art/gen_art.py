@@ -120,7 +120,8 @@ def main():
     lines.append('    val degreeNumbers: Map<Int, Art> = mapOf(\n' + ',\n'.join(f'        {d} to {g(str(d), "eb500", 10)}' for d in (30, 60, 120, 150, 210, 240, 300, 330)) + '\n    )')
     titles = [('titleQibla', 'سمت القبلة', 'kufi600'), ('titleSun', 'الشمس', 'kufi600'), ('titleRoom', 'الغرفة', 'kufi600'),
               ('titleAtlas', 'الأطلس', 'kufi600'), ('titleAccuracy', 'الدقة', 'kufi600'), ('titleCalibrate', 'المعايرة', 'kufi600'),
-              ('titleSky', 'الشمس والقمر', 'kufi600'), ('logo', 'سمت', 'kufi700')]
+              ('titleSky', 'الشمس والقمر', 'kufi600'), ('titleEarth', 'الأرض', 'kufi600'),
+              ('titlePrayer', 'مواقيت الصلاة', 'kufi600'), ('titleMosques', 'المساجد', 'kufi600'), ('logo', 'سمت', 'kufi700')]
     lines.append('    // Titles, drawn at 26 units (logo at 26 too; scale as needed).')
     for key, text, font in titles:
         lines.append(f'    /** {text} */\n    val {key} = {g(text, font, 26)}')

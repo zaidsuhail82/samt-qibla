@@ -41,6 +41,7 @@ import com.zaidsuhail.samt.core.Place
 import com.zaidsuhail.samt.core.Qibla
 import com.zaidsuhail.samt.core.Wmm
 import com.zaidsuhail.samt.ui.art.ArtData
+import com.zaidsuhail.samt.ui.components.FrameIconButton
 import com.zaidsuhail.samt.ui.components.GoldButton
 import com.zaidsuhail.samt.ui.components.Header
 import com.zaidsuhail.samt.ui.components.Jadwal
@@ -56,7 +57,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 
 @Composable
-fun AtlasScreen(vm: SamtViewModel, onUsed: () -> Unit) {
+fun AtlasScreen(vm: SamtViewModel, onUsed: () -> Unit, onBack: () -> Unit) {
     val atlas by vm.atlas.collectAsState()
     val place by vm.place.collectAsState()
     val chosen by vm.chosen.collectAsState()
@@ -77,7 +78,7 @@ fun AtlasScreen(vm: SamtViewModel, onUsed: () -> Unit) {
     }
 
     Column(Modifier.fillMaxSize()) {
-        Header(ArtData.titleAtlas, "الأطلس", "ATLAS · NO INTERNET NEEDED")
+        Header(ArtData.titleAtlas, "الأطلس", "ATLAS · NO INTERNET NEEDED", left = { FrameIconButton("back", "Back", onBack) })
         Column(Modifier.padding(horizontal = 18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SmallCaps(if (atlas != null) "Search ${Angles.group(atlas!!.count.toDouble(), 0)} towns and cities" else "Loading places…")
             BasicTextField(

@@ -6,15 +6,20 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.zaidsuhail.samt.alerts.PrayerAlarms
 import com.zaidsuhail.samt.atlas.AtlasRepo
 import com.zaidsuhail.samt.core.AtlasFile
 import com.zaidsuhail.samt.core.MagneticField
 import com.zaidsuhail.samt.core.Place
 import com.zaidsuhail.samt.core.Qibla
 import com.zaidsuhail.samt.core.QiblaResult
+import com.zaidsuhail.samt.core.Upcoming
 import com.zaidsuhail.samt.core.Wmm
 import com.zaidsuhail.samt.data.ChosenPlace
 import com.zaidsuhail.samt.data.Fix
+import com.zaidsuhail.samt.data.Mosque
+import com.zaidsuhail.samt.data.MosqueRepo
+import com.zaidsuhail.samt.data.PrayerSettings
 import com.zaidsuhail.samt.data.Prefs
 import com.zaidsuhail.samt.data.Room
 import com.zaidsuhail.samt.location.LocState
@@ -27,6 +32,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.ZoneId
 
 enum class Source { NONE, GPS, NETWORK, SAVED, CHOSEN }
 
@@ -46,6 +52,10 @@ data class PlaceUi(
 ) {
     val displayName: String?
         get() = chosen?.name ?: nearest?.let { if ((nearestKm ?: 99.0) < 8.0) it.shortName else "Near ${it.shortName}" }
+
+    /** The clock for prayer times: a chosen place keeps its own time zone, GPS uses the phone's. */
+    val zone: ZoneId
+        get() = if (source == Source.CHOSEN) PrayerAlarms.zoneOf(chosen?.tz ?: nearest?.timeZone) else ZoneId.systemDefault()
 }
 
 class SamtViewModel(app: Application) : AndroidViewModel(app) {
@@ -63,6 +73,18 @@ class SamtViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _rooms = MutableStateFlow(prefs.rooms())
     val rooms: StateFlow<List<Room>> = _rooms.asStateFlow()
+
+    private val mosqueRepo = MosqueRepo(app)
+    val mosques: StateFlow<List<Mosque>?> = mosqueRepo.list
+
+    private val _prayer = MutableStateFlow(prefs.loadPrayer())
+    val prayer: StateFlow<PrayerSettings> = _prayer.asStateFlow()
+
+    /** The alert that is set now, if any. */
+    private val _nextAlert = MutableStateFlow<Upcoming?>(null)
+    val nextAlert: StateFlow<Upcoming?> = _nextAlert.asStateFlow()
+    private var alertLat = Double.NaN
+    private var alertLon = Double.NaN
 
     /** The opening screen with the developer credit shows once per launch. */
     var splashDone by mutableStateOf(false)
@@ -115,11 +137,43 @@ class SamtViewModel(app: Application) : AndroidViewModel(app) {
         }
         heading.declination = ui.field?.declination ?: 0.0
         _place.value = ui
+        // A place picked in an older version has no time zone saved yet: take it from the atlas.
+        if (chosen != null && chosen.tz == null && ui.nearest?.timeZone != null) {
+            val c = chosen.copy(tz = ui.nearest.timeZone)
+            prefs.saveChosen(c)
+            _chosen.value = c
+        }
+        // Alerts follow you: set them again after moving a couple of kilometres.
+        if (alertLat.isNaN() || AtlasFile.haversineKm(alertLat, alertLon, lat, lon) > 2.0) {
+            alertLat = lat
+            alertLon = lon
+            if (fix != null && source != Source.CHOSEN) prefs.saveFix(fix)
+            rescheduleAlerts()
+        }
+    }
+
+    fun rescheduleAlerts() {
+        val app = getApplication<Application>()
+        viewModelScope.launch {
+            _nextAlert.value = withContext(Dispatchers.Default) { PrayerAlarms.reschedule(app) }
+        }
+    }
+
+    fun updatePrayer(change: (PrayerSettings) -> PrayerSettings) {
+        val n = change(_prayer.value)
+        prefs.savePrayer(n)
+        _prayer.value = n
+        rescheduleAlerts()
+    }
+
+    fun loadMosques() {
+        viewModelScope.launch { mosqueRepo.load() }
     }
 
     fun onStart() {
         heading.start()
         location.start()
+        rescheduleAlerts()
     }
 
     fun onStop() {
@@ -133,7 +187,7 @@ class SamtViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     fun choosePlace(p: Place) {
-        val c = ChosenPlace(p.shortName, p.lat, p.lon)
+        val c = ChosenPlace(p.shortName, p.lat, p.lon, p.timeZone)
         prefs.saveChosen(c)
         _chosen.value = c
     }

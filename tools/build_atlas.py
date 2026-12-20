@@ -10,11 +10,13 @@ Usage:
   python3 tools/build_atlas.py --fixture --out app/src/test/resources/atlas_fixture.bin
 
 File layout (little-endian), read by AtlasFile.kt:
-  header 64 bytes: magic "SAMTPL02", u32 count, u32 countries, u32 admin1, u32 offRecords, u32 offCells,
+  header 72 bytes: magic "SAMTPL03", u32 count, u32 countries, u32 admin1, u32 offRecords, u32 offCells,
                    u32 offNames, u32 offSearch, u32 offKeys, u32 offCountries, u32 offAdmin1,
-                   u32 cellsLat (180), u32 cellsLon (360), u32 dataDate (yyyymmdd), u32 searchEntries
-  records: 24 bytes each, sorted by 1x1 degree cell, then by population (largest first):
-           i32 lat*1e6, i32 lon*1e6, u32 population, u32 nameOffset, u32 keyOffset, u16 country, u16 admin1
+                   u32 cellsLat (180), u32 cellsLon (360), u32 dataDate (yyyymmdd), u32 searchEntries,
+                   u32 offTimeZones, u32 timeZones
+  records: 28 bytes each, sorted by 1x1 degree cell, then by population (largest first):
+           i32 lat*1e6, i32 lon*1e6, u32 population, u32 nameOffset, u32 keyOffset, u16 country, u16 admin1,
+           u16 timeZone, u16 reserved
   cells:   (180*360 + 1) x u32, first record index of each cell
   names:   u16 length + UTF-8 bytes per place
   keys:    u8 length + ASCII search key
@@ -24,10 +26,15 @@ File layout (little-endian), read by AtlasFile.kt:
            (so "Mecca" finds Makkah and "Zurich" finds Zürich).
   countries: 2 ASCII bytes code + u16 length + UTF-8 name
   admin1:  u16 length + UTF-8 name
+  time zones: u16 length + ASCII IANA name (e.g. Europe/London)
+
+With --mosques, also writes the mosque list (tools/data/mosques.tsv, from Wikidata) with each mosque's time
+zone taken from the nearest place.
 """
 import argparse
 import datetime
 import io
+import math
 import os
 import re
 import struct
@@ -153,29 +160,30 @@ def read_geonames(cache):
                 lat, lon = float(p[4]), float(p[5])
                 cc, a1 = p[8], p[10]
                 pop = int(p[14] or 0)
-                places.append((name, ascii_name, lat, lon, cc, f"{cc}.{a1}" if a1 else "", pop, alternates))
+                tz = p[17] if len(p) > 17 else ""
+                places.append((name, ascii_name, lat, lon, cc, f"{cc}.{a1}" if a1 else "", pop, alternates, tz))
     return places, countries, admin1
 
 
 FIXTURE = [
-    # name, ascii, lat, lon, country, admin1 code, population, alternate names
-    ("Slough", "Slough", 51.50949, -0.59541, "GB", "GB.ENG", 164455, ""),
-    ("Windsor", "Windsor", 51.48333, -0.60000, "GB", "GB.ENG", 32184, ""),
-    ("Maidenhead", "Maidenhead", 51.52279, -0.71986, "GB", "GB.ENG", 63580, ""),
-    ("London", "London", 51.50853, -0.12574, "GB", "GB.ENG", 8961989, "Londres,Londra,LON"),
-    ("Sloane Square", "Sloane Square", 51.49230, -0.15640, "GB", "GB.ENG", 1000, ""),
-    ("Makkah", "Makkah", 21.42664, 39.82563, "SA", "SA.14", 1578722, "Mecca,Mekka,La Mecque,مكة"),
-    ("Medina", "Medina", 24.46861, 39.61417, "SA", "SA.05", 1300000, "Al Madinah,Madinah,المدينة"),
-    ("Lahore", "Lahore", 31.55800, 74.35071, "PK", "PK.04", 6310888, ""),
-    ("São Paulo", "Sao Paulo", -23.54750, -46.63611, "BR", "BR.27", 10021295, ""),
-    ("Suva", "Suva", -18.14161, 178.44149, "FJ", "FJ.C", 77366, ""),
-    ("Apia", "Apia", -13.83333, -171.76666, "WS", "WS.11", 40407, ""),
-    ("Longyearbyen", "Longyearbyen", 78.22334, 15.64689, "SJ", "", 2060, ""),
-    ("Zürich", "Zuerich", 47.36667, 8.55000, "CH", "CH.ZH", 341730, "Zurich,Zurigo"),
-    ("Łódź", "Lodz", 51.75000, 19.46667, "PL", "", 768755, ""),
-    ("N'Djamena", "N'Djamena", 12.10672, 15.04440, "TD", "", 721081, "Fort-Lamy"),
-    ("Islamabad", "Islamabad", 33.72148, 73.04329, "PK", "", 1014825, ""),
-    ("Chattogram", "Chattogram", 22.33840, 91.83168, "BD", "", 2581643, "Chittagong,Islamabad"),
+    # name, ascii, lat, lon, country, admin1 code, population, alternate names, time zone
+    ("Slough", "Slough", 51.50949, -0.59541, "GB", "GB.ENG", 164455, "", "Europe/London"),
+    ("Windsor", "Windsor", 51.48333, -0.60000, "GB", "GB.ENG", 32184, "", "Europe/London"),
+    ("Maidenhead", "Maidenhead", 51.52279, -0.71986, "GB", "GB.ENG", 63580, "", "Europe/London"),
+    ("London", "London", 51.50853, -0.12574, "GB", "GB.ENG", 8961989, "Londres,Londra,LON", "Europe/London"),
+    ("Sloane Square", "Sloane Square", 51.49230, -0.15640, "GB", "GB.ENG", 1000, "", "Europe/London"),
+    ("Makkah", "Makkah", 21.42664, 39.82563, "SA", "SA.14", 1578722, "Mecca,Mekka,La Mecque,مكة", "Asia/Riyadh"),
+    ("Medina", "Medina", 24.46861, 39.61417, "SA", "SA.05", 1300000, "Al Madinah,Madinah,المدينة", "Asia/Riyadh"),
+    ("Lahore", "Lahore", 31.55800, 74.35071, "PK", "PK.04", 6310888, "", "Asia/Karachi"),
+    ("São Paulo", "Sao Paulo", -23.54750, -46.63611, "BR", "BR.27", 10021295, "", "America/Sao_Paulo"),
+    ("Suva", "Suva", -18.14161, 178.44149, "FJ", "FJ.C", 77366, "", "Pacific/Fiji"),
+    ("Apia", "Apia", -13.83333, -171.76666, "WS", "WS.11", 40407, "", "Pacific/Apia"),
+    ("Longyearbyen", "Longyearbyen", 78.22334, 15.64689, "SJ", "", 2060, "", "Arctic/Longyearbyen"),
+    ("Zürich", "Zuerich", 47.36667, 8.55000, "CH", "CH.ZH", 341730, "Zurich,Zurigo", "Europe/Zurich"),
+    ("Łódź", "Lodz", 51.75000, 19.46667, "PL", "", 768755, "", "Europe/Warsaw"),
+    ("N'Djamena", "N'Djamena", 12.10672, 15.04440, "TD", "", 721081, "Fort-Lamy", "Africa/Ndjamena"),
+    ("Islamabad", "Islamabad", 33.72148, 73.04329, "PK", "", 1014825, "", "Asia/Karachi"),
+    ("Chattogram", "Chattogram", 22.33840, 91.83168, "BD", "", 2581643, "Chittagong,Islamabad", "Asia/Dhaka"),
 ]
 FIXTURE_COUNTRIES = {"GB": "United Kingdom", "SA": "Saudi Arabia", "PK": "Pakistan", "BR": "Brazil",
                      "FJ": "Fiji", "WS": "Samoa", "SJ": "Svalbard and Jan Mayen", "CH": "Switzerland",
@@ -199,6 +207,10 @@ def write(places, countries, admin1, out):
     if len(admin_codes) >= NO_ADMIN or len(country_codes) >= 0xFFFF:
         raise SystemExit("too many regions for u16")
 
+    tz_names = sorted({p[8] for p in places if p[8]})
+    tz_index = {t: i for i, t in enumerate(tz_names)}
+    if len(tz_names) >= 0xFFFF:
+        raise SystemExit("too many time zones for u16")
     order = sorted(range(len(places)), key=lambda i: (cell_of(places[i][2], places[i][3]), -places[i][6]))
     names = bytearray()
     keys = bytearray()
@@ -206,7 +218,7 @@ def write(places, countries, admin1, out):
     entries = []
     cells = [0] * (180 * 360 + 1)
     for ri, pi in enumerate(order):
-        name, ascii_name, lat, lon, cc, a1, pop, alternates = places[pi]
+        name, ascii_name, lat, lon, cc, a1, pop, alternates, tz = places[pi]
         nb = name.encode("utf-8")[:65535]
         name_off = len(names)
         names += struct.pack("<H", len(nb)) + nb
@@ -219,8 +231,9 @@ def write(places, countries, admin1, out):
             if k:
                 # The top bit marks an alternate name, which ranks lower in the results.
                 entries.append((k, -pop, ri | (0x80000000 if alt else 0), key_off))
-        recs += struct.pack("<iiIIIHH", round(lat * 1e6), round(lon * 1e6), min(pop, 0xFFFFFFFF), name_off,
-                            first_key_off, country_index[cc], admin_index.get(a1, NO_ADMIN))
+        recs += struct.pack("<iiIIIHHHH", round(lat * 1e6), round(lon * 1e6), min(pop, 0xFFFFFFFF), name_off,
+                            first_key_off, country_index[cc], admin_index.get(a1, NO_ADMIN),
+                            tz_index.get(tz, 0xFFFF), 0)
         cells[cell_of(lat, lon) + 1] += 1
     for i in range(1, len(cells)):
         cells[i] += cells[i - 1]
@@ -236,9 +249,13 @@ def write(places, countries, admin1, out):
     for a in admin_codes:
         n = admin1[a].encode("utf-8")
         atab += struct.pack("<H", len(n)) + n
+    ttab = bytearray()
+    for t in tz_names:
+        n = t.encode("ascii")
+        ttab += struct.pack("<H", len(n)) + n
     cell_bytes = struct.pack(f"<{len(cells)}I", *cells)
 
-    off = 64
+    off = 72
     off_rec = off; off += len(recs)
     off_cells = off; off += len(cell_bytes)
     off_names = off; off += len(names)
@@ -246,15 +263,79 @@ def write(places, countries, admin1, out):
     off_keys = off; off += len(keys)
     off_c = off; off += len(ctab)
     off_a = off; off += len(atab)
+    off_t = off; off += len(ttab)
     date = int(datetime.date.today().strftime("%Y%m%d"))
-    header = b"SAMTPL02" + struct.pack("<14I", len(places), len(country_codes), len(admin_codes), off_rec, off_cells,
-                                       off_names, off_search, off_keys, off_c, off_a, 180, 360, date, len(entries))
-    assert len(header) == 64
+    header = b"SAMTPL03" + struct.pack("<16I", len(places), len(country_codes), len(admin_codes), off_rec, off_cells,
+                                       off_names, off_search, off_keys, off_c, off_a, 180, 360, date, len(entries),
+                                       off_t, len(tz_names))
+    assert len(header) == 72
     os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
     with open(out, "wb") as f:
-        f.write(header + recs + cell_bytes + names + search + keys + ctab + atab)
+        f.write(header + recs + cell_bytes + names + search + keys + ctab + atab + ttab)
     print(f"wrote {out}: {len(places)} places, {len(entries)} search names, {len(country_codes)} countries, "
           f"{len(admin_codes)} regions, {off / 1e6:.1f} MB")
+
+
+def write_mosques(places, src, out):
+    """
+    Copies the mosque list for the app. Each mosque gets the time zone of the nearest place in the atlas, and the
+    name of its town: the place that is biggest for how close it is (so a mosque in Istanbul's Fatih district
+    says Istanbul, while one in Slough says Slough).
+    """
+    grid = {}
+    for p in places:
+        grid.setdefault(cell_of(p[2], p[3]), []).append(p)
+
+    def dist(lat, lon, p):
+        dlat = math.radians(p[2] - lat)
+        dlon = math.radians(p[3] - lon)
+        h = math.sin(dlat / 2) ** 2 + math.cos(math.radians(lat)) * math.cos(math.radians(p[2])) * math.sin(dlon / 2) ** 2
+        return 2 * 6371.0 * math.asin(min(1.0, math.sqrt(h)))
+
+    def around(lat, lon, rings):
+        li = int((lat + 90) // 1)
+        lo = int((lon + 180) // 1)
+        for dl in range(-rings, rings + 1):
+            i = li + dl
+            if not 0 <= i < 180:
+                continue
+            for dlo in range(-rings, rings + 1):
+                yield from grid.get(i * 360 + (lo + dlo) % 360, [])
+
+    def nearest_tz(lat, lon):
+        for rings in (1, 2, 3):
+            best = min((p for p in around(lat, lon, rings) if p[8]), key=lambda p: dist(lat, lon, p), default=None)
+            if best is not None:
+                return best[8]
+        return ""
+
+    def town(lat, lon):
+        best, score = "", 0.0
+        for p in around(lat, lon, 1):
+            d = dist(lat, lon, p)
+            if d <= 25.0:
+                sc = max(p[6], 1) * math.exp(-d / 8.0)
+                if sc > score:
+                    best, score = p[0], sc
+        return best
+
+    rows = []
+    with open(src, encoding="utf-8") as f:
+        header = f.readline().rstrip("\n").split("\t")
+        col = {n: i for i, n in enumerate(header)}
+        place_col = col.get("place", col.get("places"))
+        for line in f:
+            r = line.rstrip("\n").split("\t")
+            lat, lon = float(r[col["lat"]]), float(r[col["lon"]])
+            wiki_place = r[place_col].split("; ")[0] if place_col is not None else ""
+            rows.append([r[col["name"]], r[col["name_ar"]], f"{lat:.6f}", f"{lon:.6f}", r[col["country"]],
+                         town(lat, lon) or wiki_place, nearest_tz(lat, lon), r[col["capacity"]], r[col["sitelinks"]]])
+    os.makedirs(os.path.dirname(os.path.abspath(out)), exist_ok=True)
+    with open(out, "w", encoding="utf-8") as f:
+        f.write("name\tname_ar\tlat\tlon\tcountry\tplace\ttz\tcapacity\tsitelinks\n")
+        for r in rows:
+            f.write("\t".join(x.replace("\t", " ") for x in r) + "\n")
+    print(f"wrote {out}: {len(rows)} mosques")
 
 
 def main():
@@ -263,6 +344,8 @@ def main():
     ap.add_argument("--cache", default=".geonames")
     ap.add_argument("--fixture", action="store_true")
     ap.add_argument("--out", required=True)
+    ap.add_argument("--mosques", help="tools/data/mosques.tsv")
+    ap.add_argument("--mosques-out", help="where to write the mosque list for the app")
     a = ap.parse_args()
     if a.fixture:
         write(FIXTURE, FIXTURE_COUNTRIES, FIXTURE_ADMIN1, a.out)
@@ -273,6 +356,8 @@ def main():
     if len(places) < 100000:
         raise SystemExit(f"only {len(places)} places read, refusing to build a thin atlas")
     write(places, countries, admin1, a.out)
+    if a.mosques and a.mosques_out:
+        write_mosques(places, a.mosques, a.mosques_out)
 
 
 if __name__ == "__main__":

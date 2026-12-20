@@ -17,6 +17,7 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollTo
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import org.junit.Rule
@@ -49,7 +50,11 @@ class ScreensTest {
     @Test
     fun everyScreenDraws() {
         val app = ApplicationProvider.getApplicationContext<Application>()
-        shadowOf(app).grantPermissions(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION)
+        shadowOf(app).grantPermissions(
+            Manifest.permission.ACCESS_FINE_LOCATION,
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+            Manifest.permission.POST_NOTIFICATIONS,
+        )
         val sensors = app.getSystemService(SensorManager::class.java)
         val rotation = ShadowSensor.newInstance(Sensor.TYPE_ROTATION_VECTOR)
         shadowOf(sensors).addSensor(rotation)
@@ -107,8 +112,47 @@ class ScreensTest {
             shot(scenario, "6-room")
             point(sensors, rotation, 100.0)
 
-            open("Atlas")
-            shot(scenario, "7-atlas")
+            open("Earth")
+            step(1500)
+            shot(scenario, "7-earth")
+            open("Closer view")
+            step(800)
+            shot(scenario, "7b-earth-closer")
+            open("Whole Earth")
+            point(sensors, rotation, 117.27)
+            step(3000)
+            shot(scenario, "7c-earth-facing")
+            point(sensors, rotation, 100.0)
+
+            open("Choose a place")
+            shot(scenario, "7d-atlas")
+            open("Earth")
+
+            open("Prayer")
+            step(1500)
+            shot(scenario, "8-prayer-start")
+            compose.onNodeWithContentDescription("Moonsighting Committee").performScrollTo().performClick()
+            step(1500)
+            shot(scenario, "8b-prayer-methods")
+            compose.onNodeWithText("Fajr and Isha · choose how to count".uppercase()).performScrollTo()
+            compose.onNodeWithText("Times for".uppercase()).performScrollTo()
+            step(800)
+            shot(scenario, "8c-prayer")
+            compose.onNodeWithContentDescription("Prayer alerts").performScrollTo().performClick()
+            step(1500)
+            compose.onNodeWithText("Try the alert sound").performScrollTo()
+            step(800)
+            shot(scenario, "8d-prayer-alerts")
+
+            compose.onNodeWithText("Times for".uppercase()).performScrollTo()
+            step(400)
+            compose.onNodeWithText("Mosques").performClick()
+            step(2500)
+            Thread.sleep(800)
+            step(400)
+            shot(scenario, "9-mosques")
+            open("Back")
+            shot(scenario, "9b-prayer-back")
         }
     }
 

@@ -30,6 +30,9 @@ import com.zaidsuhail.samt.ui.components.Tab
 import com.zaidsuhail.samt.ui.screens.AtlasScreen
 import com.zaidsuhail.samt.ui.screens.CalibrateScreen
 import com.zaidsuhail.samt.ui.screens.DetailsScreen
+import com.zaidsuhail.samt.ui.screens.EarthScreen
+import com.zaidsuhail.samt.ui.screens.MosqueScreen
+import com.zaidsuhail.samt.ui.screens.PrayerScreen
 import com.zaidsuhail.samt.ui.screens.QiblaScreen
 import com.zaidsuhail.samt.ui.screens.RoomScreen
 import com.zaidsuhail.samt.ui.screens.SkyFixScreen
@@ -38,13 +41,17 @@ import com.zaidsuhail.samt.ui.screens.SunScreen
 import com.zaidsuhail.samt.ui.theme.ManuscriptBackground
 import com.zaidsuhail.samt.ui.theme.SamtTheme
 
-enum class Screen { QIBLA, SUN, ROOM, ATLAS, DETAILS, CALIBRATE, SKY }
+enum class Screen { QIBLA, EARTH, PRAYER, SUN, ROOM, ATLAS, MOSQUES, DETAILS, CALIBRATE, SKY }
+
+private val MAIN = setOf(Screen.QIBLA, Screen.EARTH, Screen.PRAYER, Screen.SUN, Screen.ROOM)
 
 private fun Screen.tab(): Tab? = when (this) {
     Screen.QIBLA, Screen.DETAILS, Screen.CALIBRATE -> Tab.QIBLA
+    Screen.EARTH -> Tab.EARTH
+    Screen.PRAYER, Screen.MOSQUES -> Tab.PRAYER
     Screen.SUN, Screen.SKY -> Tab.SUN
     Screen.ROOM -> Tab.ROOM
-    Screen.ATLAS -> Tab.ATLAS
+    Screen.ATLAS -> null
 }
 
 @Composable
@@ -57,6 +64,10 @@ fun SamtApp(vm: SamtViewModel) {
         fun go(s: Screen) {
             previous = screen
             screen = s
+        }
+        // Screens opened from a tab (atlas, mosques, calibration, details) go back to that tab.
+        fun back() {
+            screen = if (previous in MAIN && previous != screen) previous else Screen.QIBLA
         }
 
         val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
@@ -72,10 +83,11 @@ fun SamtApp(vm: SamtViewModel) {
         }
 
         BackHandler(enabled = screen != Screen.QIBLA) {
-            screen = when (screen) {
-                Screen.DETAILS, Screen.CALIBRATE -> Screen.QIBLA
-                Screen.SKY -> if (previous == Screen.SKY) Screen.SUN else previous
-                else -> Screen.QIBLA
+            when (screen) {
+                Screen.DETAILS, Screen.CALIBRATE, Screen.ATLAS -> back()
+                Screen.MOSQUES -> screen = Screen.PRAYER
+                Screen.SKY -> screen = if (previous == Screen.SKY) Screen.SUN else previous
+                else -> screen = Screen.QIBLA
             }
         }
 
@@ -105,24 +117,33 @@ fun SamtApp(vm: SamtViewModel) {
                                         permissions.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
                                     },
                                 )
+                                Screen.EARTH -> EarthScreen(
+                                    vm,
+                                    onAtlas = { go(Screen.ATLAS) },
+                                    onCalibrate = { go(Screen.CALIBRATE) },
+                                    onSun = { go(Screen.SUN) },
+                                )
+                                Screen.PRAYER -> PrayerScreen(vm, onMosques = { go(Screen.MOSQUES) }, onAtlas = { go(Screen.ATLAS) })
+                                Screen.MOSQUES -> MosqueScreen(vm, onBack = { screen = Screen.PRAYER })
                                 Screen.SUN -> SunScreen(vm, onSkyFix = { go(Screen.SKY) })
                                 Screen.ROOM -> RoomScreen(vm, onSun = { go(Screen.SUN) })
-                                Screen.ATLAS -> AtlasScreen(vm, onUsed = { go(Screen.QIBLA) })
-                                Screen.DETAILS -> DetailsScreen(vm, onBack = { screen = Screen.QIBLA })
-                                Screen.CALIBRATE -> CalibrateScreen(vm, onBack = { screen = Screen.QIBLA })
+                                Screen.ATLAS -> AtlasScreen(vm, onUsed = { back() }, onBack = { back() })
+                                Screen.DETAILS -> DetailsScreen(vm, onBack = { back() })
+                                Screen.CALIBRATE -> CalibrateScreen(vm, onBack = { back() })
                                 Screen.SKY -> SkyFixScreen(vm, onDone = { screen = Screen.QIBLA }, onBack = { screen = Screen.SUN })
                             }
                         }
                     }
                     crash?.let { CrashDialog(it) { crash = null } }
                     if (screen != Screen.SKY) {
-                        BottomNav(screen.tab()) { t ->
+                        BottomNav(screen.tab() ?: previous.tab()) { t ->
                             go(
                                 when (t) {
                                     Tab.QIBLA -> Screen.QIBLA
+                                    Tab.EARTH -> Screen.EARTH
+                                    Tab.PRAYER -> Screen.PRAYER
                                     Tab.SUN -> Screen.SUN
                                     Tab.ROOM -> Screen.ROOM
-                                    Tab.ATLAS -> Screen.ATLAS
                                 },
                             )
                         }

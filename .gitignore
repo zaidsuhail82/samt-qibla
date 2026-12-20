@@ -12,3 +12,6 @@ captures/
 # Built in CI from GeoNames by tools/build_atlas.py
 .geonames/
 app/src/main/assets/atlas/places.bin
+app/src/main/assets/atlas/mosques.tsv
+
+__pycache__/

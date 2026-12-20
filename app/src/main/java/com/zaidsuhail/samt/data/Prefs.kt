@@ -2,6 +2,9 @@ package com.zaidsuhail.samt.data
 
 import android.content.Context
 import com.zaidsuhail.samt.core.Angles
+import com.zaidsuhail.samt.core.NightRule
+import com.zaidsuhail.samt.core.PrayerEvent
+import com.zaidsuhail.samt.core.PrayerMethod
 import org.json.JSONArray
 import org.json.JSONObject
 
@@ -17,8 +20,49 @@ data class Fix(
     val speedMs: Float?,
 )
 
-/** A place the user picked from the atlas, used instead of GPS. */
-data class ChosenPlace(val name: String, val lat: Double, val lon: Double)
+/** A place the user picked from the atlas, used instead of GPS. [tz] is its IANA time zone. */
+data class ChosenPlace(val name: String, val lat: Double, val lon: Double, val tz: String? = null)
+
+/** One of the world's main mosques (from Wikidata), with the time zone of its town. */
+data class Mosque(
+    val name: String,
+    val nameAr: String,
+    val lat: Double,
+    val lon: Double,
+    val country: String,
+    val place: String,
+    val tz: String,
+    val capacity: Int?,
+) {
+    val key: String get() = "$name|${"%.5f".format(java.util.Locale.US, lat)}|${"%.5f".format(java.util.Locale.US, lon)}"
+    val where: String get() = listOf(place, country).filter { it.isNotBlank() }.distinct().joinToString(", ")
+}
+
+enum class AlertSound(val title: String) {
+    DEFAULT("Phone's notification sound"),
+    CUSTOM("A sound from your phone"),
+    VIBRATE("Vibrate only"),
+    SILENT("Silent"),
+}
+
+data class PrayerSettings(
+    val method: PrayerMethod? = null,
+    /** Null: the rule usually used at this latitude. */
+    val rule: NightRule? = null,
+    val alertsOn: Boolean = false,
+    val events: Set<PrayerEvent> = PrayerEvent.entries.toSet(),
+    val sound: AlertSound = AlertSound.DEFAULT,
+    val customSound: String? = null,
+    val customSoundName: String? = null,
+    /** Bumped whenever the sound changes, because Android keeps a channel's sound once it exists. */
+    val channelVersion: Int = 1,
+    /** Times for this mosque instead of where you are. */
+    val mosque: Mosque? = null,
+    /** The Asr alert comes at the Hanafi time (shadow twice the length) unless this is false. */
+    val asrAlertHanafi: Boolean = true,
+    /** Show times to the second instead of to the minute. */
+    val seconds: Boolean = false,
+)
 
 /**
  * A room wall that was measured by pressing the back of the phone flat against it.
@@ -70,9 +114,10 @@ class Prefs(context: Context) {
     fun saveChosen(p: ChosenPlace?) {
         val e = sp.edit()
         if (p == null) {
-            e.remove("chosen_name").remove("chosen_lat").remove("chosen_lon")
+            e.remove("chosen_name").remove("chosen_lat").remove("chosen_lon").remove("chosen_tz")
         } else {
             e.putString("chosen_name", p.name).putString("chosen_lat", p.lat.toString()).putString("chosen_lon", p.lon.toString())
+                .putString("chosen_tz", p.tz)
         }
         e.apply()
     }
@@ -81,7 +126,58 @@ class Prefs(context: Context) {
         val n = sp.getString("chosen_name", null) ?: return null
         val lat = sp.getString("chosen_lat", null)?.toDoubleOrNull() ?: return null
         val lon = sp.getString("chosen_lon", null)?.toDoubleOrNull() ?: return null
-        return ChosenPlace(n, lat, lon)
+        return ChosenPlace(n, lat, lon, sp.getString("chosen_tz", null))
+    }
+
+    fun loadPrayer(): PrayerSettings {
+        val events = sp.getStringSet("prayer_events", null)?.mapNotNull { n -> PrayerEvent.entries.firstOrNull { it.name == n } }?.toSet()
+        val mosque = sp.getString("prayer_mosque", null)?.let { raw ->
+            try {
+                val o = JSONObject(raw)
+                Mosque(
+                    o.getString("name"), o.optString("ar"), o.getDouble("lat"), o.getDouble("lon"), o.optString("country"),
+                    o.optString("place"), o.getString("tz"), if (o.has("cap")) o.getInt("cap") else null,
+                )
+            } catch (e: Exception) {
+                null
+            }
+        }
+        return PrayerSettings(
+            method = sp.getString("prayer_method", null)?.let { n -> PrayerMethod.entries.firstOrNull { it.name == n } },
+            rule = sp.getString("prayer_rule", null)?.let { n -> NightRule.entries.firstOrNull { it.name == n } },
+            alertsOn = sp.getBoolean("prayer_alerts", false),
+            events = events ?: PrayerEvent.entries.toSet(),
+            sound = sp.getString("prayer_sound", null)?.let { n -> AlertSound.entries.firstOrNull { it.name == n } } ?: AlertSound.DEFAULT,
+            customSound = sp.getString("prayer_sound_uri", null),
+            customSoundName = sp.getString("prayer_sound_name", null),
+            channelVersion = sp.getInt("prayer_channel", 1),
+            mosque = mosque,
+            asrAlertHanafi = sp.getBoolean("prayer_asr_hanafi", true),
+            seconds = sp.getBoolean("prayer_seconds", false),
+        )
+    }
+
+    fun savePrayer(p: PrayerSettings) {
+        sp.edit()
+            .putString("prayer_method", p.method?.name)
+            .putString("prayer_rule", p.rule?.name)
+            .putBoolean("prayer_alerts", p.alertsOn)
+            .putStringSet("prayer_events", p.events.map { it.name }.toSet())
+            .putString("prayer_sound", p.sound.name)
+            .putString("prayer_sound_uri", p.customSound)
+            .putString("prayer_sound_name", p.customSoundName)
+            .putInt("prayer_channel", p.channelVersion)
+            .putBoolean("prayer_asr_hanafi", p.asrAlertHanafi)
+            .putBoolean("prayer_seconds", p.seconds)
+            .putString(
+                "prayer_mosque",
+                p.mosque?.let { m ->
+                    JSONObject().put("name", m.name).put("ar", m.nameAr).put("lat", m.lat).put("lon", m.lon)
+                        .put("country", m.country).put("place", m.place).put("tz", m.tz)
+                        .apply { if (m.capacity != null) put("cap", m.capacity) }.toString()
+                },
+            )
+            .apply()
     }
 
     fun rooms(): List<Room> {
