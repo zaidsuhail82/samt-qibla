@@ -98,6 +98,8 @@ def claim_ids(e, prop):
 
 # Kept whatever the records say: Hagia Sophia (a mosque again since 2020) and the Ibrahimi Mosque in Hebron.
 ALWAYS = {"Q12506", "Q204200"}
+# Working mosques whose records still carry an old museum or destroyed state (Trabzon since 2013; Baku rebuilt in the 1990s).
+ALWAYS_NAMES = ("hagia sophia", "bibi-heybat")
 MOSQUE_WORDS = ("mosque", "masjid", "jami", "camii", "cami ", "mezquita", "mescid", "džamija", "xhamia", "hagia sophia", "jama ")
 # Not a mosque building, or no longer one.
 NEVER = {"Q193163", "Q656765"}
@@ -166,7 +168,7 @@ def main():
         once churches and keep "church building" among their types, so a type only counts against a building
         whose name doesn't say mosque.
         """
-        if qid in ALWAYS:
+        if qid in ALWAYS or any(it["en"].lower().startswith(w) for w in ALWAYS_NAMES):
             return None
         if qid in NEVER:
             return "listed"
