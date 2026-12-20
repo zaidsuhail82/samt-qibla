@@ -96,8 +96,9 @@ def claim_ids(e, prop):
     return preferred or [i for _, i in ids]
 
 
-# Kept whatever the records say (Hagia Sophia is a mosque again since 2020).
-ALWAYS = {"Q12506"}
+# Kept whatever the records say: Hagia Sophia (a mosque again since 2020) and the Ibrahimi Mosque in Hebron.
+ALWAYS = {"Q12506", "Q204200"}
+MOSQUE_WORDS = ("mosque", "masjid", "jami", "camii", "cami ", "mezquita", "mescid", "džamija", "xhamia", "hagia sophia", "jama ")
 # Not a mosque building, or no longer one.
 NEVER = {"Q193163", "Q656765"}
 BAD_USE = ("destroy", "demolish", "ruin", "closed", "abandon", "disused", "museum", "not in use", "former")
@@ -160,22 +161,31 @@ def main():
     names = entities(refs, "labels")
 
     def why_not(qid, it):
-        """Reason to leave a building out: it is no longer a mosque, or never mainly one."""
+        """
+        Reason to leave a building out: it is no longer a mosque, or never mainly one. Many working mosques were
+        once churches and keep "church building" among their types, so a type only counts against a building
+        whose name doesn't say mosque.
+        """
         if qid in ALWAYS:
             return None
         if qid in NEVER:
             return "listed"
-        if it["ended"]:
+        n = it["en"].lower()
+        named_mosque = any(w in n for w in MOSQUE_WORDS)
+        if it["ended"] and not n.startswith("jameh mosque"):
             return "demolished or closed"
         for u in it["use"]:
             if any(w in label(names.get(u, {}), "en").lower() for w in BAD_USE):
                 return "state of use"
         for t in it["types"]:
             tl = label(names.get(t, {}), "en").lower()
-            if "mosque" not in tl and any(w in tl for w in BAD_TYPES):
+            if "mosque" in tl or "former" in tl:
+                continue
+            if "museum" in tl:
+                return "now a " + tl
+            if any(w in tl for w in BAD_TYPES) and (not named_mosque or "cathedral" in n or "church" in n):
                 return "also a " + tl
-        n = it["en"].lower()
-        if "mosque" not in n and "masjid" not in n and any(w in n for w in BAD_NAMES):
+        if not named_mosque and any(w in n for w in BAD_NAMES):
             return "name"
         return None
 
