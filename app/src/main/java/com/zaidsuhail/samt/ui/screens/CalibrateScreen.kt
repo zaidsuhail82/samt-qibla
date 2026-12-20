@@ -171,7 +171,7 @@ fun CalibrateScreen(vm: SamtViewModel, onBack: () -> Unit) {
             }
             if (!fieldOk && expectedUt != null && !hs.fieldUt.isNaN()) {
                 Text(
-                    "The field here does not match the Earth's. Something magnetic is close: move away from it and calibrate again.",
+                    "The field doesn't match the Earth's yet. Keep turning the phone through every side. If it stays off, steel or electronics close by may be bending it.",
                     style = Type.bodySmall.copy(color = Palette.Red),
                     textAlign = TextAlign.Center,
                 )

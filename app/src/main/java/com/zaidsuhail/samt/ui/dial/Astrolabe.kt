@@ -125,7 +125,7 @@ private fun DialFace(qibla: Double?, rotationDeg: () -> Float, disturbed: Boolea
                 .fillMaxSize()
                 .graphicsLayer {
                     rotationZ = rotationDeg()
-                    alpha = if (disturbed) 0.45f else 1f
+                    alpha = if (disturbed) 0.6f else 1f
                 },
         ) {
             val s = size.minDimension / 360f

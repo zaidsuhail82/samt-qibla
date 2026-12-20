@@ -120,14 +120,29 @@ fun QiblaScreen(
         }
     }
 
-    // Problems are shown only when they exist.
+    // Checks on the compass, shown only when something is wrong. The measured field is compared with the World
+    // Magnetic Model for this place. When it is off, the sensor may need calibrating, or steel or electronics
+    // nearby may be bending the field: either way the compass can't be trusted until it matches again.
     val expectedF = place.field?.f?.div(1000.0)
     val expectedDip = place.field?.inclination
     val fieldDev = if (expectedF != null && !hs.fieldUt.isNaN()) abs(hs.fieldUt - expectedF) / expectedF else 0.0
     val dipDev = if (expectedDip != null && !hs.dipDeg.isNaN()) abs(hs.dipDeg - expectedDip) else 0.0
     val holding = hs.hold != null
-    val disturbed = !holding && (fieldDev > 0.15 || dipDev > 6.0)
-    val needsCal = !holding && !disturbed && (hs.magAccuracy in 0..1 || fieldDev > 0.08 || dipDev > 4.0)
+    val fieldBad = fieldDev > 0.15 || dipDev > 6.0
+    val fieldGood = fieldDev < 0.10 && dipDev < 4.0
+    // Wait a moment before warning, and before clearing, so a brief wobble doesn't flash a notice.
+    var fieldOff by remember { mutableStateOf(false) }
+    LaunchedEffect(fieldBad, fieldGood) {
+        if (fieldBad && !fieldOff) {
+            delay(2500)
+            fieldOff = true
+        } else if (fieldGood && fieldOff) {
+            delay(1500)
+            fieldOff = false
+        }
+    }
+    val uncalibrated = !holding && hs.magAccuracy in 0..1
+    val disturbed = !holding && fieldOff
 
     var now by remember { mutableLongStateOf(System.currentTimeMillis()) }
     LaunchedEffect(holding) {
@@ -153,8 +168,13 @@ fun QiblaScreen(
                 !hs.available -> Notice(Palette.Red, "This phone has no compass sensor. Use the Sun or Room tab.")
                 !place.ready && !loc.permission -> Notice(Palette.Gold, "Allow location so the Qibla is worked out for where you are.", "Allow", askLocation)
                 !place.ready -> Notice(Palette.Gold, "Waiting for GPS. Or pick your town from the atlas.", "Atlas", onAtlas)
-                disturbed -> Notice(Palette.Red, "Metal nearby is pulling the compass. Step away from it, or use the sun.", "Sun", onSun)
-                needsCal -> Notice(Palette.Gold, "Calibrate the compass for the best accuracy.", "Calibrate", onCalibrate)
+                uncalibrated -> Notice(Palette.Gold, "The compass needs calibrating. Wave the phone in a figure of eight.", "Calibrate", onCalibrate)
+                disturbed -> Notice(
+                    Palette.Red,
+                    "The magnetic field here doesn't match the Earth's, so the compass may be off. Calibrate it, or use the Sun tab.",
+                    "Calibrate",
+                    onCalibrate,
+                )
             }
             hs.hold?.let { h ->
                 val mins = ((now - h.sinceMs) / 60_000).toInt()
