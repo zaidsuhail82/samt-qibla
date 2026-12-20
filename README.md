@@ -1,54 +1,138 @@
+<p align="center">
+  <a href="https://github.com/zaidsuhail82/samt-qibla/releases/tag/test-build"><img src="docs/banner.svg" width="100%" alt="Samt Qibla. An offline Qibla compass with exact prayer times, developed by Muhammad Zaid Suhail. It finds the shortest path to the Kaaba over the real shape of the Earth."></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/zaidsuhail82/samt-qibla/releases/tag/test-build"><img src="docs/download.svg" height="64" alt="Download the Android test app"></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/zaidsuhail82/samt-qibla/actions/workflows/android.yml"><img src="https://github.com/zaidsuhail82/samt-qibla/actions/workflows/android.yml/badge.svg" alt="Android build"></a>
+  <img src="https://img.shields.io/badge/Android-8.0%20and%20newer-121E45" alt="Android 8.0 and newer">
+  <img src="https://img.shields.io/badge/internet-not%20needed-8C6A2B" alt="No internet needed">
+  <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-1B2B5A" alt="Kotlin and Jetpack Compose">
+</p>
+
 # Samt Qibla
 
-An Android Qibla compass built for accuracy. It works with no internet: GPS, the phone's sensors and the maths on the phone are all it needs.
+Samt Qibla is an Android app that shows the exact direction to the Kaaba, and the prayer times for the exact spot you are standing on. It works with no internet at all: GPS, the phone's sensors and the maths on the phone are all it needs. The app has no internet permission, so nothing you do in it can leave your phone.
+
+*Samt al-qibla* (سمت القبلة) is Arabic for the direction of the Qibla. The English word *azimuth* comes from the same Arabic word.
 
 Developed by Muhammad Zaid Suhail.
+
+## Contents
+
+- [What it does](#what-it-does)
+- [Screens](#screens)
+- [How it finds the Qibla](#how-it-finds-the-qibla)
+- [Prayer times](#prayer-times)
+- [Install](#install)
+- [Build it yourself](#build-it-yourself)
+- [How the code is laid out](#how-the-code-is-laid-out)
+- [Tests](#tests)
+- [Credits](#credits)
+
+## What it does
+
+| | |
+|---|---|
+| **The exact Qibla** | The direction of the shortest path to the Kaaba over the real shape of the Earth. From Slough it is 118.36° from true north. |
+| **True north** | A phone's compass points to magnetic north. The app corrects it with the World Magnetic Model 2025 for your place and date. |
+| **A steady needle** | The needle stays still when you do and follows quickly when you turn. |
+| **Compass check** | The app compares the magnetic field the phone measures with the one the Earth should have there, and tells you when metal nearby is bending it. |
+| **No compass needed** | The sun, the moon or a shadow give the true direction from their computed positions. After a fix, the gyroscope holds it for several minutes. |
+| **Rooms** | Put the back of the phone flat on a wall and the app tells you how far to turn from it. Save each room for next time. |
+| **Earth** | A globe of place names, centred on you, with day and night as they are right now. The shortest path to the Kaaba is a straight gold line on it, and your phone is a second line. When they meet, you face the Kaaba. |
+| **Prayer times** | Fajr, sunrise, zawal, Dhuhr, both Asr times, Maghrib, Isha, midnight and the last third of the night, worked out for your exact spot and date. Every common method is shown side by side, and you pick one. |
+| **Alerts** | An alert at the exact second of each time you choose, with the phone's sound, any sound saved on the phone, vibration only or silence. |
+| **Mosques** | About 1,600 of the world's best-known mosques. Pick one to see its prayer times on its own local clock, with its distance from you and its Qibla. |
+| **Offline atlas** | About 238,000 towns and cities. Search them with no internet; other spellings work too, so "Mecca" finds Makkah. |
+| **Private** | No account, no tracking, no ads and no internet permission. |
+
+## Screens
+
+<p align="center"><img src="docs/screens.jpg" width="100%" alt="The Qibla compass turning to the Qibla and facing it, the Earth globe, prayer times, alerts, mosques, the sun and the room screens"></p>
+<p align="center"><sub>Drawn by the automatic screen test on a simulated phone in Slough, on every build.</sub></p>
 
 ## How it finds the Qibla
 
 - **The Kaaba point.** Every number uses 21.4224991° N, 39.8261945° E (Plus Code 7GHXCRCG+XFW), the centre of the Kaaba with the Hatim.
-- **The direction.** The Qibla is the start of the shortest path over the Earth to that point, solved on the WGS-84 ellipsoid with Charles Karney's geodesic method (GeographicLib). A flat map's straight line gives a different answer: from Slough it would say 133.38° instead of 118.36°.
+- **The direction.** The Qibla is the start of the shortest path over the Earth to that point, solved on the WGS-84 ellipsoid with Charles Karney's geodesic method (GeographicLib). A straight line on a flat map gives a different answer: from Slough it would say 133.38° instead of 118.36°.
 - **True north.** The phone's compass points to magnetic north. The app turns that into true north with the World Magnetic Model 2025, worked out for your place and date.
-- **A steady needle.** The fused rotation sensor is smoothed with a One Euro filter and drawn with a damped spring, so it stays still when you are still and follows quickly when you turn.
-- **Checks on the compass.** The measured field strength and dip are compared with the model. When they do not match (metal nearby), the app says so.
-- **Without the compass.** The sun, the moon or a shadow give the true direction from their computed positions. After a fix, the gyroscope holds the direction for several minutes, so metal no longer matters.
-- **Rooms.** Measure a wall once and the Qibla is given as an angle from that wall.
-- **Offline atlas.** About 238,000 towns and cities from GeoNames, searchable with no internet. Accents and well-known other names work too ("Mecca" finds Makkah).
-- **Earth.** A globe of place names only (no borders), centred on you, with day and night as they are now. The shortest path to the Kaaba is a straight gold line on it; the phone's direction is a second line, and when they meet you face the Kaaba.
+- **A steady needle.** The fused rotation sensor is smoothed with a One Euro filter and drawn with a damped spring.
+- **Checks on the compass.** The measured field strength and dip are compared with the model. Only a large difference that lasts a few seconds counts, so normal indoor noise does not set off a warning.
+- **Without the compass.** The sun, the moon or a shadow give the true direction from their computed positions. After a fix, the gyroscope holds the direction, so metal no longer matters.
+- **Offline atlas.** Built from GeoNames into a compact file inside the app, with accents and well-known other names searchable.
 
 ## Prayer times
 
-Worked out on the phone for the exact spot and date, from the sun's position (NOAA solar equations):
+Every time is worked out on the phone from the sun's position (NOAA's solar equations), for the exact spot and date. No timetable is downloaded.
 
-- **Sunrise and Maghrib** when the sun's upper edge touches the horizon (0.833° below, with refraction).
-- **Zawal** while the sun's disc crosses the meridian; **Dhuhr** once its trailing edge has passed.
-- **Asr** when a shadow equals the object's length plus its noon shadow, and the **Hanafi** Asr at twice the length. Both are shown.
-- **Fajr and Isha** depend on how far below the horizon the sun must be. Every common method is shown side by side (Muslim World League, Moonsighting Committee, ISNA, Karachi, Egypt, Umm al-Qura, Kuwait, Qatar, Singapore, Tehran) and you pick one. Where the sky never gets dark enough, a night rule applies.
-- **Mosques.** About 1,500 of the world's best-known mosques from Wikidata: prayer times at any of them, with distance and Qibla.
-- **Alerts** at the exact moment of each time you choose, with the phone's sound, any sound saved on the phone, vibration or silence.
+- **Sunrise and Maghrib** are when the sun's top edge touches the horizon: 0.833° below it, allowing for the air bending the light.
+- **Zawal** is while the sun's disc crosses its highest point, about two minutes. **Dhuhr** starts once its trailing edge has passed. Many timetables add a few minutes either side to be safe; the app shows the exact crossing.
+- **Asr** is when a shadow equals the object's length plus its noon shadow. The **Hanafi** Asr, at twice the length, is shown too.
+- **Fajr and Isha** depend on how far below the horizon the sun must be for dawn's first light and dusk's last, and scholars set this differently. The app shows every common method side by side: Muslim World League, Moonsighting Committee, ISNA, Karachi, Egypt, Umm al-Qura, Kuwait, Qatar, Singapore and Tehran.
+- **High latitudes.** Where the sky never gets dark enough, as in UK summers, a night rule gives Fajr and Isha from a share of the night.
 
-The engine is tested against adhan-js 4.4.6 on 320 cases (8 places, 4 dates, 10 methods): sunrise and Maghrib agree within 3 seconds.
+This is why mosques and apps can differ. In Slough on 20 December 2026, the Muslim World League puts Isha at 17:53, while the Moonsighting Committee puts it at 17:34. Start times are rounded up to the minute, so nobody starts early; you can turn on the exact second.
 
-## Build
+The Hijri date follows the Umm al-Qura calendar. Where the month starts by local moon sighting, it can differ by a day.
+
+## Install
+
+1. On your phone, open the [Test build release](https://github.com/zaidsuhail82/samt-qibla/releases/tag/test-build) and download **samt-qibla-test.apk**.
+2. Open the file. If Android asks, allow installs from your browser or file manager.
+3. Open Samt Qibla and allow location. The camera is used only for the sky fix, and notifications only for prayer alerts.
+
+The test app is built again from `main` after every change.
+
+## Build it yourself
 
 GitHub Actions builds everything on each push to `main`:
 
-1. `tools/build_atlas.py` downloads GeoNames and writes `app/src/main/assets/atlas/places.bin`, and the mosque list with each mosque's town and time zone. The list itself (`tools/data/mosques.tsv`) comes from Wikidata through `tools/fetch_mosques.py` (the "Fetch mosque data" workflow).
-2. Gradle runs the unit tests, then builds the test APK and the Play Store bundle.
-3. The test APK goes on the **Test build** release.
+1. `tools/build_atlas.py` downloads GeoNames and writes the offline atlas, then the mosque list with each mosque's town and time zone. The list itself, `tools/data/mosques.tsv`, comes from Wikidata through `tools/fetch_mosques.py` (the *Fetch mosque data* workflow).
+2. Gradle runs the unit tests, then builds the test APK and the Play Store bundle, and checks that the app asks for no internet permission.
+3. The screen test draws every screen on a simulated phone, and the test APK goes on the Test build release.
 
 To build on a computer, run the atlas step first:
 
 ```
-python3 tools/build_atlas.py --download --out app/src/main/assets/atlas/places.bin
+python3 tools/build_atlas.py --download --out app/src/main/assets/atlas/places.bin \
+    --mosques tools/data/mosques.tsv --mosques-out app/src/main/assets/atlas/mosques.tsv
 ./gradlew assembleDebug
 ```
 
 The Play Store bundle is signed when these repository secrets are set: `SAMT_KEYSTORE_BASE64`, `SAMT_KEYSTORE_PASSWORD`, `SAMT_KEY_ALIAS`, `SAMT_KEY_PASSWORD`.
 
+## How the code is laid out
+
+```
+app/src/main/java/com/zaidsuhail/samt/
+    core/        The maths: geodesics, World Magnetic Model, sun and moon, prayer times, globe, atlas file
+    sensors/     Heading from the rotation sensor, and calibration
+    location/    GPS and the last saved position
+    atlas/       Opens the offline atlas
+    alerts/      Prayer alerts and their notifications
+    data/        Settings, rooms, mosques and the crash report
+    ui/          Screens, the astrolabe dial, the calligraphy and the theme
+tools/
+    build_atlas.py      The offline atlas from GeoNames, and the mosque list for the app
+    fetch_mosques.py    The mosque list from Wikidata
+    art/                Calligraphy outlines and the app icon
+    brand/              The pictures in this README
+```
+
 ## Tests
 
-The unit tests check the maths against outside references: GeographicLib for the geodesics, all 12 official NOAA test values for WMM2025, astropy for the sun and moon, Google's Open Location Code for Plus Codes, and a numerical march along the ellipsoid for the rhumb line.
+The unit tests check the maths against outside references:
+
+- GeographicLib for the geodesics
+- all 12 official NOAA test values for the World Magnetic Model 2025
+- astropy for the sun and the moon
+- Google's Open Location Code for Plus Codes
+- a numerical march along the ellipsoid for the rhumb line
+- adhan-js on 320 prayer time cases (8 places, 4 dates, 10 methods), where sunrise and Maghrib agree within 3 seconds
 
 ## Credits
 
@@ -56,6 +140,7 @@ The unit tests check the maths against outside references: GeographicLib for the
 - World Magnetic Model 2025 by NOAA and the British Geological Survey, public domain
 - Place names from [GeoNames](https://www.geonames.org), CC BY 4.0
 - Mosque list from [Wikidata](https://www.wikidata.org), CC0
+- adhan-js, MIT licence, used only as a reference in the tests
 - Fonts: Reem Kufi, Amiri, Cormorant Garamond and EB Garamond, SIL Open Font Licence
 
-© 2026 Muhammad Zaid Suhail
+<p align="center"><br>© 2026 Muhammad Zaid Suhail</p>
