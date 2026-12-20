@@ -133,7 +133,8 @@ fun SunScreen(vm: SamtViewModel, onSkyFix: () -> Unit) {
                         p == null -> "Working out today's sun…"
                         p.todayFace.any { it > now } -> "Today the sun stands in the Qibla at ${p.todayFace.first { it > now }.let(::localTime)}. Face the sun then and you face the Kaaba."
                         p.todayBack.any { it > now } -> "Today at ${p.todayBack.first { it > now }.let(::localTime)} the sun is behind the Qibla: your shadow points to the Kaaba."
-                        else -> "No sun-in-Qibla moment left today here. Use the shadow check or a sky fix."
+                        p.todayFace.isEmpty() && p.todayBack.isEmpty() -> "The sun does not line up with the Qibla here today. Use the shadow check or a sky fix."
+                        else -> "The sun has passed the Qibla for today. Use the shadow check or a sky fix."
                     },
                     style = Type.bodySmall,
                 )

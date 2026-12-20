@@ -69,21 +69,17 @@ class ScreensTest {
                     elapsedRealtimeNanos = SystemClock.elapsedRealtimeNanos()
                 },
             )
-            // Lying flat, top edge at 100° from magnetic north: a turn about the vertical axis.
-            val half = Math.toRadians(-100.0) / 2
-            repeat(20) { i ->
-                val e = ShadowSensorManager.createSensorEvent(5, Sensor.TYPE_ROTATION_VECTOR)
-                e.sensor = rotation
-                e.timestamp = SystemClock.elapsedRealtimeNanos() + i * 20_000_000L
-                e.values[0] = 0f
-                e.values[1] = 0f
-                e.values[2] = sin(half).toFloat()
-                e.values[3] = cos(half).toFloat()
-                e.values[4] = Math.toRadians(3.0).toFloat()
-                shadowOf(sensors).sendSensorEventToListeners(e)
-            }
+            step(3000)
+            Thread.sleep(500)
+            step(100)
+            // Lying flat, top edge at 100° from magnetic north (about 101° true): 17° short of the Qibla.
+            point(sensors, rotation, 100.0)
             step(3000)
             shot(scenario, "1-qibla")
+            // Facing the Qibla: 118.36° true is about 117.3° magnetic here.
+            point(sensors, rotation, 117.27)
+            step(3000)
+            shot(scenario, "1b-facing")
 
             open("Accuracy and details")
             shot(scenario, "2-details")
@@ -96,6 +92,7 @@ class ScreensTest {
             open("Sun")
             shot(scenario, "4-sun")
             compose.onNodeWithText("Start sky fix").performClick()
+            step(800)
             shot(scenario, "5-sky-fix")
             open("Back")
 
@@ -104,6 +101,24 @@ class ScreensTest {
 
             open("Atlas")
             shot(scenario, "7-atlas")
+        }
+    }
+
+    /** Sends a stream of rotation readings: phone flat, top edge at [magneticHeading]. */
+    private fun point(sensors: SensorManager, rotation: Sensor, magneticHeading: Double) {
+        val half = Math.toRadians(-magneticHeading) / 2
+        val start = SystemClock.elapsedRealtimeNanos()
+        repeat(40) { i ->
+            @Suppress("DEPRECATION")
+            val e = ShadowSensorManager.createSensorEvent(5, Sensor.TYPE_ROTATION_VECTOR)
+            e.sensor = rotation
+            e.timestamp = start + i * 20_000_000L
+            e.values[0] = 0f
+            e.values[1] = 0f
+            e.values[2] = sin(half).toFloat()
+            e.values[3] = cos(half).toFloat()
+            e.values[4] = Math.toRadians(3.0).toFloat()
+            shadowOf(sensors).sendSensorEventToListeners(e)
         }
     }
 
