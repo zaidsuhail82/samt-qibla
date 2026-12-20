@@ -101,7 +101,10 @@ class ScreensTest {
             point(sensors, rotation, 100.0, upright = true)
             step(1500)
             compose.onNodeWithText("Measure").performClick()
-            step(2500)
+            // The wall is averaged over 1.5 s of real time
+            step(100)
+            Thread.sleep(2200)
+            step(500)
             shot(scenario, "6-room")
             point(sensors, rotation, 100.0)
 
