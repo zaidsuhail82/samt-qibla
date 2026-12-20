@@ -21,14 +21,18 @@ class PrayerTest {
     fun matchesAdhanReference() {
         var worst = 0L
         for (v in PrayerVectors.all) {
-            val d = PrayerTimes.day(v.lat, v.lon, LocalDate.of(v.y, v.m, v.d), ZoneId.of(v.zone), v.method)
+            // adhan's recommended rule: the middle of the night below 48°, a seventh of it above.
+            val rule = if (abs(v.lat) >= 48.0) NightRule.SEVENTH else NightRule.MIDDLE
+            val d = PrayerTimes.day(v.lat, v.lon, LocalDate.of(v.y, v.m, v.d), ZoneId.of(v.zone), v.method, rule)
             val tag = "${v.name} ${v.y}-${v.m}-${v.d} ${v.method}"
             near("$tag sunrise", v.sunrise, d.sunrise, 60)
             near("$tag transit", v.transit, d.transit, 30)
             // adhan takes the noon shadow from the sun's position at midnight UTC, this app from noon itself,
-            // which moves Asr by up to a minute at high latitudes near the equinoxes.
-            near("$tag asr standard", v.asr1, d.asrStandard, 90)
-            near("$tag asr hanafi", v.asr2, d.asrHanafi, 90)
+            // which moves Asr by up to a minute at high latitudes near the equinoxes. This app also casts shadows
+            // from the sun as seen (bent by the air), which moves Asr 10 to 20 s later, more for a low winter sun.
+            val asrTol = if (abs(v.lat) > 55) 150L else 90L
+            near("$tag asr standard", v.asr1, d.asrStandard, asrTol)
+            near("$tag asr hanafi", v.asr2, d.asrHanafi, asrTol)
             near("$tag maghrib", v.maghrib, d.maghrib, 60)
             // Fajr by a night rule uses the night before it here, the night after it in adhan: allow a little more.
             near("$tag fajr", v.fajr, d.fajr, if (d.fajrByRule) 240 else 60)
@@ -80,7 +84,8 @@ class PrayerTest {
         assertEquals(PrayerEvent.DHUHR, a.event)
         val b = PrayerTimes.next(lat, lon, zone, PrayerMethod.MOONSIGHTING, NightRule.SEVENTH, all, true, a.at)!!
         assertEquals(PrayerEvent.ASR, b.event)
-        assertEquals("14:08", java.time.Instant.ofEpochMilli(b.at).atZone(zone).toLocalTime().toString().take(5))
+        // Hanafi Asr: 14:09:23 once the shadow comes from the sun as seen; the formula without the bending gives 14:08.
+        assertEquals("14:09", java.time.Instant.ofEpochMilli(b.at).atZone(zone).toLocalTime().toString().take(5))
         // After Isha the next alert is tomorrow's Fajr.
         val night = java.time.ZonedDateTime.of(2026, 12, 20, 22, 0, 0, 0, zone).toInstant().toEpochMilli()
         val c = PrayerTimes.next(lat, lon, zone, PrayerMethod.MOONSIGHTING, NightRule.SEVENTH, all, true, night)!!
