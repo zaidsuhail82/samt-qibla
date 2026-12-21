@@ -203,6 +203,31 @@ class ScreensTest {
             shot(scenario, "9-mosques")
             open("Back")
             shot(scenario, "9b-prayer-back")
+
+            // The largest text size, at night: the Prayer tab, its times, the widget, the compass and the details page.
+            open("Night look")
+            repeat(3) {
+                compose.onNodeWithContentDescription("Text size", substring = true).performClick()
+                step(600)
+            }
+            step(800)
+            shot(scenario, "12-text-largest-prayer")
+            compose.onNodeWithText("Times for".uppercase()).performScrollTo()
+            step(800)
+            shot(scenario, "12b-text-largest-times")
+            compose.onNodeWithText("The night".uppercase()).performScrollTo()
+            step(600)
+            shot(scenario, "12c-text-largest-night")
+            widget(app, "12d-text-largest-widget")
+            open("Qibla")
+            point(sensors, rotation, 100.0)
+            step(1500)
+            shot(scenario, "12e-text-largest-qibla")
+            open("Accuracy and details")
+            compose.onNodeWithText("Text size").performScrollTo()
+            step(600)
+            shot(scenario, "12f-text-largest-details")
+            open("Back")
         }
     }
 
@@ -230,7 +255,7 @@ class ScreensTest {
     }
 
     /** The home screen widget, drawn the way a launcher would draw it. */
-    private fun widget(app: Application) {
+    private fun widget(app: Application, name: String = "10-widget") {
         try {
             val views = com.zaidsuhail.samt.widget.PrayerWidget.views(app)
             val parent = android.widget.FrameLayout(app)
@@ -245,8 +270,8 @@ class ScreensTest {
             c.drawColor(0xFF33415C.toInt())
             c.translate(20f, 20f)
             v.draw(c)
-            File(out, "10-widget.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
-            println("screen 10-widget drawn")
+            File(out, "$name.png").outputStream().use { bmp.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            println("screen $name drawn")
         } catch (e: Throwable) {
             println("widget could not be drawn here: $e")
         }

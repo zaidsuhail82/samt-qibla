@@ -1,5 +1,9 @@
 package com.zaidsuhail.samt.ui.screens
 
+import com.zaidsuhail.samt.ui.theme.WithTextScale
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import com.zaidsuhail.samt.ui.theme.TextSize
 import com.zaidsuhail.samt.ui.components.Chip
 import com.zaidsuhail.samt.ui.theme.ThemeMode
 import android.content.Context
@@ -132,6 +136,7 @@ private val ARABIC_WORDS = listOf(
     "١٠ ٢٠ ٣٠" to "10, 20, 30: the dial's numerals, in Arabic-Indic digits",
 )
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun DetailsScreen(vm: SamtViewModel, onBack: () -> Unit, onMaths: () -> Unit = {}) {
     val context = LocalContext.current
@@ -190,9 +195,16 @@ fun DetailsScreen(vm: SamtViewModel, onBack: () -> Unit, onMaths: () -> Unit = {
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             val theme by vm.theme.collectAsState()
+            val textSize by vm.textSize.collectAsState()
             Section("Look") {
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     ThemeMode.entries.forEach { m -> Chip(m.title, theme == m, onClick = { vm.setTheme(m) }) }
+                }
+                Spacer(Modifier.height(10.dp))
+                Text("Text size", style = Type.bodySmall)
+                Spacer(Modifier.height(6.dp))
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    TextSize.entries.forEach { t -> Chip(t.title, textSize == t, onClick = { vm.setTextSize(t) }) }
                 }
                 Spacer(Modifier.height(10.dp))
                 LineButton("The maths behind every number", onMaths, Modifier.fillMaxWidth(), icon = "sigma")
@@ -460,7 +472,7 @@ private fun LicencesDialog(onDismiss: () -> Unit) {
     val text = remember(open) {
         open?.let { name -> runCatching { context.assets.open("licenses/$name").bufferedReader().use { it.readText() } }.getOrDefault("") }
     }
-    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = onDismiss, properties = DialogProperties(usePlatformDefaultWidth = false)) { WithTextScale {
         Column(
             Modifier
                 .fillMaxWidth(0.92f)
@@ -494,5 +506,5 @@ private fun LicencesDialog(onDismiss: () -> Unit) {
             Spacer(Modifier.height(10.dp))
             LineButton(if (text == null) "Close" else "Back", { if (text == null) onDismiss() else open = null }, Modifier.fillMaxWidth())
         }
-    }
+    } }
 }

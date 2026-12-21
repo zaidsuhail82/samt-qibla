@@ -1,5 +1,6 @@
 package com.zaidsuhail.samt.ui.components
 
+import com.zaidsuhail.samt.ui.theme.WithTextScale
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -35,7 +36,7 @@ import com.zaidsuhail.samt.ui.theme.Type
 fun CrashDialog(report: String, onClose: () -> Unit) {
     val context = LocalContext.current
     var copied by remember { mutableStateOf(false) }
-    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) {
+    Dialog(onDismissRequest = onClose, properties = DialogProperties(usePlatformDefaultWidth = false)) { WithTextScale {
         Column(
             Modifier
                 .fillMaxWidth(0.92f)
@@ -70,5 +71,5 @@ fun CrashDialog(report: String, onClose: () -> Unit) {
                 )
             }
         }
-    }
+    } }
 }

@@ -188,7 +188,7 @@ val CartoucheShape = GenericShape { size, _ ->
 fun Cartouche(modifier: Modifier = Modifier, content: @Composable RowScope.() -> Unit) {
     Box(
         modifier
-            .height(48.dp)
+            .heightIn(min = 48.dp)
             .background(Brush.horizontalGradient(listOf(Color(0xFF8C6A2B), Color(0xFFF1D896), Color(0xFF8C6A2B))), CartoucheShape)
             .padding(1.5.dp)
             .background(

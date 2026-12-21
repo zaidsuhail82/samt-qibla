@@ -5,6 +5,7 @@ import com.zaidsuhail.samt.core.Angles
 import com.zaidsuhail.samt.core.NightRule
 import com.zaidsuhail.samt.core.PrayerEvent
 import com.zaidsuhail.samt.core.PrayerMethod
+import com.zaidsuhail.samt.ui.theme.TextSize
 import com.zaidsuhail.samt.ui.theme.ThemeMode
 import org.json.JSONArray
 import org.json.JSONObject
@@ -63,6 +64,8 @@ data class PrayerSettings(
     val asrAlertHanafi: Boolean = true,
     /** Show times to the second instead of to the minute. */
     val seconds: Boolean = false,
+    /** The home screen widget shows the Hanafi Asr (shadow twice the length) instead of the earlier one. */
+    val widgetAsrHanafi: Boolean = true,
 )
 
 /**
@@ -119,6 +122,12 @@ class Prefs(context: Context) {
         if (sp.getString("last_place_name", null) != name) sp.edit().putString("last_place_name", name).apply()
     }
 
+    fun loadTextSize(): TextSize = sp.getString("text_size", null)?.let { n -> TextSize.entries.firstOrNull { it.name == n } } ?: TextSize.NORMAL
+
+    fun saveTextSize(t: TextSize) {
+        sp.edit().putString("text_size", t.name).apply()
+    }
+
     /** Day, night, or like the phone. The app's own look, night, until changed. */
     fun loadTheme(): ThemeMode = sp.getString("theme", null)?.let { n -> ThemeMode.entries.firstOrNull { it.name == n } } ?: ThemeMode.NIGHT
 
@@ -169,6 +178,7 @@ class Prefs(context: Context) {
             channelVersion = sp.getInt("prayer_channel", 1),
             mosque = mosque,
             asrAlertHanafi = sp.getBoolean("prayer_asr_hanafi", true),
+            widgetAsrHanafi = sp.getBoolean("prayer_widget_asr_hanafi", sp.getBoolean("prayer_asr_hanafi", true)),
             seconds = sp.getBoolean("prayer_seconds", false),
         )
     }
@@ -185,6 +195,7 @@ class Prefs(context: Context) {
             .putString("prayer_sound_name", p.customSoundName)
             .putInt("prayer_channel", p.channelVersion)
             .putBoolean("prayer_asr_hanafi", p.asrAlertHanafi)
+            .putBoolean("prayer_widget_asr_hanafi", p.widgetAsrHanafi)
             .putBoolean("prayer_seconds", p.seconds)
             .putString(
                 "prayer_mosque",

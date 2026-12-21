@@ -132,6 +132,7 @@ object Icons {
         "info" to "M12 3.5a8.5 8.5 0 1 0 0.01 0z M12 10.5v6 M12 7.3v0.4",
         "sigma" to "M17 5H7l5.5 7L7 19h10",
         "theme" to "M12 3.5a8.5 8.5 0 1 0 0.01 0z M12 3.5v17 M12 3.5a8.5 8.5 0 0 1 0 17",
+        "textsize" to "M3.5 18.5 L8.5 5.5 L13.5 18.5 M5.4 13.8h6.2 M14.5 18.5 L18 10 L21.5 18.5 M15.6 15.6h4.8",
         "seal" to star8,
         "eight" to eight,
     )

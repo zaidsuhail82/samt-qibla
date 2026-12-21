@@ -1,5 +1,6 @@
 package com.zaidsuhail.samt.ui.screens
 
+import com.zaidsuhail.samt.ui.theme.WithTextScale
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -191,7 +192,7 @@ private fun PlaceRow(p: Place, sub: String, onClick: () -> Unit) {
 private fun PlaceDialog(p: Place, onDismiss: () -> Unit, onUse: () -> Unit) {
     val q = remember(p.index) { Qibla.compute(p.lat, p.lon) }
     val decl = remember(p.index) { Wmm.field(p.lat, p.lon, 0.0, Wmm.decimalYear(System.currentTimeMillis())).declination }
-    Dialog(onDismissRequest = onDismiss) {
+    Dialog(onDismissRequest = onDismiss) { WithTextScale {
         Jadwal(Modifier.fillMaxWidth().background(Palette.Ink)) {
             Text(p.name, style = Type.value.copy(fontSize = 24.sp))
             Text(listOfNotNull(p.region, p.country).joinToString(", "), style = Type.bodySmall)
@@ -208,7 +209,7 @@ private fun PlaceDialog(p: Place, onDismiss: () -> Unit, onUse: () -> Unit) {
                 GoldButton("Use this place", onUse, Modifier.weight(1.4f), icon = "pin")
             }
         }
-    }
+    } }
 }
 
 @Composable

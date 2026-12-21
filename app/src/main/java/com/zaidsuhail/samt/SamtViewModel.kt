@@ -28,6 +28,7 @@ import com.zaidsuhail.samt.sensors.HeadingEngine
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
 import com.zaidsuhail.samt.core.MosqueFile
+import com.zaidsuhail.samt.ui.theme.TextSize
 import com.zaidsuhail.samt.ui.theme.ThemeMode
 import com.zaidsuhail.samt.widget.PrayerWidget
 import kotlinx.coroutines.flow.StateFlow
@@ -86,6 +87,16 @@ class SamtViewModel(app: Application) : AndroidViewModel(app) {
 
     private val _theme = MutableStateFlow(prefs.loadTheme())
     val theme: StateFlow<ThemeMode> = _theme.asStateFlow()
+
+    private val _textSize = MutableStateFlow(prefs.loadTextSize())
+    val textSize: StateFlow<TextSize> = _textSize.asStateFlow()
+
+    fun setTextSize(t: TextSize) {
+        prefs.saveTextSize(t)
+        _textSize.value = t
+        val app = getApplication<Application>()
+        viewModelScope.launch(Dispatchers.Default) { PrayerWidget.updateAll(app) }
+    }
 
     fun setTheme(m: ThemeMode) {
         prefs.saveTheme(m)

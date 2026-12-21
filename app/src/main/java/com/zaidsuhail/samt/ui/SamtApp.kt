@@ -68,7 +68,8 @@ private fun Screen.tab(): Tab? = when (this) {
 @Composable
 fun SamtApp(vm: SamtViewModel) {
     val theme by vm.theme.collectAsState()
-    SamtTheme(theme) {
+    val textSize by vm.textSize.collectAsState()
+    SamtTheme(theme, textSize.scale) {
         val context = LocalContext.current
         var crash by remember { mutableStateOf(CrashLog.take(context)) }
         var screen by rememberSaveable { mutableStateOf(Screen.QIBLA) }

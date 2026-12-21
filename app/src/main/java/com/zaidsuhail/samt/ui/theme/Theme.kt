@@ -12,12 +12,16 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
@@ -34,6 +38,16 @@ import com.zaidsuhail.samt.R
 
 /** How the app looks: follow the phone, or always day or night. */
 enum class ThemeMode(val title: String) { SYSTEM("Like the phone"), DAY("Day"), NIGHT("Night") }
+
+/** Text size on top of the phone's own font size setting. */
+enum class TextSize(val title: String, val scale: Float) {
+    NORMAL("Normal", 1f),
+    LARGE("Large", 1.15f),
+    LARGER("Larger", 1.3f),
+    LARGEST("Largest", 1.5f);
+
+    fun next(): TextSize = entries[(ordinal + 1) % entries.size]
+}
 
 /**
  * The app's colours. Night is gold on indigo, like the Blue Quran; day is ink and gold on parchment.
@@ -97,8 +111,27 @@ object Type {
     val arabic get() = TextStyle(fontFamily = Fonts.Naskh, fontSize = 15.sp, color = Palette.Gold)
 }
 
+/** The text size chosen in the app. Dialogs open their own window, so they read it from here. */
+val LocalTextScale = staticCompositionLocalOf { 1f }
+
+/**
+ * Scales every sp below it by the app's text size, on top of the phone's own font size. Used once at the top and
+ * again inside each dialog, whose window starts from the phone's size. At normal size the phone's own scaling stays.
+ */
 @Composable
-fun SamtTheme(mode: ThemeMode = ThemeMode.NIGHT, content: @Composable () -> Unit) {
+fun WithTextScale(scale: Float = LocalTextScale.current, content: @Composable () -> Unit) {
+    val base = LocalDensity.current
+    val d = if (scale == 1f) base else Density(base.density, base.fontScale * scale)
+    CompositionLocalProvider(LocalDensity provides d, LocalTextScale provides scale, content = content)
+}
+
+@Composable
+fun SamtTheme(mode: ThemeMode = ThemeMode.NIGHT, textScale: Float = 1f, content: @Composable () -> Unit) {
+    WithTextScale(textScale) { SamtThemeInner(mode, content) }
+}
+
+@Composable
+private fun SamtThemeInner(mode: ThemeMode, content: @Composable () -> Unit) {
     val dark = when (mode) {
         ThemeMode.SYSTEM -> isSystemInDarkTheme()
         ThemeMode.DAY -> false

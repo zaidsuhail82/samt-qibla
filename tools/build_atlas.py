@@ -350,7 +350,8 @@ AHMADI_PHRASES = ("ahmadiyya muslim", "ahmadiyyah muslim", "ahmadiya muslim", "a
 
 
 def is_ahmadi(name, name_en, denomination, operator):
-    if (denomination or "").strip().lower() in AHMADI_DENOMINATIONS:
+    den = (denomination or "").strip().lower()
+    if den in AHMADI_DENOMINATIONS or "ahmadi" in den or "qadian" in den:
         return True
     if "ahmadiyya" in (operator or "").lower() or "ahmadiyah" in (operator or "").lower():
         return True
@@ -452,6 +453,27 @@ def write_local_mosques(places, osm_path, wikidata_path, out):
                 seen[k] = True
                 rows.append([name, ar if ar != name else "", en if en != name else "", lat, lon, 0, 0, 0])
     print(f"OpenStreetMap: {len(rows)} mosques, {dropped} Ahmadiyya left out")
+
+    # Mosques people asked for that OpenStreetMap lacks or names too plainly: rename the one mapped within 120 m,
+    # or add it.
+    extra = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "mosques-extra.tsv")
+    if os.path.exists(extra):
+        with open(extra, encoding="utf-8") as f:
+            next(f)
+            for line in f:
+                e = line.rstrip("\n").split("\t")
+                if len(e) < 4 or not e[0]:
+                    continue
+                lat, lon = float(e[2]), float(e[3])
+                near = [i for i, r in enumerate(rows) if abs(r[3] - lat) < 0.002 and abs(r[4] - lon) < 0.003 and dist(lat, lon, r[3], r[4]) < 0.12]
+                if near:
+                    i = min(near, key=lambda i: dist(lat, lon, rows[i][3], rows[i][4]))
+                    rows[i][0] = e[0]
+                    if e[1]:
+                        rows[i][1] = e[1]
+                else:
+                    rows.append([e[0], e[1], "", lat, lon, 0, 0, 0])
+        print("added the curated mosques from mosques-extra.tsv")
 
     # Well-known mosques from Wikidata: mark the matching OpenStreetMap one, or add it.
     cell_rows = {}

@@ -10,6 +10,7 @@ import android.content.Intent
 import android.content.res.Configuration
 import android.os.Bundle
 import android.os.SystemClock
+import android.util.TypedValue
 import android.widget.RemoteViews
 import com.zaidsuhail.samt.MainActivity
 import com.zaidsuhail.samt.R
@@ -94,6 +95,16 @@ object PrayerWidget {
         val s = prefs.loadPrayer()
         val ink = ink(app, prefs)
         val v = RemoteViews(app.packageName, R.layout.widget_prayer)
+        // The app's text size. The row of six times grows less, so it still fits across a small widget.
+        val big = prefs.loadTextSize().scale.coerceAtMost(1.3f)
+        val row = big.coerceAtMost(1.15f)
+        fun size(id: Int, sp: Float, k: Float) = v.setTextViewTextSize(id, TypedValue.COMPLEX_UNIT_SP, sp * k)
+        size(R.id.next_label, 11f, big)
+        size(R.id.next_time, 26f, big)
+        size(R.id.countdown, 20f, big)
+        size(R.id.place, 11f, big)
+        for (id in NAMES) size(id, 11f, row)
+        for (id in TIMES) size(id, 16f, row)
         v.setInt(R.id.widget_root, "setBackgroundResource", ink.bg)
         v.setInt(R.id.rule, "setBackgroundColor", ink.rule)
         v.setTextColor(R.id.next_label, ink.label)
@@ -115,15 +126,16 @@ object PrayerWidget {
             return v to now + 30 * 60_000L
         }
         val rule = s.rule ?: NightRule.recommended(w.lat)
-        // Asr as the alerts have it: the Hanafi time if chosen there, else the earlier one.
-        val up = PrayerTimes.next(w.lat, w.lon, w.zone, s.method, rule, SHOWN.toSet(), s.asrAlertHanafi, now)
+        // Asr as chosen for the widget in the app: the Hanafi time, or the earlier Shafi'i, Maliki and Hanbali one.
+        val hanafi = s.widgetAsrHanafi
+        val up = PrayerTimes.next(w.lat, w.lon, w.zone, s.method, rule, SHOWN.toSet(), hanafi, now)
         val day = up?.day ?: PrayerTimes.day(w.lat, w.lon, Instant.ofEpochMilli(now).atZone(w.zone).toLocalDate(), w.zone, s.method, rule)
-        val events = PrayerTimes.events(day, s.asrAlertHanafi).toMap()
+        val events = PrayerTimes.events(day, hanafi).toMap()
 
         for ((k, e) in SHOWN.withIndex()) {
             val t = events[e]
             val next = up != null && up.event == e && up.day.date == day.date
-            v.setTextViewText(NAMES[k], e.title)
+            v.setTextViewText(NAMES[k], if (e == PrayerEvent.ASR) (if (hanafi) "Asr H" else "Asr") else e.title)
             v.setTextViewText(TIMES[k], clock(t, w.zone, up = e != PrayerEvent.SUNRISE))
             v.setTextColor(NAMES[k], if (next) ink.accent else ink.text2)
             v.setTextColor(TIMES[k], if (next) ink.bright else ink.text)

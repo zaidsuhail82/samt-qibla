@@ -195,6 +195,7 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
         else -> Color(0xFFFBF6EA).copy(alpha = 0.80f + 0.12f * (1f - sky.lightness))
     }
     var help by rememberSaveable { mutableStateOf(false) }
+    val textSize by vm.textSize.collectAsState()
     var upcoming by remember { mutableStateOf<Upcoming?>(null) }
     val passed = upcoming?.let { now >= it.at } ?: false
     LaunchedEffect(ready, lat, lon, zone, s.method, rule, s.asrAlertHanafi, now / 30_000, passed) {
@@ -239,6 +240,11 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
             left = {
                 FrameIconButton(if (Palette.dark) "sun" else "moon", if (Palette.dark) "Day look" else "Night look") {
                     vm.setTheme(if (Palette.dark) ThemeMode.DAY else ThemeMode.NIGHT)
+                }
+            },
+            right = {
+                FrameIconButton("textsize", "Text size: ${textSize.title}. Tap for ${textSize.next().title.lowercase()}") {
+                    vm.setTextSize(textSize.next())
                 }
             },
         )
@@ -390,6 +396,22 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
                 }
             }
 
+            // The minutes every method agrees on.
+            safeWindow(compare, d)?.let { w ->
+                Jadwal(Modifier.fillMaxWidth(), padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 6.dp), fill = fill) {
+                    SmallCaps("Safe for every method", Modifier.padding(top = 6.dp))
+                    TimeRow("Fajr", "الفجر", "${clock(w.fajrFrom, zone, s.seconds, Round.UP)}–${clock(w.fajrUntil, zone, s.seconds, Round.DOWN)}",
+                        "After the latest start of any method, before sunrise", small = true)
+                    if (w.ishaFrom < w.ishaUntil) {
+                        TimeRow("Isha", "العشاء", "${clock(w.ishaFrom, zone, s.seconds, Round.UP)}–${clock(w.ishaUntil, zone, s.seconds, Round.DOWN)}",
+                            "After the latest start of any method, before the earliest middle of the night", small = true)
+                    } else {
+                        TimeRow("Isha", "العشاء", "none tonight", "One method starts Isha at ${clock(w.ishaFrom, zone, s.seconds, Round.UP)}, after another's middle of the night at ${clock(w.ishaUntil, zone, s.seconds, Round.DOWN)}. Follow one method", small = true)
+                    }
+                    TimeRow("Fasting", "السحور", "by ${clock(w.eatUntil, zone, s.seconds, Round.DOWN)}", "Stop eating by the earliest Fajr of any method", small = true, last = true)
+                }
+            }
+
             // Fajr and Isha by every method, grouped by how they count.
             Jadwal(Modifier.fillMaxWidth(), padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 12.dp, vertical = 10.dp), fill = fill) {
                 SmallCaps("Fajr and Isha · how to count")
@@ -463,6 +485,20 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
                             Text(relativeWords(rel, m, date), style = Type.caption.copy(color = Palette.Text2))
                         }
                     }
+                }
+            }
+
+            // The home screen widget.
+            Jadwal(Modifier.fillMaxWidth(), fill = fill) {
+                SmallCaps("Home screen widget")
+                Spacer(Modifier.height(4.dp))
+                Text("Long-press your home screen, tap Widgets and find Samt Qibla. It shows the next prayer with a countdown.", style = Type.caption)
+                Spacer(Modifier.height(8.dp))
+                Text("Asr on the widget", style = Type.bodySmall)
+                Spacer(Modifier.height(6.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Chip("Shafi'i, Maliki, Hanbali", !s.widgetAsrHanafi, onClick = { vm.updatePrayer { it.copy(widgetAsrHanafi = false) } })
+                    Chip("Hanafi", s.widgetAsrHanafi, onClick = { vm.updatePrayer { it.copy(widgetAsrHanafi = true) } })
                 }
             }
 
@@ -576,6 +612,18 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
             )
         }
     }
+}
+
+/** The window inside every method: Fajr from the latest start to sunrise, Isha from the latest start to the earliest middle of the night. */
+private class SafeWindow(val fajrFrom: Long, val fajrUntil: Long, val ishaFrom: Long, val ishaUntil: Long, val eatUntil: Long)
+
+private fun safeWindow(all: List<Pair<PrayerMethod, PrayerDay>>, d: PrayerDay): SafeWindow? {
+    val fajrs = all.mapNotNull { it.second.fajr }
+    val ishas = all.mapNotNull { it.second.isha }
+    val middles = all.mapNotNull { it.second.midnight }
+    val sunrise = d.sunrise ?: return null
+    if (fajrs.size < all.size || ishas.size < all.size || middles.isEmpty() || all.isEmpty()) return null
+    return SafeWindow(fajrs.max(), sunrise, ishas.max(), middles.min(), fajrs.min())
 }
 
 private fun hoursMinutes(ms: Long): String {
