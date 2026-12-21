@@ -1,87 +1,109 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Samt Qibla prayer times widget: the next prayer with a live countdown, and the day's times. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/widget_root"
+<!-- Samt Qibla prayer times widget: the next prayer with a live countdown and the day's times, over the colour of the sky now. The root is android:id/background, so Android 12 and later round its corners like other widgets. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@android:id/background"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/widget_bg_night"
-    android:gravity="center_vertical"
-    android:orientation="vertical"
-    android:paddingLeft="14dp"
-    android:paddingTop="10dp"
-    android:paddingRight="14dp"
-    android:paddingBottom="10dp">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal">
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical">
-            <TextView
-                android:id="@+id/next_label"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/ebgaramond_medium"
-                android:letterSpacing="0.14"
-                android:maxLines="1"
-                android:text="NEXT PRAYER"
-                android:textColor="#A2977D"
-                android:textSize="11sp" />
-            <TextView
-                android:id="@+id/next_time"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/cormorant_bold"
-                android:includeFontPadding="false"
-                android:maxLines="1"
-                android:text="Samt Qibla"
-                android:textColor="#F1D896"
-                android:textSize="26sp" />
-        </LinearLayout>
-        <LinearLayout
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:gravity="end"
-            android:orientation="vertical">
-            <Chronometer
-                android:id="@+id/countdown"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/cormorant_semibold"
-                android:textColor="#D9B45F"
-                android:textSize="20sp" />
-            <TextView
-                android:id="@+id/place"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:ellipsize="end"
-                android:fontFamily="@font/ebgaramond_regular"
-                android:maxLines="1"
-                android:maxWidth="150dp"
-                android:text="Prayer times"
-                android:textColor="#BBAF95"
-                android:textSize="11sp" />
-        </LinearLayout>
-    </LinearLayout>
+    android:layout_height="match_parent">
 
     <ImageView
-        android:id="@+id/rule"
+        android:id="@+id/sky_base"
         android:layout_width="match_parent"
-        android:layout_height="1dp"
-        android:layout_marginTop="7dp"
-        android:layout_marginBottom="6dp"
-        android:background="#66C9A04E"
-        android:importantForAccessibility="no" />
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_sky_solid" />
+    <ImageView
+        android:id="@+id/sky_top"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_sky_fade" />
+    <ImageView
+        android:id="@+id/sky_frame"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_frame" />
 
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:layout_height="match_parent"
+        android:gravity="center_vertical"
+        android:orientation="vertical"
+        android:paddingLeft="14dp"
+        android:paddingTop="10dp"
+        android:paddingRight="14dp"
+        android:paddingBottom="10dp">
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+                <TextView
+                    android:id="@+id/next_label"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/ebgaramond_semibold"
+                    android:letterSpacing="0.14"
+                    android:maxLines="1"
+                    android:text="NEXT PRAYER"
+                    android:textColor="#E6EFE4CB"
+                    android:textSize="11sp" />
+                <TextView
+                    android:id="@+id/next_time"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/ebgaramond_extrabold"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="Samt Qibla"
+                    android:textColor="#FFFFFF"
+                    android:textSize="26sp" />
+            </LinearLayout>
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:gravity="end"
+                android:orientation="vertical">
+                <Chronometer
+                    android:id="@+id/countdown"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/ebgaramond_bold"
+                    android:textColor="#F6E3A6"
+                    android:textSize="20sp" />
+                <TextView
+                    android:id="@+id/place"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/ebgaramond_semibold"
+                    android:maxLines="1"
+                    android:maxWidth="150dp"
+                    android:text="Prayer times"
+                    android:textColor="#E6EFE4CB"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+        <ImageView
+            android:id="@+id/rule"
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="7dp"
+            android:layout_marginBottom="6dp"
+            android:background="#66F1D896"
+            android:importantForAccessibility="no" />
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -92,19 +114,20 @@
                 android:id="@+id/name_0"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/ebgaramond_regular"
+                android:fontFamily="@font/ebgaramond_bold"
                 android:maxLines="1"
                 android:text="Fajr"
-                android:textColor="#BBAF95"
-                android:textSize="11sp" />
+                android:textColor="#EFE4CB"
+                android:textSize="12sp" />
             <TextView
                 android:id="@+id/time_0"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/cormorant_bold"
+                android:fontFamily="@font/ebgaramond_extrabold"
+                android:includeFontPadding="false"
                 android:maxLines="1"
                 android:text="--:--"
-                android:textColor="#EFE4CB"
+                android:textColor="#FFFFFF"
                 android:textSize="16sp" />
         </LinearLayout>
         <LinearLayout
@@ -117,19 +140,20 @@
                 android:id="@+id/name_1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/ebgaramond_regular"
+                android:fontFamily="@font/ebgaramond_bold"
                 android:maxLines="1"
                 android:text="Sunrise"
-                android:textColor="#BBAF95"
-                android:textSize="11sp" />
+                android:textColor="#EFE4CB"
+                android:textSize="12sp" />
             <TextView
                 android:id="@+id/time_1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/cormorant_bold"
+                android:fontFamily="@font/ebgaramond_extrabold"
+                android:includeFontPadding="false"
                 android:maxLines="1"
                 android:text="--:--"
-                android:textColor="#EFE4CB"
+                android:textColor="#FFFFFF"
                 android:textSize="16sp" />
         </LinearLayout>
         <LinearLayout
@@ -142,19 +166,20 @@
                 android:id="@+id/name_2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/ebgaramond_regular"
+                android:fontFamily="@font/ebgaramond_bold"
                 android:maxLines="1"
                 android:text="Dhuhr"
-                android:textColor="#BBAF95"
-                android:textSize="11sp" />
+                android:textColor="#EFE4CB"
+                android:textSize="12sp" />
             <TextView
                 android:id="@+id/time_2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/cormorant_bold"
+                android:fontFamily="@font/ebgaramond_extrabold"
+                android:includeFontPadding="false"
                 android:maxLines="1"
                 android:text="--:--"
-                android:textColor="#EFE4CB"
+                android:textColor="#FFFFFF"
                 android:textSize="16sp" />
         </LinearLayout>
         <LinearLayout
@@ -167,19 +192,20 @@
                 android:id="@+id/name_3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/ebgaramond_regular"
+                android:fontFamily="@font/ebgaramond_bold"
                 android:maxLines="1"
                 android:text="Asr"
-                android:textColor="#BBAF95"
-                android:textSize="11sp" />
+                android:textColor="#EFE4CB"
+                android:textSize="12sp" />
             <TextView
                 android:id="@+id/time_3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/cormorant_bold"
+                android:fontFamily="@font/ebgaramond_extrabold"
+                android:includeFontPadding="false"
                 android:maxLines="1"
                 android:text="--:--"
-                android:textColor="#EFE4CB"
+                android:textColor="#FFFFFF"
                 android:textSize="16sp" />
         </LinearLayout>
         <LinearLayout
@@ -192,19 +218,20 @@
                 android:id="@+id/name_4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/ebgaramond_regular"
+                android:fontFamily="@font/ebgaramond_bold"
                 android:maxLines="1"
                 android:text="Maghrib"
-                android:textColor="#BBAF95"
-                android:textSize="11sp" />
+                android:textColor="#EFE4CB"
+                android:textSize="12sp" />
             <TextView
                 android:id="@+id/time_4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/cormorant_bold"
+                android:fontFamily="@font/ebgaramond_extrabold"
+                android:includeFontPadding="false"
                 android:maxLines="1"
                 android:text="--:--"
-                android:textColor="#EFE4CB"
+                android:textColor="#FFFFFF"
                 android:textSize="16sp" />
         </LinearLayout>
         <LinearLayout
@@ -217,20 +244,22 @@
                 android:id="@+id/name_5"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/ebgaramond_regular"
+                android:fontFamily="@font/ebgaramond_bold"
                 android:maxLines="1"
                 android:text="Isha"
-                android:textColor="#BBAF95"
-                android:textSize="11sp" />
+                android:textColor="#EFE4CB"
+                android:textSize="12sp" />
             <TextView
                 android:id="@+id/time_5"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/cormorant_bold"
+                android:fontFamily="@font/ebgaramond_extrabold"
+                android:includeFontPadding="false"
                 android:maxLines="1"
                 android:text="--:--"
-                android:textColor="#EFE4CB"
+                android:textColor="#FFFFFF"
                 android:textSize="16sp" />
         </LinearLayout>
+        </LinearLayout>
     </LinearLayout>
-</LinearLayout>
+</FrameLayout>

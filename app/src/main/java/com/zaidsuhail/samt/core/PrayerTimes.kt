@@ -40,7 +40,10 @@ enum class PrayerMethod(
     val maghribAngle: Double = 0.0,
     val seasonal: Boolean = false,
     val shafaq: Shafaq = Shafaq.GENERAL,
+    /** Not a method of its own: the times all the others agree on, worked out from them each day. */
+    val combined: Boolean = false,
 ) {
+    AGREED("Every method agrees", "Fajr and Isha once all twelve below have begun", 0.0, 0.0, combined = true),
     MOONSIGHTING("Moonsighting Committee", "Many UK and North American mosques", 18.0, 18.0, seasonal = true),
     MOONSIGHTING_RED("Moonsighting Committee, red glow", "The Shafi'i, Maliki and Hanbali view of Isha", 18.0, 18.0, seasonal = true, shafaq = Shafaq.RED),
     MOONSIGHTING_WHITE("Moonsighting Committee, white glow", "Abu Hanifa's view of Isha", 18.0, 18.0, seasonal = true, shafaq = Shafaq.WHITE),
@@ -56,6 +59,7 @@ enum class PrayerMethod(
 
     val summary: String
         get() = when {
+            combined -> "The latest Fajr and Isha of every method"
             seasonal && shafaq == Shafaq.RED -> "Seasonal, Isha after the red glow"
             seasonal && shafaq == Shafaq.WHITE -> "Seasonal, Isha after the white glow"
             seasonal -> "Fajr and Isha follow the seasons"
@@ -130,6 +134,14 @@ data class PrayerDay(
     val dawudEnd: Long? = null,
     /** The next morning's Fajr, where the night ends. */
     val nextFajr: Long? = null,
+    /** Every method agreeing: the earliest Fajr, when eating must stop before a fast. Null for a single method. */
+    val fastFrom: Long? = null,
+    /** Every method agreeing: the method whose Fajr starts last, which sets the agreed Fajr. */
+    val agreedFajr: PrayerMethod? = null,
+    /** Every method agreeing: the method whose Isha starts last, which sets the agreed Isha. */
+    val agreedIsha: PrayerMethod? = null,
+    /** Where Dawud's prayer starts when it isn't the middle of the night: the latest middle of all methods. */
+    val dawudStart: Long? = null,
 ) {
     val fajrByRule: Boolean get() = fajrSource != TimeSource.SIGN
     val ishaByRule: Boolean get() = ishaSource != TimeSource.SIGN
@@ -145,6 +157,7 @@ object PrayerTimes {
 
     /** Times for [date] at a place, with that place's clock in [zone]. [method] null: only the times every method shares. */
     fun day(lat: Double, lon: Double, date: LocalDate, zone: ZoneId, method: PrayerMethod?, rule: NightRule = NightRule.recommended(lat)): PrayerDay {
+        if (method != null && method.combined) return agree(each(lat, lon, date, zone, rule))
         val transit = transitNear(noonOf(date, zone), lat, lon)
         val dec = SunCalc.position(transit, lat, lon).declination
         // The sun's disc takes a minute or so to cross the meridian: zawal lasts from its leading edge to its trailing edge.
@@ -202,15 +215,55 @@ object PrayerTimes {
         return fajrFor(transit, sunrise, lat, lon, date, zone, method, rule).first
     }
 
-    /** The other ways of counting: every method's Fajr and Isha for one day, for comparing. */
-    fun compare(lat: Double, lon: Double, date: LocalDate, zone: ZoneId, rule: NightRule = NightRule.recommended(lat)): List<Pair<PrayerMethod, PrayerDay>> =
-        PrayerMethod.entries.map { it to day(lat, lon, date, zone, it, rule) }
+    /** The other ways of counting: every method's Fajr and Isha for one day, for comparing, with what all agree on first. */
+    fun compare(lat: Double, lon: Double, date: LocalDate, zone: ZoneId, rule: NightRule = NightRule.recommended(lat)): List<Pair<PrayerMethod, PrayerDay>> {
+        val each = each(lat, lon, date, zone, rule)
+        return listOf(PrayerMethod.AGREED to agree(each)) + each
+    }
+
+    /** Every method on its own for one day: the twelve the agreed times come from. */
+    private fun each(lat: Double, lon: Double, date: LocalDate, zone: ZoneId, rule: NightRule) =
+        PrayerMethod.entries.filter { !it.combined }.map { it to day(lat, lon, date, zone, it, rule) }
+
+    /**
+     * The times every method agrees on. Fajr and Isha are prayed once the last method has started them. Isha's
+     * chosen time ends at the earliest middle of the night. The last third begins with the latest method's and the
+     * night ends with the earliest Fajr, which is also when eating must stop before a fast. Dawud's prayer runs from
+     * the latest middle to the earliest five sixths. Maghrib stays at sunset. Where any method has no time, nothing
+     * is agreed, so that time is left out.
+     */
+    fun agree(all: List<Pair<PrayerMethod, PrayerDay>>): PrayerDay {
+        val parts = all.filter { !it.first.combined }
+        val base = (parts.firstOrNull { it.first.maghribAngle == 0.0 } ?: parts.first()).second
+        fun latest(f: (PrayerDay) -> Long?): Pair<PrayerMethod, PrayerDay>? =
+            if (parts.any { f(it.second) == null }) null else parts.maxBy { f(it.second)!! }
+        fun latestTime(f: (PrayerDay) -> Long?): Long? = latest(f)?.let { f(it.second) }
+        fun earliest(f: (PrayerDay) -> Long?): Long? =
+            if (parts.any { f(it.second) == null }) null else parts.minOf { f(it.second)!! }
+        val fajr = latest { it.fajr }
+        val isha = latest { it.isha }
+        return base.copy(
+            fajr = fajr?.second?.fajr,
+            isha = isha?.second?.isha,
+            maghrib = base.sunset,
+            midnight = earliest { it.midnight },
+            lastThird = latestTime { it.lastThird },
+            dawudEnd = earliest { it.dawudEnd },
+            nextFajr = earliest { it.nextFajr },
+            fajrSource = fajr?.second?.fajrSource ?: TimeSource.SIGN,
+            ishaSource = isha?.second?.ishaSource ?: TimeSource.SIGN,
+            fastFrom = earliest { it.fajr },
+            agreedFajr = fajr?.first,
+            agreedIsha = isha?.first,
+            dawudStart = latestTime { it.midnight },
+        )
+    }
 
     /** This year's relative estimation for a method at a place: the shares, and when the signs go missing. */
     data class Relative(val fajr: TwilightYear.Summary?, val isha: TwilightYear.Summary?)
 
     fun relative(lat: Double, lon: Double, date: LocalDate, zone: ZoneId, method: PrayerMethod): Relative? {
-        if (method.seasonal || abs(lat) < RELATIVE_FROM) return null
+        if (method.seasonal || method.combined || abs(lat) < RELATIVE_FROM) return null
         val year = TwilightYear.of(lat, lon, zone, date)
         return Relative(
             year.summary(method.fajrAngle, evening = false),

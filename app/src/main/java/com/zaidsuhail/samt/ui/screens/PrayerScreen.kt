@@ -342,7 +342,11 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
             Jadwal(Modifier.fillMaxWidth(), padding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp, vertical = 6.dp), fill = fill) {
                 val chooseMethod = "Pick a method below"
                 TimeRow("Fajr", "الفجر", clock(d.fajr, zone, s.seconds, Round.UP),
-                    if (m == null) chooseMethod else fajrNote(m, d, rule, relative, lat, date) + " · " + m.title,
+                    when {
+                        m == null -> chooseMethod
+                        m.combined -> "Every method has begun Fajr (the last: ${d.agreedFajr?.title ?: "—"}). Stop eating for a fast by ${clock(d.fastFrom, zone, s.seconds, Round.DOWN)}, the earliest Fajr"
+                        else -> fajrNote(m, d, rule, relative, lat, date) + " · " + m.title
+                    },
                     next = nextEvent == PrayerEvent.FAJR)
                 TimeRow("Sunrise", "الشروق", clock(d.sunrise, zone, s.seconds, Round.DOWN), "Fajr ends as the sun's edge appears",
                     next = nextEvent == PrayerEvent.SUNRISE)
@@ -359,7 +363,11 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
                     if ((m?.maghribAngle ?: 0.0) > 0) "Sun ${Angles.fmt(m!!.maghribAngle, 1)}° below the horizon" else "The whole sun has set",
                     next = nextEvent == PrayerEvent.MAGHRIB)
                 TimeRow("Isha", "العشاء", clock(d.isha, zone, s.seconds, Round.UP),
-                    if (m == null) chooseMethod else ishaNote(m, d, rule, relative, lat, date) + " · " + m.title,
+                    when {
+                        m == null -> chooseMethod
+                        m.combined -> "Every method has begun Isha (the last: ${d.agreedIsha?.title ?: "—"})"
+                        else -> ishaNote(m, d, rule, relative, lat, date) + " · " + m.title
+                    },
                     next = nextEvent == PrayerEvent.ISHA, last = true)
                 CheckRow("Show the exact second", s.seconds) { on -> vm.updatePrayer { it.copy(seconds = on) } }
                 Text(
@@ -378,17 +386,27 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
                         SmallCaps("The night", Modifier.weight(1f))
                         Text("${hoursMinutes(night)} from sunset to Fajr", style = Type.caption)
                     }
+                    val agreed = m?.combined == true
                     TimeRow("Middle of the night", "منتصف الليل", clock(d.midnight, zone, s.seconds, Round.DOWN),
-                        "Halfway from sunset to Fajr. Isha's chosen time ends here (Muslim 612)", small = true)
+                        if (agreed) "The earliest middle of any method. Isha's chosen time ends here (Muslim 612)"
+                        else "Halfway from sunset to Fajr. Isha's chosen time ends here (Muslim 612)", small = true)
                     if (d.midnightToSunrise != null) {
                         TimeRow("Middle, counting to sunrise", "", clock(d.midnightToSunrise, zone, s.seconds, Round.DOWN),
                             "Some count the night to sunrise, which puts its middle later", small = true)
                     }
                     TimeRow("Tahajjud · last third", "التهجد", clock(d.lastThird, zone, s.seconds, Round.UP),
-                        "From here until Fajr: Allah descends to the nearest heaven in the last third of the night (Bukhari 1145, Muslim 758)", small = true)
+                        if (agreed) "The last third by every method, until the earliest Fajr at ${clock(d.nextFajr, zone, s.seconds, Round.DOWN)} (Bukhari 1145, Muslim 758)"
+                        else "From here until Fajr: Allah descends to the nearest heaven in the last third of the night (Bukhari 1145, Muslim 758)", small = true)
                     TimeRow("Prayer of Dawud", "صلاة داود",
-                        "${clock(d.midnight, zone, s.seconds, Round.UP)}–${clock(d.dawudEnd, zone, s.seconds, Round.DOWN)}",
+                        "${clock(d.dawudStart ?: d.midnight, zone, s.seconds, Round.UP)}–${clock(d.dawudEnd, zone, s.seconds, Round.DOWN)}",
                         "He slept half the night, prayed a third and slept a sixth (Bukhari 1131, Muslim 1159)", small = true, last = true)
+                    if (agreed && d.lastThird != null && d.lastThird!! >= d.nextFajr!!) {
+                        Text(
+                            "Tonight the methods are too far apart: the last third by one begins after Fajr by another, so no minute is the last third by all of them.",
+                            style = Type.caption.copy(color = Palette.Gold),
+                            modifier = Modifier.padding(bottom = 8.dp),
+                        )
+                    }
                     if (d.isha != null && d.midnight!! < d.isha!!) {
                         Text(
                             "Tonight the middle of the night comes before Isha starts: the twilight lasts so long that the sign for Isha comes late.",
@@ -431,15 +449,19 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
                     Text("Fajr", style = Type.label, modifier = Modifier.width(col), textAlign = TextAlign.End)
                     Text("Isha", style = Type.label, modifier = Modifier.width(col), textAlign = TextAlign.End)
                 }
+                GroupTitle("All methods together", "Fajr and Isha once every method below has begun them, worked out again each day from all twelve")
+                compare.filter { it.first.combined }.forEach { (pm, md) ->
+                    MethodRow(pm, md, zone, s.seconds, col, selected = s.method == pm) { vm.updatePrayer { it.copy(method = pm) } }
+                }
                 GroupTitle("By the seasons", "Minutes from sunset and sunrise that change through the year, built from years of sightings of dawn and dusk")
                 compare.filter { it.first.seasonal }.forEach { (pm, md) ->
                     MethodRow(pm, md, zone, s.seconds, col, selected = s.method == pm) { vm.updatePrayer { it.copy(method = pm) } }
                 }
                 GroupTitle("By a fixed angle of the sun", "Fajr and Isha when the sun is this far below the horizon")
-                compare.filter { !it.first.seasonal }.forEach { (pm, md) ->
+                compare.filter { !it.first.seasonal && !it.first.combined }.forEach { (pm, md) ->
                     MethodRow(pm, md, zone, s.seconds, col, selected = s.method == pm) { vm.updatePrayer { it.copy(method = pm) } }
                 }
-                if (compare.any { !it.first.seasonal && (it.second.fajrByRule || it.second.ishaByRule) }) {
+                if (compare.any { !it.first.seasonal && !it.first.combined && (it.second.fajrByRule || it.second.ishaByRule) }) {
                     Spacer(Modifier.height(6.dp))
                     Text("* The sun doesn't reach that angle tonight, or only just, so the time comes from the summer rule below.", style = Type.caption)
                 }
@@ -460,6 +482,7 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
                     HelpPara("What the hadith gives", "True dawn is the white light that spreads along the horizon, not the thin upright light before it (Muslim 1094). Maghrib lasts until the glow in the west, the shafaq, has gone, and Isha until the middle of the night (Muslim 612).")
                     HelpPara("Red or white glow", "The Shafi'i, Maliki and Hanbali schools, and Abu Yusuf and Muhammad, take the shafaq to be the red glow. Abu Hanifa took the white glow that follows it, which ends later.")
                     HelpPara("Being careful", "An Isha that starts later is safe for prayer in every view. For fasting, the earliest Fajr is the careful time to stop eating; for praying Fajr, the later one.")
+                    HelpPara("Every method agrees", "takes Fajr and Isha from whichever of the twelve methods starts them last, so by then every one of them says the time has begun. Eating before a fast stops at the earliest Fajr, Isha's chosen time ends at the earliest middle of the night, and the last third begins with the latest. It is worked out again for each day and place. On long summer nights the methods can be hours apart.")
                     HelpPara("Why the minutes differ", "The sun's path is exact to the second for any day of any year. What differs is how dark the sky must be, and what each method does on summer nights when it never gets that dark.")
                 }
                 Spacer(Modifier.height(4.dp))
@@ -494,11 +517,21 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
 
             // The home screen widget.
             Jadwal(Modifier.fillMaxWidth(), fill = fill) {
-                SmallCaps("Home screen widget")
+                SmallCaps("Widgets")
                 Spacer(Modifier.height(4.dp))
-                Text("Long-press your home screen, tap Widgets and find Samt Qibla. It shows the next prayer with a countdown.", style = Type.caption)
+                Text(
+                    "Long-press your home screen, tap Widgets and find Samt Qibla. Prayer times shows the day in a row, Prayer times, list shows it " +
+                        "one prayer per row, and Next prayer shows only the next name and time. Each takes the colour of the sky over you now.",
+                    style = Type.caption,
+                )
+                Spacer(Modifier.height(4.dp))
+                Text(
+                    "Next prayer is small enough for the lock screen, on phones that allow widgets there. On a Pixel 6 or newer since the " +
+                        "December 2025 update: Settings, Display and touch, Lock screen, Widgets on lock screen, then swipe left on the lock screen.",
+                    style = Type.caption,
+                )
                 Spacer(Modifier.height(8.dp))
-                Text("Asr on the widget", style = Type.bodySmall)
+                Text("Asr on the widgets", style = Type.bodySmall)
                 Spacer(Modifier.height(6.dp))
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Chip("Shafi'i, Maliki, Hanbali", !s.widgetAsrHanafi, onClick = { vm.updatePrayer { it.copy(widgetAsrHanafi = false) } })
@@ -621,7 +654,8 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
 /** The window inside every method: Fajr from the latest start to sunrise, Isha from the latest start to the earliest middle of the night. */
 private class SafeWindow(val fajrFrom: Long, val fajrUntil: Long, val ishaFrom: Long, val ishaUntil: Long, val eatUntil: Long)
 
-private fun safeWindow(all: List<Pair<PrayerMethod, PrayerDay>>, d: PrayerDay): SafeWindow? {
+private fun safeWindow(both: List<Pair<PrayerMethod, PrayerDay>>, d: PrayerDay): SafeWindow? {
+    val all = both.filter { !it.first.combined }
     val fajrs = all.mapNotNull { it.second.fajr }
     val ishas = all.mapNotNull { it.second.isha }
     val middles = all.mapNotNull { it.second.midnight }
@@ -785,9 +819,12 @@ private fun MethodRow(m: PrayerMethod, d: PrayerDay, zone: ZoneId, seconds: Bool
             Text("${m.summary} · ${m.region}", style = Type.caption.copy(fontSize = 10.5.sp, lineHeight = 13.sp))
         }
         val tStyle = methodTimeStyle(seconds).copy(color = if (selected) Palette.GoldBright else Palette.Text)
-        val star = !m.seasonal
-        Text(clock(d.fajr, zone, seconds, Round.UP) + if (star && d.fajrByRule) "*" else "", style = tStyle, modifier = Modifier.width(col), textAlign = TextAlign.End, maxLines = 1)
-        Text(clock(d.isha, zone, seconds, Round.UP) + if (star && d.ishaByRule) "*" else "", style = tStyle, modifier = Modifier.width(col), textAlign = TextAlign.End, maxLines = 1)
+        // A star marks a time from the summer rule. Seasonal times are always by rule, so they get none; the agreed
+        // row takes its star from the method that set its time.
+        val fajrStar = d.fajrByRule && !(if (m.combined) d.agreedFajr?.seasonal ?: true else m.seasonal)
+        val ishaStar = d.ishaByRule && !(if (m.combined) d.agreedIsha?.seasonal ?: true else m.seasonal)
+        Text(clock(d.fajr, zone, seconds, Round.UP) + if (fajrStar) "*" else "", style = tStyle, modifier = Modifier.width(col), textAlign = TextAlign.End, maxLines = 1)
+        Text(clock(d.isha, zone, seconds, Round.UP) + if (ishaStar) "*" else "", style = tStyle, modifier = Modifier.width(col), textAlign = TextAlign.End, maxLines = 1)
     }
 }
 

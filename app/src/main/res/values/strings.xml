@@ -3,4 +3,8 @@
     <string name="app_name">Samt Qibla</string>
     <string name="widget_label">Prayer times</string>
     <string name="widget_description">The next prayer with a countdown, and today\'s times for where you are.</string>
+    <string name="widget_list_label">Prayer times, list</string>
+    <string name="widget_list_description">The next prayer with a countdown, and today\'s times one per row, over the colour of the sky now.</string>
+    <string name="widget_next_label">Next prayer</string>
+    <string name="widget_next_description">Only the next prayer\'s name and time. Small enough for the lock screen.</string>
 </resources>

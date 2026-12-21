@@ -55,6 +55,7 @@ import kotlin.math.sin
 private class MathsNow(
     val sun: SunPosition,
     val day: PrayerDay,
+    val agreed: PrayerDay,
     val method: PrayerMethod,
     val relative: PrayerTimes.Relative?,
     val equalAngles: PrayerTimes.Relative?,
@@ -80,13 +81,15 @@ fun MathsScreen(vm: SamtViewModel, onBack: () -> Unit) {
     LaunchedEffect(ready, lat, lon, zone, s.method, s.rule) {
         if (!ready) return@LaunchedEffect
         val now = System.currentTimeMillis()
-        val method = s.method ?: PrayerMethod.MWL
+        // The agreed times are built from the methods, so the formulas below show the Muslim World League's.
+        val method = s.method?.takeUnless { it.combined } ?: PrayerMethod.MWL
         val rule = s.rule ?: NightRule.recommended(lat)
         live = withContext(Dispatchers.Default) {
             val date = Instant.ofEpochMilli(now).atZone(zone).toLocalDate()
             MathsNow(
                 SunCalc.position(now, lat, lon),
                 PrayerTimes.day(lat, lon, date, zone, method, rule),
+                PrayerTimes.day(lat, lon, date, zone, PrayerMethod.AGREED, rule),
                 method,
                 PrayerTimes.relative(lat, lon, date, zone, method),
                 PrayerTimes.relative(lat, lon, date, zone, PrayerMethod.KARACHI),
@@ -198,7 +201,21 @@ fun MathsScreen(vm: SamtViewModel, onBack: () -> Unit) {
                 }
             }
 
-            Block("7 · The colour of the sky") {
+            Block("7 · Every method agrees") {
+                Para("Each of the twelve methods m gives its own Fajr and Isha. The times all of them agree on are:")
+                Formula("Fajr = max Fajrₘ,   Isha = max Ishaₘ")
+                Formula("stop eating = min Fajrₘ,   middle = min middleₘ")
+                Formula("last third from max (sunset + ⅔ nightₘ) to min Fajr'ₘ")
+                Para("By the latest start every method says the prayer has begun. By the earliest end none says it has finished. Fajr' is the next morning's Fajr, where the night ends.")
+                if (l != null) {
+                    l.agreed.fajr?.let { Live("Fajr, from ${l.agreed.agreedFajr?.title ?: "—"}", hms(it, l.zone)) }
+                    l.agreed.fastFrom?.let { Live("Stop eating, the earliest Fajr", hms(it, l.zone)) }
+                    l.agreed.isha?.let { Live("Isha, from ${l.agreed.agreedIsha?.title ?: "—"}", hms(it, l.zone)) }
+                    l.agreed.midnight?.let { Live("Earliest middle of the night", hms(it, l.zone), last = true) }
+                }
+            }
+
+            Block("8 · The colour of the sky") {
                 Para("The Prayer tab is painted the colour of the clear sky over you, worked out from the physics of sunlight in air, not drawn by hand.")
                 Formula("β(λ) = 1.24 × 10⁻⁶ · λ⁻⁴ per metre   (λ in micrometres)")
                 Para("Air scatters short waves far more than long ones: blue at 440 nm about 5.7 times more than red at 680 nm. Einstein worked this out in 1910 from the tiny, random crowding of air molecules, and it is why the day sky is blue.")
@@ -208,7 +225,7 @@ fun MathsScreen(vm: SamtViewModel, onBack: () -> Unit) {
                 if (l != null) Live("Sun now", "${Angles.fmt(l.sun.altitude, 2)}°", last = true)
             }
 
-            Block("8 · The Qibla") {
+            Block("9 · The Qibla") {
                 Para("The shortest path over the real shape of the Earth, an ellipsoid 21 km flatter at the poles (WGS-84: a = 6 378 137 m, f = 1/298.257223563), by Karney's geodesic algorithm, exact to 15 nanometres. True north comes from the World Magnetic Model 2025, a sum of spherical harmonics up to degree 12.")
                 Formula("x = cos φ sin(λ − λ₀),   y = cos φ₀ sin φ − sin φ₀ cos φ cos(λ − λ₀)")
                 Para("The Earth tab draws the globe in this orthographic projection, the Earth as seen from far away.")

@@ -176,7 +176,7 @@ class ScreensTest {
             }
             com.zaidsuhail.samt.ui.theme.SkyClock.fixedAltitude = null
             step(800)
-            widget(app)
+            widgets(app)
 
             // The other tabs in the day look. The compass animates without end, so the clock goes back to manual.
             compose.mainClock.autoAdvance = false
@@ -188,6 +188,8 @@ class ScreensTest {
                 step(1500)
                 shot(scenario, name)
             }
+            open("Prayer")
+            step(1200)
             compose.onNodeWithContentDescription("Prayer alerts").performScrollTo().performClick()
             step(1500)
             compose.onNodeWithText("Try the alert sound").performScrollTo()
@@ -219,6 +221,8 @@ class ScreensTest {
             step(600)
             shot(scenario, "12c-text-largest-night")
             widget(app, "12d-text-largest-widget")
+            widget(app, "12d2-text-largest-widget-list", kind = 1, wDp = 190, hDp = 300)
+            widget(app, "12d3-text-largest-widget-next", kind = 2, wDp = 150, hDp = 70)
             open("Qibla")
             point(sensors, rotation, 100.0)
             step(1500)
@@ -254,15 +258,32 @@ class ScreensTest {
         }
     }
 
-    /** The home screen widget, drawn the way a launcher would draw it. */
-    private fun widget(app: Application, name: String = "10-widget") {
+    /** The three home screen widgets, drawn the way a launcher would draw them, under four skies. */
+    private fun widgets(app: Application) {
+        val pw = com.zaidsuhail.samt.widget.PrayerWidget
+        for ((alt, sky) in listOf(-30.0 to "night", -8.0 to "dusk", 1.5 to "sunset", 35.0 to "day")) {
+            pw.fixedAltitude = alt
+            widget(app, "10-widget-$sky")
+            widget(app, "10b-widget-list-$sky", kind = 1, wDp = 190, hDp = 300)
+            widget(app, "10c-widget-next-$sky", kind = 2, wDp = 150, hDp = 70)
+        }
+        pw.fixedAltitude = null
+    }
+
+    /** One home screen widget, drawn the way a launcher would draw it. */
+    private fun widget(app: Application, name: String = "10-widget", kind: Int = 0, wDp: Int = 350, hDp: Int = 130) {
         try {
-            val views = com.zaidsuhail.samt.widget.PrayerWidget.views(app)
+            val pw = com.zaidsuhail.samt.widget.PrayerWidget
+            val views = when (kind) {
+                1 -> pw.listViews(app)
+                2 -> pw.nextViews(app)
+                else -> pw.views(app)
+            }
             val parent = android.widget.FrameLayout(app)
             val v = views.apply(app, parent)
             val dm = app.resources.displayMetrics
-            val w = (350 * dm.density).toInt()
-            val h = (130 * dm.density).toInt()
+            val w = (wDp * dm.density).toInt()
+            val h = (hDp * dm.density).toInt()
             v.measure(android.view.View.MeasureSpec.makeMeasureSpec(w, android.view.View.MeasureSpec.EXACTLY), android.view.View.MeasureSpec.makeMeasureSpec(h, android.view.View.MeasureSpec.EXACTLY))
             v.layout(0, 0, w, h)
             val bmp = Bitmap.createBitmap(w + 40, h + 40, Bitmap.Config.ARGB_8888)
