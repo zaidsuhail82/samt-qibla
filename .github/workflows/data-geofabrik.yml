@@ -1,0 +1,45 @@
+name: Mosques from a Geofabrik extract
+
+# OpenStreetMap data for one country or region, straight from Geofabrik's daily extract, so no busy query
+# server is needed. The result is the same file the Overpass fetch writes.
+on:
+  workflow_dispatch:
+    inputs:
+      region:
+        description: "Geofabrik path, for example europe/great-britain"
+        required: true
+        default: "europe/great-britain"
+      name:
+        description: "short name for the file"
+        required: true
+        default: "uk"
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+      - name: Install osmium
+        run: sudo apt-get update -q && sudo apt-get install -y -q osmium-tool
+      - name: Download the extract
+        run: |
+          curl -fL --retry 5 --retry-delay 20 -o region.osm.pbf "https://download.geofabrik.de/${{ inputs.region }}-latest.osm.pbf"
+          ls -la region.osm.pbf
+      - name: Keep the named mosques
+        run: |
+          osmium tags-filter region.osm.pbf nwr/religion=muslim -o muslim.osm.pbf --overwrite
+          osmium export muslim.osm.pbf -f geojsonseq -o muslim.geojsonseq --overwrite --add-unique-id=type_id
+          python3 tools/osm_export_to_tsv.py muslim.geojsonseq "tools/data/mosques-osm-${{ inputs.name }}.tsv.gz"
+      - name: Keep the result on a draft release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="ci-data-${{ inputs.name }}"
+          for id in $(gh api "repos/$GITHUB_REPOSITORY/releases" --paginate -q ".[] | select(.tag_name == \"$tag\") | .id"); do
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+          done
+          gh release create "$tag" "tools/data/mosques-osm-${{ inputs.name }}.tsv.gz" --draft --target "$GITHUB_SHA" \
+            --title "Mosques for ${{ inputs.name }}" --notes "OpenStreetMap mosques from Geofabrik's ${{ inputs.region }} extract (ODbL). Draft, so only you can see it."
