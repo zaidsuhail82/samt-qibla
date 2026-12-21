@@ -11,6 +11,14 @@ on:
         description: "short name for the file"
         required: true
         default: "uk"
+      step:
+        description: "box size in degrees"
+        required: false
+        default: "2"
+      timeout:
+        description: "seconds a server may take for one box"
+        required: false
+        default: "600"
 
 jobs:
   fetch:
@@ -21,8 +29,12 @@ jobs:
     steps:
       - uses: actions/checkout@v5
       - name: Query OpenStreetMap for the area
-        run: python3 tools/fetch_osm_mosques.py --bbox "${{ inputs.bbox }}" --out "tools/data/mosques-osm-${{ inputs.name }}.tsv.gz"
+        # The file is saved after every box, so keep whatever arrived even if some boxes never answer.
+        continue-on-error: true
+        timeout-minutes: 100
+        run: python3 tools/fetch_osm_mosques.py --bbox "${{ inputs.bbox }}" --step "${{ inputs.step }}" --timeout "${{ inputs.timeout }}" --out "tools/data/mosques-osm-${{ inputs.name }}.tsv.gz"
       - name: Keep the result on a draft release
+        if: ${{ hashFiles(format('tools/data/mosques-osm-{0}.tsv.gz', inputs.name)) != '' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
