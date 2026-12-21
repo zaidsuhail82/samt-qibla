@@ -17,7 +17,7 @@ import time
 import urllib.parse
 import urllib.request
 
-ENDPOINT = "https://qlever.cs.uni-freiburg.de/api/osm-planet"
+ENDPOINT = "https://qlever.dev/api/osm-planet"
 UA = "samt-qibla-build/1.0 (https://github.com/zaidsuhail82/samt-qibla)"
 FIELDS = ["name", "name:en", "name:ar", "denomination", "operator", "place_of_worship", "building", "wikidata"]
 KEY = "https://www.openstreetmap.org/wiki/Key:"
@@ -64,6 +64,8 @@ NUM = re.compile(r"(-?\d+(?:\.\d+)?)\s+(-?\d+(?:\.\d+)?)")
 
 def centre(wkt):
     pts = [(float(a), float(b)) for a, b in NUM.findall(wkt)]
+    if len(pts) > 2 and pts[0] == pts[-1]:
+        pts = pts[:-1]
     if not pts:
         return None
     return sum(p[1] for p in pts) / len(pts), sum(p[0] for p in pts) / len(pts)
@@ -74,7 +76,8 @@ def main():
     ap.add_argument("--out", default="tools/data/mosques-osm-qlever.tsv.gz")
     a = ap.parse_args()
     text = None
-    for geom in ("?osm geo:hasCentroid ?c . ?c geo:asWKT ?wkt .", "?osm geo:hasGeometry ?g . ?g geo:asWKT ?wkt ."):
+    # osm2rdf gives each object a geometry with its WKT; ways come as polygons, whose centre is worked out here.
+    for geom in ("?osm geo:hasGeometry ?g . ?g geo:asWKT ?wkt .",):
         text = fetch(query(geom))
         if text and text.count("\n") > 1000:
             print(f"answered with: {geom}", file=sys.stderr)
