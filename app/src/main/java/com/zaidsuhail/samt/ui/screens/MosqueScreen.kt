@@ -4,6 +4,8 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -57,6 +59,7 @@ import kotlinx.coroutines.withContext
 
 private class MosqueRow(val m: Mosque, val key: String, val km: Double?, val fromYou: Double?, val wellKnown: Boolean)
 
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun MosqueScreen(vm: SamtViewModel, onBack: () -> Unit) {
     val file by vm.mosques.collectAsState()
@@ -142,7 +145,7 @@ fun MosqueScreen(vm: SamtViewModel, onBack: () -> Unit) {
                     }
                 },
             )
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Chip("Nearest first", nearest && place.ready, onClick = { nearest = true })
                 Chip(if (query.isBlank()) "Best known" else "Best known first", !nearest || !place.ready, onClick = { nearest = false })
             }

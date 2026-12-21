@@ -45,11 +45,14 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
@@ -422,18 +425,19 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
                     style = Type.caption,
                 )
                 Spacer(Modifier.height(6.dp))
+                val col = timeColumn(s.seconds)
                 Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
                     Spacer(Modifier.weight(1f))
-                    Text("Fajr", style = Type.label, modifier = Modifier.width(66.dp), textAlign = TextAlign.End)
-                    Text("Isha", style = Type.label, modifier = Modifier.width(66.dp), textAlign = TextAlign.End)
+                    Text("Fajr", style = Type.label, modifier = Modifier.width(col), textAlign = TextAlign.End)
+                    Text("Isha", style = Type.label, modifier = Modifier.width(col), textAlign = TextAlign.End)
                 }
                 GroupTitle("By the seasons", "Minutes from sunset and sunrise that change through the year, built from years of sightings of dawn and dusk")
                 compare.filter { it.first.seasonal }.forEach { (pm, md) ->
-                    MethodRow(pm, md, zone, s.seconds, selected = s.method == pm) { vm.updatePrayer { it.copy(method = pm) } }
+                    MethodRow(pm, md, zone, s.seconds, col, selected = s.method == pm) { vm.updatePrayer { it.copy(method = pm) } }
                 }
                 GroupTitle("By a fixed angle of the sun", "Fajr and Isha when the sun is this far below the horizon")
                 compare.filter { !it.first.seasonal }.forEach { (pm, md) ->
-                    MethodRow(pm, md, zone, s.seconds, selected = s.method == pm) { vm.updatePrayer { it.copy(method = pm) } }
+                    MethodRow(pm, md, zone, s.seconds, col, selected = s.method == pm) { vm.updatePrayer { it.copy(method = pm) } }
                 }
                 if (compare.any { !it.first.seasonal && (it.second.fajrByRule || it.second.ishaByRule) }) {
                     Spacer(Modifier.height(6.dp))
@@ -496,7 +500,7 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
                 Spacer(Modifier.height(8.dp))
                 Text("Asr on the widget", style = Type.bodySmall)
                 Spacer(Modifier.height(6.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                     Chip("Shafi'i, Maliki, Hanbali", !s.widgetAsrHanafi, onClick = { vm.updatePrayer { it.copy(widgetAsrHanafi = false) } })
                     Chip("Hanafi", s.widgetAsrHanafi, onClick = { vm.updatePrayer { it.copy(widgetAsrHanafi = true) } })
                 }
@@ -569,7 +573,7 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
                     Spacer(Modifier.height(10.dp))
                     SmallCaps("Asr alert")
                     Spacer(Modifier.height(6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         Chip("Hanafi time", s.asrAlertHanafi, onClick = { vm.updatePrayer { it.copy(asrAlertHanafi = true) } })
                         Chip("Earlier time", !s.asrAlertHanafi, onClick = { vm.updatePrayer { it.copy(asrAlertHanafi = false) } })
                     }
@@ -765,7 +769,7 @@ private fun TimeRow(name: String, arabic: String, time: String, note: String, ne
 }
 
 @Composable
-private fun MethodRow(m: PrayerMethod, d: PrayerDay, zone: ZoneId, seconds: Boolean, selected: Boolean, onClick: () -> Unit) {
+private fun MethodRow(m: PrayerMethod, d: PrayerDay, zone: ZoneId, seconds: Boolean, col: Dp, selected: Boolean, onClick: () -> Unit) {
     Row(
         Modifier
             .fillMaxWidth()
@@ -780,9 +784,20 @@ private fun MethodRow(m: PrayerMethod, d: PrayerDay, zone: ZoneId, seconds: Bool
             Text(m.title, style = Type.bodySmall.copy(color = if (selected) Palette.GoldPale else Palette.Text, fontSize = 13.5.sp))
             Text("${m.summary} · ${m.region}", style = Type.caption.copy(fontSize = 10.5.sp, lineHeight = 13.sp))
         }
-        val tStyle = Type.value.copy(fontSize = if (seconds) 13.sp else 16.sp, color = if (selected) Palette.GoldBright else Palette.Text)
+        val tStyle = methodTimeStyle(seconds).copy(color = if (selected) Palette.GoldBright else Palette.Text)
         val star = !m.seasonal
-        Text(clock(d.fajr, zone, seconds, Round.UP) + if (star && d.fajrByRule) "*" else "", style = tStyle, modifier = Modifier.width(66.dp), textAlign = TextAlign.End)
-        Text(clock(d.isha, zone, seconds, Round.UP) + if (star && d.ishaByRule) "*" else "", style = tStyle, modifier = Modifier.width(66.dp), textAlign = TextAlign.End)
+        Text(clock(d.fajr, zone, seconds, Round.UP) + if (star && d.fajrByRule) "*" else "", style = tStyle, modifier = Modifier.width(col), textAlign = TextAlign.End, maxLines = 1)
+        Text(clock(d.isha, zone, seconds, Round.UP) + if (star && d.ishaByRule) "*" else "", style = tStyle, modifier = Modifier.width(col), textAlign = TextAlign.End, maxLines = 1)
     }
+}
+
+private fun methodTimeStyle(seconds: Boolean) = Type.value.copy(fontSize = if (seconds) 13.sp else 16.sp)
+
+/** Width of the Fajr and Isha columns: room for the widest time, measured, so it holds at any text size. */
+@Composable
+private fun timeColumn(seconds: Boolean): Dp {
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val px = measurer.measure(if (seconds) "00:00:00*" else "00:00*", methodTimeStyle(seconds), maxLines = 1).size.width
+    return maxOf(66.dp, with(density) { px.toDp() } + 6.dp)
 }
