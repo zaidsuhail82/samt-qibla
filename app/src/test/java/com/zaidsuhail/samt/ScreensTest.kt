@@ -145,6 +145,18 @@ class ScreensTest {
             compose.onNodeWithContentDescription("Which one should I follow?").performScrollTo().performClick()
             step(800)
             shot(scenario, "8f-prayer-help")
+            // The agreed times of all twelve methods, as a method of its own.
+            compose.onNodeWithContentDescription("Every method agrees").performScrollTo().performClick()
+            step(2500)
+            compose.onNodeWithText("All methods together").performScrollTo()
+            step(800)
+            shot(scenario, "8f2-agreed-row")
+            compose.onNodeWithText("Times for".uppercase()).performScrollTo()
+            step(800)
+            shot(scenario, "8f3-agreed-times")
+            compose.onNodeWithText("The night".uppercase()).performScrollTo()
+            step(600)
+            shot(scenario, "8f4-agreed-night")
             compose.onNodeWithContentDescription("Muslim World League").performScrollTo().performClick()
             step(2500)
             compose.onNodeWithText("Summer nights, when the sign never comes".uppercase()).performScrollTo()
@@ -188,7 +200,9 @@ class ScreensTest {
                 step(1500)
                 shot(scenario, name)
             }
+            // Off the compass, the clock can run by itself again, which scrolling needs.
             open("Prayer")
+            compose.mainClock.autoAdvance = true
             step(1200)
             compose.onNodeWithContentDescription("Prayer alerts").performScrollTo().performClick()
             step(1500)
@@ -223,15 +237,17 @@ class ScreensTest {
             widget(app, "12d-text-largest-widget")
             widget(app, "12d2-text-largest-widget-list", kind = 1, wDp = 190, hDp = 300)
             widget(app, "12d3-text-largest-widget-next", kind = 2, wDp = 150, hDp = 70)
+            // The compass animates without end: a manual clock there, and back to a running one for the details page.
+            compose.mainClock.autoAdvance = false
             open("Qibla")
             point(sensors, rotation, 100.0)
             step(1500)
             shot(scenario, "12e-text-largest-qibla")
             open("Accuracy and details")
+            compose.mainClock.autoAdvance = true
             compose.onNodeWithText("Text size").performScrollTo()
             step(600)
             shot(scenario, "12f-text-largest-details")
-            open("Back")
         }
     }
 
