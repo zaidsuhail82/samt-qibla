@@ -409,7 +409,8 @@ fun PrayerScreen(vm: SamtViewModel, sky: SkyPaint?, onMosques: () -> Unit, onAtl
                     }
                     if (d.isha != null && d.midnight!! < d.isha!!) {
                         Text(
-                            "Tonight the middle of the night comes before Isha starts: the twilight lasts so long that the sign for Isha comes late.",
+                            if (agreed) "Tonight the methods are too far apart: one starts Isha after the middle of the night by another, so no time for Isha is agreed by all. Follow one method tonight."
+                            else "Tonight the middle of the night comes before Isha starts: the twilight lasts so long that the sign for Isha comes late.",
                             style = Type.caption.copy(color = Palette.Gold),
                             modifier = Modifier.padding(bottom = 8.dp),
                         )

@@ -43,7 +43,7 @@ enum class PrayerMethod(
     /** Not a method of its own: the times all the others agree on, worked out from them each day. */
     val combined: Boolean = false,
 ) {
-    AGREED("Every method agrees", "Fajr and Isha once all twelve below have begun", 0.0, 0.0, combined = true),
+    AGREED("Every method agrees", "Worked out again each day for this place", 0.0, 0.0, combined = true),
     MOONSIGHTING("Moonsighting Committee", "Many UK and North American mosques", 18.0, 18.0, seasonal = true),
     MOONSIGHTING_RED("Moonsighting Committee, red glow", "The Shafi'i, Maliki and Hanbali view of Isha", 18.0, 18.0, seasonal = true, shafaq = Shafaq.RED),
     MOONSIGHTING_WHITE("Moonsighting Committee, white glow", "Abu Hanifa's view of Isha", 18.0, 18.0, seasonal = true, shafaq = Shafaq.WHITE),

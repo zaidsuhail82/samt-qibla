@@ -35,7 +35,7 @@ jobs:
         run: >-
           python3 tools/build_atlas.py --download --cache .geonames --out app/src/main/assets/atlas/places.bin
           --mosques tools/data/mosques.tsv --mosques-out app/src/main/assets/atlas/mosques.tsv
-          --osm-mosques tools/data/mosques-osm.tsv.gz,tools/data/mosques-osm-qlever.tsv.gz,tools/data/mosques-osm-uk.tsv.gz --local-out app/src/main/assets/atlas/mosques.bin
+          --osm-mosques tools/data/mosques-osm.tsv.gz,tools/data/mosques-osm-qlever.tsv.gz,tools/data/mosques-osm-uk.tsv.gz,tools/data/mosques-osm-se.tsv.gz --local-out app/src/main/assets/atlas/mosques.bin
 
       - name: Load the upload key (only if the secrets are set)
         env:
